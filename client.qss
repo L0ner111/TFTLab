@@ -1,0 +1,35 @@
+QWidget{background:transparent;color:#f5f1eb;font:13px "Microsoft YaHei UI";outline:none}
+#main{background:#171412} #rail,#status{background:#1d1816;border:1px solid #342d29}
+#rail QPushButton{text-align:left;padding:12px 14px;background:transparent;border:none;color:#b9ada0;font-size:14px}
+#rail QPushButton:hover,#row:hover,QPushButton:hover{background:#38302a;color:@accent}
+#rail QPushButton:checked{background:#1c@wash;border-left:3px solid @accent;color:@accent;padding-left:11px}
+#card,QTextBrowser,QTableWidget,#float{background:rgba(43,35,32,@alpha);border:1px solid rgba(226,201,174,32);border-radius:13px}
+#float{background:#211c19;border-color:#675643} #row{border-bottom:1px solid #403631}
+#brand{font:bold 26px "Segoe UI"} #h1{font:bold 26px "Microsoft YaHei UI"} #h2{font:bold 16px "Microsoft YaHei UI"}
+#sub{font-size:12px;color:#b9ada0} #good{color:#65c99a;font-size:12px} #gold,#star{color:@accent;font-weight:bold} #star{background:transparent;border:none;padding:4px}
+#medal{background:#19@wash;border-radius:10px}
+QPushButton,QLineEdit,QSpinBox,QComboBox,QTabBar::tab{background:#342c27;border:1px solid #4a4039;padding:7px 12px;border-radius:7px}
+QLineEdit,QSpinBox,QComboBox{background:#201b18} QLineEdit:focus,QComboBox:focus{border-color:@accent}
+QPushButton:checked,QTabBar::tab:selected{color:@accent;background:#24@wash;border-color:#66@wash}
+QPushButton#action{background:@accent;color:#201b18;font-weight:bold;padding:8px 16px} QPushButton#action:hover{border-color:white} QPushButton#action:disabled{background:#463c35;color:#857b73}
+QHeaderView::section{background:#302824;color:#b9ada0;border:0;padding:9px 2px;font-size:12px} QTableWidget{alternate-background-color:#16ffffff;selection-background-color:#493c30} QTextBrowser{padding:12px} QSplitter::handle{width:12px}
+QComboBox QAbstractItemView,QListView,QToolTip{background:#28211d;selection-background-color:#534436;color:#f5f1eb}
+QScrollBar:vertical{width:6px;background:transparent} QScrollBar::handle:vertical{background:#574b42;border-radius:3px;min-height:24px} QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0}
+QProgressBar,QSlider::groove:horizontal{background:#54473d;border:none;height:4px} QProgressBar::chunk,QSlider::sub-page:horizontal{background:@accent} QSlider::handle:horizontal{width:14px;margin:-5px 0;background:@accent;border-radius:7px}
+QTabWidget::pane{border:none} #float QWidget{font-size:12px} #float QPushButton,#float QSpinBox,#float QTabBar::tab{padding:5px 8px} #float QTextBrowser{padding:4px;border:0}
+#chrome{background:#1d1816;border-bottom:1px solid #392f29} #caption{color:#c6b9a8;font-size:12px}
+#chrome QPushButton{border:none;border-radius:0;background:transparent;font:16px "Segoe UI";padding:0;color:#e7ded2}
+#chrome QPushButton:hover{background:#40372e} #chrome #closeWin:hover{background:#b64040;color:white}
+#row #compName{font:14px "Microsoft YaHei UI";color:#fffaf3} #row #rate{font:13px "Microsoft YaHei UI";color:#e0d6ca}
+QTextBrowser,#float QTextBrowser{font:14px "Microsoft YaHei UI";color:#fffaf3;background:#28211e}
+QTableWidget{selection-color:#fffaf3;padding:4px;font-size:14px} QTableWidget::item:selected{color:#fffaf3;background:#493c30}
+QHeaderView::section{padding:12px 2px} QSplitter::handle:horizontal{width:18px;background:transparent}
+#star{font-size:14px} QTableWidget #star{font:20px "Segoe UI Symbol"}
+QTabBar::tab{margin-right:4px;padding:10px 13px} #float QTabBar::tab{margin-right:2px;padding:6px 7px}
+QTextBrowser{padding:17px} #float QTextBrowser{padding:6px}
+QScrollBar:vertical{width:9px;margin:4px 0;background:transparent;border:none}
+QScrollBar::handle:vertical{min-height:34px;border-radius:4px;background:#68594d}
+QScrollBar::handle:vertical:hover{background:@accent}
+QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical,QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{background:transparent;border:none;height:0}
+#tile{border-radius:9px;border:1px solid #493e35;background:#29221e} #tile[chosen="true"]{border-color:@accent;background:#25@wash}
+#tile QPushButton{padding:2px;font-size:18px} #tile QPushButton:disabled{color:#857b73}

@@ -1,0 +1,242 @@
+import os,sys
+from pathlib import Path
+os.chdir(Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent)
+if sys.platform=='win32':
+ import ctypes
+ ctypes.windll.kernel32.CreateMutexW.restype=ctypes.c_void_p
+ running_mutex=ctypes.windll.kernel32.CreateMutexW(None,False,'TFTLabRunning010')
+import json,sys,re
+from collections import Counter
+from PySide6.QtWidgets import *
+from PySide6.QtCore import Qt,QSettings
+from html import escape
+read=lambda p:json.load(open(p+'.json',encoding='utf8'))
+d=read('suyangwww'); snapshot=read('comps'); comps=snapshot['endgameComps']; units={x['id']:x for x in d['champions']}; names={x['id']:x['name'] for x in d['champions']+d['items']}; ids={v:k for k,v in names.items()};tiers={v['emblem']['name'].removesuffix('纹章'):[int(t['min']) for t in v['tiers']] for v in read('trait-reference').values() if v.get('emblem')}
+name=lambda k:names.get(k,k)
+join=lambda a:' · '.join(map(name,a)) or '—'
+board=lambda c:list(dict.fromkeys(x['id'] for x in c['boardLayout']))
+cost=lambda a:sum(units.get(x,{}).get('cost',0) for x in a)
+traits=lambda a:Counter(t for x in a for t in units.get(x,{}).get('traits',[]))
+def section(t,v):return f'<h4 style="margin-top:22px;margin-bottom:10px;color:{skin.accent}">{t}</h4>{v or "暂缺"}'
+import skin
+from skin import badge
+def layout(c):
+ cells={(x['r'],x['c']):x for x in c['boardLayout']};rows=[]
+ for i in range(4):
+  row=[]
+  for j in range(7):
+   x=cells.get((i,j),{});k=x.get('id','');role={'carry':'主C','tank':'主坦'}.get(x.get('role'),'')
+   row.append(badge(name(k),palette.get(units.get(k,{}).get('cost'),'#353d48'),role,56))
+  rows.append(('&nbsp;'*6 if i%2 else '')+''.join(row))
+ return '<p>'+'<br>'.join(rows)+'</p>'
+hero_names={name(k):k for k in units if name(k)}
+hero_pattern=re.compile('|'.join(map(re.escape,sorted(hero_names,key=len,reverse=True))))
+def prose(text):
+ return hero_pattern.sub(lambda m:colored(hero_names[m.group()]),escape(text or ''))
+def guide(c):
+ roles={x['id']:x.get('role') for x in c['boardLayout']}; lines=[];seen=Counter()
+ for k,it in c['carryItems'].items():
+  tank=roles.get(k)=='tank' or (roles.get(k)!='carry' and units.get(k,{}).get('role')=='tank');r='坦' if tank else 'C';seen[r]+=1;lines.append(('主' if seen[r]==1 else '副')+r+'　<b>'+colored(k)+'</b>　'+skin.gear(it))
+ tags=dict(econ='经济',item='装备',combat='战力',reroll='刷新',emblem='纹章')
+ return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+' '.join(badge(f"{t} {traits(board(c))[t]}") for t in c['keyTraits'])+section('01　站位  ·  上方为前排',layout(c)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
+def routes(c):
+ a=set(board(c));eq=lambda z:{i for v in z['carryItems'].values() for i in v};out='';seen=set()
+ for b in sorted(comps,key=lambda z:-len(a&set(board(z)))*3-len(eq(c)&eq(z))):
+  u=set(board(b));delta=traits(u);delta.subtract(traits(a))
+  if not u-a or not a-u or frozenset(u) in seen:continue
+  seen.add(frozenset(u));out+=section(prose(b['name'])+'　/　新购约 '+str(cost(u-a))+' 金','保留　'+' · '.join(colored(k) for k in sorted(a&u))+'<br>换下　'+' · '.join(colored(k) for k in sorted(a-u))+'<br>加入　'+' · '.join(colored(k) for k in sorted(u-a))+'<br>可继承（需可拆）　'+join(sorted(eq(c)&eq(b)))+'<br>羁绊计数　'+' '.join(badge(f'{k} {v:+}', '#57ca97' if v>0 else '#ef7b83') for k,v in delta.items() if v)+layout(b))
+  if len(seen)==3:break
+ return '从 '+prose(c['name'])+' 转型 · 按共用棋子与装备推算，按一星购买，不抵卖卡。'+out
+
+thresholds={**tiers,'非主流':[2],'花式射手':[2],'迅击鼓手':[2],'编舞师':[2]}
+def active(k,c):return [t for t in units[k]['traits'] if t in thresholds and c[t]>=min(thresholds[t])]
+def deputies(pool,c,t):
+ high=[k for k in pool-{c,t} if units[k]['cost'] in (4,5)]
+ return [(x,y) for x in high if units[x]['role'] in ('back','fighter') for y in high if units[y]['role']=='tank']
+
+def secondary(team,c,t):
+ counts=traits(team)
+ return max(deputies(team,c,t),key=lambda pair:(sum(len(active(k,counts))*3+units[k]['cost'] for k in pair),pair))
+
+def solve(text,n,locks,bans,equip,five):
+ split=lambda t:[x for x in re.split('[，、, ]+',t.strip()) if x];em=Counter()
+ for x in split(text):
+  k,qty=re.fullmatch(r'([^×*\d]+)(?:[×*]?(\d+))?',x).groups();k=k.removesuffix('纹章');q=int(qty or 1)
+  if k not in tiers or not 1<=q<=30:raise ValueError('检查纹章名或数量：'+x)
+  em[k]+=q
+ if not em:raise ValueError('请选择纹章')
+ pool={k for k,v in units.items() if 1<=v['cost']<= (3 if n==6 else 5 if five and n not in (7,8) else 4)}
+ def parse(t,valid):
+  if any(ids.get(x) not in valid for x in split(t)):raise ValueError('名称不在资料库：'+t)
+  return {ids[x] for x in split(t)}
+ keep=parse(locks,units);pool-=parse(bans,units);gear=parse(equip,{i['id'] for i in d['items']})
+ if n==6 and any(units[k]["cost"]>=4 for k in keep):raise ValueError("6 人口不能锁定四费或五费卡")
+ if n in (7,8) and any(units[k]['cost']==5 for k in keep):raise ValueError('7、8 人口不能锁定五费卡，请移除或升至 9 人口')
+ if len(pool)<n:raise ValueError('可用英雄不足，请减少禁用')
+ if n==10 and not five:raise ValueError('10 人口需要五费主C和主坦，请勾选允许五费卡')
+ if not keep<=pool or len(keep)>n:raise ValueError('锁定与费用、禁用或人口冲突')
+ pref=Counter(k for c in comps for k,v in c['carryItems'].items() if gear.intersection(v));res=[]
+ low,high={6:(2,3),7:(2,3),8:(3,4),9:(4,5),10:(5,5)}.get(n,(1,5))
+ eligible=[k for k in pool if low<=units[k]['cost']<=high]
+ carries=[k for k in eligible if units[k]['role'] in ('back','fighter')]
+ tanks=[k for k in eligible if units[k]['role']=='tank']
+ pairs=[(c,t) for c in carries for t in tanks if len(keep|{c,t})<=n]
+ if n==10:
+  cheap={k for k in pool if units[k]['cost']<=2}
+  if len(cheap&keep)>2 or len(pool-cheap)<8:raise ValueError('10 人口一、二费合计最多两名，请调整保留或禁用')
+  viable={(c,t):[(x,y) for x,y in deputies(pool,c,t) if len(keep|{c,t,x,y})<=10] for c,t in pairs}
+  pairs=[pair for pair in pairs if viable[pair]]
+  if not pairs:raise ValueError('无法同时安排五费主C、主坦及四至五费副C、副坦，请放宽保留或禁用')
+ if not pairs:raise ValueError(f'无法安排 {low}–{high} 费主C与主坦，请放宽保留或禁用条件')
+ fives={k for k in pool if units[k]['cost']==5}
+ usage=Counter(k for z in comps for k in z['carryItems'])
+ for base,forced in [(b,None) for b in [None]+comps]+[(None,k) for k in sorted(carries) if any(t in em for t in units[k]['traits']) and any(c==k for c,t in pairs)]:
+  template=set(board(base)) if base else set();a=set(keep)
+  def fit(k):
+   return (3*(k in template)+min(pref[k],3)+min(usage[k],5)*.4+units[k]['cost']*.5
+           +2*sum(t in em for t in units[k]['traits'])+2*(k in keep))
+  weights={k:fit(k) for k in eligible}
+  def pair_score(pair):
+   c,t=pair
+   return (weights[c]+weights[t]+(units[c]['role']=='back')+4*(n==9 and bool(fives.intersection(pair))),c,t)
+  carry,tank=max((pair for pair in pairs if not forced or pair[0]==forced),key=pair_score);a.update((carry,tank))
+  if n==10:
+   a.update(max(viable[carry,tank],key=lambda pair:(sum(fit(k) for k in pair),pair)))
+  if n==9 and fives and not a&fives and len(a)<n:a.add(max(fives,key=lambda k:(fit(k),k)))
+  while len(a)<n:
+   counts=traits(a)+em
+   def gain(k):return (6*(k in template)+sum(1+(t in em)*2+(counts[t]+1 in tiers.get(t,[]))*3 for t in units[k]['traits'])+min(pref[k],3)-units[k]['cost']*.25,k)
+   def priority(k):
+    bonus=sum(7 if t in units[carry]['traits'] else 3 for t in units[k]['traits'] if t in thresholds and counts[t]+1==min(thresholds[t]) and (t in units[carry]['traits'] or t in units[tank]['traits']))
+    return gain(k)[0]+bonus,k
+   candidates=pool-a
+   if n==10 and len(a&cheap)>=2:candidates-=cheap
+   a.add(max(candidates,key=priority))
+  counts=traits(a);slots=Counter();notes=[]
+  for t,q in em.items():
+   choices=sorted((k for k in a if t not in units[k]['traits'] and slots[k]<3),key=lambda k:(k in (carry,tank),pref[k],slots[k],k));old=counts[t];goal=max([old]+[v for v in tiers[t] if old<v<=old+min(q,len(choices))]);take=choices[:goal-old];slots.update(take);counts[t]=goal;notes.append(f'{t} {old} → {goal}　'+join(take)+(f'　留存 {q-len(take)}（无法再跨档）' if q>len(take) else ''))
+  power=sum(sum(v<=counts[t] for v in vs) for t,vs in tiers.items());score=power*3+0.18*len(a&template)+4*sum(min(q,max(0,max([0]+[v for v in tiers[t] if v<=counts[t]])-traits(a)[t])) for t,q in em.items())+sum(min(pref[k],3) for k in a)-cost(a)*.16
+  score+=9*min(2,len(active(carry,counts)))+4*min(2,len(active(tank,counts)))+2*sum(t in em for t in active(carry,counts))
+  res.append((score,power,-cost(a),a,notes,base,carry,tank))
+ out=''
+ for label,i in [('综合候选',0),('羁绊优先',1),('低费优先',2)]:
+  _,_,_,a,notes,b,carry,tank=max(res,key=lambda x:(x[i],x[0]));out+=section(label+'　'+str(cost(a))+' 金 · '+(b['name'] if b else '自由构筑'),join(sorted(a))+'<p>'+'<br>'.join(notes)+'</p>')
+ return out,res
+app=QApplication([]);settings=QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
+app.setStyleSheet('QWidget{background:#101722;color:#e3ecfa;font:14px Microsoft YaHei} QPushButton,QLineEdit,QComboBox,QSpinBox{background:#223248;padding:8px;border:1px solid #32455b;border-radius:7px} QPushButton:hover,QPushButton:checked{background:#205451;color:#91f6dd} QTextBrowser,QTableWidget{background:#151f2e;border:1px solid #263749;border-radius:10px;padding:8px;selection-background-color:#255453} QHeaderView::section{background:#192738;color:#99aec7;border:none;padding:7px} QSplitter::handle{width:12px} QScrollBar:vertical{width:9px;background:#151f2e} QScrollBar::handle:vertical{background:#405570;border-radius:4px}')
+stack=QStackedWidget();group=QButtonGroup(w)
+for i,t in enumerate(['阵容榜','纹章计算器','转阵指南','设置']):
+ b=QPushButton(t);b.setCheckable(True);bar.addWidget(b);group.addButton(b,i);b.clicked.connect(lambda _,i=i:stack.setCurrentIndex(i))
+group.button(0).setChecked(True);root.addWidget(stack);sp=QSplitter();stack.addWidget(sp);left=QWidget();col=QVBoxLayout(left);sp.addWidget(left);search=QLineEdit();search.setPlaceholderText('搜索阵容、英雄或羁绊');col.addWidget(search);table=QTableWidget(0,5);col.addWidget(table);table.setHorizontalHeaderLabels(['评级','阵容','吃鸡%','前四%','均排']);table.horizontalHeader().setSectionResizeMode(1,QHeaderView.Stretch);table.verticalHeader().hide();table.setShowGrid(False);table.setSelectionBehavior(QAbstractItemView.SelectRows);table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+for i in [0,2,3,4]:table.setColumnWidth(i,67)
+detail=QTextBrowser();sp.addWidget(detail);sp.setSizes([560,540]);rankInfo=QLabel();col.addWidget(rankInfo)
+calc=QWidget();stack.addWidget(calc);host=QVBoxLayout(calc)
+panel=QStackedWidget();host.addWidget(panel);picker=QWidget();panel.addWidget(picker);box=QVBoxLayout(picker)
+head=QHBoxLayout();box.addLayout(head);head.addWidget(QLabel('目标人口'));pop=QSpinBox();pop.setRange(5,10);pop.setValue(8);head.addWidget(pop);head.addStretch();adv=QPushButton('更多条件');adv.setCheckable(True);head.addWidget(adv);reset=QPushButton('清空');head.addWidget(reset)
+extra=QWidget();form=QFormLayout(extra);box.addWidget(extra);extra.hide();adv.toggled.connect(extra.setVisible);edits=[]
+for label in ['已有装备','保留英雄','禁用英雄']:
+ e=QLineEdit();e.setPlaceholderText('完整名称，逗号分隔');form.addRow(label,e);edits.append(e)
+five=QCheckBox('允许五费卡');five.setChecked(True);form.addRow(five)
+def five_state(n):
+ five.setEnabled(n not in (6,7,8));five.setText('7、8 人口禁用五费卡' if not five.isEnabled() else '允许五费卡')
+ five.setVisible(five.isEnabled())
+pop.valueChanged.connect(five_state);five_state(pop.value())
+scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setFrameShape(QFrame.NoFrame);cards=QWidget();grid=QGridLayout(cards);grid.setContentsMargins(0,0,0,0);scroll.setWidget(cards);box.addWidget(scroll,1)
+selected=Counter();tiles={};summary=QLabel();summary.setWordWrap(True);box.addWidget(summary);run=QPushButton('确定 · 查看推荐方案');box.addWidget(run);run.setStyleSheet('QPushButton{background:#823f2a;font-weight:bold} QPushButton:disabled{background:#243044;color:#8896aa}')
+def adjust(t=None,delta=0):
+ if t:selected[t]=max(0,min(30,selected[t]+delta))
+ else:selected.clear()
+ for k,(tile,label,minus,plus) in tiles.items():
+  n=selected[k];label.setText(str(n));minus.setEnabled(n>0);plus.setEnabled(n<30);tile.setProperty('chosen',bool(n));tile.style().unpolish(tile);tile.style().polish(tile);tile.update()
+ summary.setText('已选 '+str(sum(selected.values()))+' 枚\u3000'+ '  '.join(f'{k}×{v}' for k,v in selected.items() if v));run.setEnabled(any(selected.values()));skin.sync()
+for i,t in enumerate(sorted(tiers)):
+ tile=QFrame();tile.setObjectName('tile');v=QVBoxLayout(tile);v.setContentsMargins(6,6,6,6);v.addWidget(QLabel(t,alignment=Qt.AlignCenter));line=QHBoxLayout();v.addLayout(line);minus=QPushButton('−');plus=QPushButton('+');number=QLabel('0',alignment=Qt.AlignCenter)
+ for button,direction in [(minus,-1),(plus,1)]:
+  button.setFixedSize(30,28);button.clicked.connect(lambda _,t=t,d=direction:adjust(t,d))
+ line.addWidget(minus);line.addWidget(number);line.addWidget(plus);tiles[t]=(tile,number,minus,plus);grid.addWidget(tile,i//6,i%6)
+adjust();reset.clicked.connect(lambda:adjust());result=QWidget();panel.addWidget(result);rv=QVBoxLayout(result);report=QTextBrowser();rv.addWidget(report);back=QPushButton('← 修改纹章');rv.addWidget(back);back.clicked.connect(lambda:panel.setCurrentIndex(0))
+palette={1:'#98999c',2:'#52d98c',3:'#63acff',4:'#cd8aff',5:'#ffd05a'}
+def colored(k):
+ if k not in units or units[k]["cost"] not in palette:return escape(name(k))
+ return badge(name(k),palette[units[k]["cost"]])
+def calculate():
+ g,k,b=[e.text() for e in edits];n=pop.value();text=','.join(f'{t}×{q}' for t,q in selected.items() if q)
+ try:
+  _,options=solve(text,n,k,b,g,five.isChecked());pages=[];seen=set();teams=[]
+  for _,_,_,a,notes,base,carry,tank in sorted(options,key=lambda x:-x[0]):
+   if carry in seen or a in teams:continue
+   seen.add(carry);teams.append(a);final=traits(a)
+   for note in notes:
+    t,_,_,num,*rest=note.split();final[t]=int(num)
+   def why(k):
+    on=active(k,final);missing=[t for t in units[k]['traits'] if t in thresholds and t not in on]
+    return colored(k)+'：'+join(f'{final[t]} {t}' for t in on)+''.join(f'　{t} 差 {min(thresholds[t])-final[t]} 名' for t in missing)
+   pretty=[]
+   for note in notes:
+    for k in sorted(a,key=lambda k:-len(name(k))):note=note.replace(name(k),colored(k))
+    pretty.append(note)
+   other=a-{carry,tank};sub=''
+   if n==10:
+    x,y=secondary(a,carry,tank);other-={x,y}
+    sub=f"<br>副C　{colored(x)} · {units[x]['cost']}费　 副坦　{colored(y)} · {units[y]['cost']}费"
+   pages.append(f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位',f"<b style='color:#e3ecfa'>主C　{colored(carry)} · {units[carry]['cost']}费</b>　 <b style='color:#e3ecfa'>主坦　{colored(tank)} · {units[tank]['cost']}费</b>"+sub)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
+   if len(pages)==3:break
+  skin.show_report('<hr>'.join('<h3>'+('首选' if not i else f'备选 {i}')+'</h3>'+v for i,v in enumerate(pages)));report.verticalScrollBar().setValue(0);panel.setCurrentIndex(1)
+ except (ValueError,AttributeError) as e:summary.setText(str(e))
+run.clicked.connect(calculate)
+transfer=QTextBrowser();stack.addWidget(transfer);config=QWidget();stack.addWidget(config);opts=QFormLayout(config);opacity=QSpinBox();opacity.setRange(55,100);opacity.setValue(int(settings.value('opacity',96)));opts.addRow('悬浮窗不透明度 %',opacity);opts.addRow(QLabel('手动进入置顶资料窗，拖动标题栏移动。手动模拟，不读取游戏。'))
+mini=QWidget(None,Qt.Window|Qt.WindowStaysOnTopHint);mini.setWindowTitle('TFTLab · 随身攻略');ml=QVBoxLayout(mini);fold=QPushButton('收起');ml.addWidget(fold);tabs=QTabWidget();ml.addWidget(tabs);views=[QTextBrowser(),QTextBrowser()];tabs.addTab(views[0],'阵容');tabs.addTab(views[1],'转阵');mini.resize(480,610)
+def toggle():
+ hide=tabs.isVisible();tabs.setVisible(not hide);fold.setText('展开攻略' if hide else '收起');ml.activate();None
+fold.clicked.connect(toggle);pin=QPushButton('置顶攻略 ↗');bar.addWidget(pin);opacity.valueChanged.connect(lambda v:(settings.setValue('opacity',v),mini.setWindowOpacity(v/100)));mini.setWindowOpacity(opacity.value()/100)
+floating=QWidget();small=QVBoxLayout(floating);small.setContentsMargins(0,0,0,0);tabs.addTab(floating,'纹章计算器');pin.setText('打开悬浮窗 ↗')
+notice=QPushButton('计算器在悬浮窗中 · 点击移回');host.addWidget(notice);notice.hide()
+def dock(toMini):
+ (small if toMini else host).addWidget(panel);notice.setVisible(toMini);panel.show();cols=2 if toMini else 6
+ for i,(tile,*_) in enumerate(tiles.values()):grid.addWidget(tile,i//cols,i%cols)
+def openMini():
+ dock(True);tabs.setCurrentIndex(2 if stack.currentIndex()==1 else 1 if stack.currentIndex()==2 else 0);mini.show();mini.raise_()
+ if tabs.isHidden():toggle()
+def closeMini(event):
+ dock(False);event.accept()
+mini.closeEvent=closeMini;notice.clicked.connect(mini.close);pin.clicked.connect(openMini)
+def select(i,*_):
+ if i<0:return
+ c=shown[i];settings.setValue('comp',c['id']);s=guide(c);r=routes(c);detail.setHtml(s);transfer.setHtml(r);views[0].setHtml(s.replace('width="56" height="42"','width="43" height="33"'));views[1].setHtml(r.replace('width="56" height="42"','width="43" height="33"'));mini.setWindowTitle('TFTLab · '+c['name'])
+def fill(q=''):
+ global shown
+ shown=skin.ranked(comps,q,board,join);table.setRowCount(0);table.setRowCount(len(shown));idx=0
+ for i,c in enumerate(shown):
+  if c['id']==settings.value('comp'):idx=i
+  pass
+  for j,v in enumerate(['T'+str('SAB'.index(c['tier'])),c['name'],c['winRate'],c['top4Rate'],c['avgPlace']]):
+   cell=QTableWidgetItem(str(v));cell.setToolTip(c['name']);table.setItem(i,j,cell)
+   if not j:cell.setForeground(Qt.GlobalColor.cyan if v=='T0' else Qt.GlobalColor.lightGray)
+ if shown:table.setCurrentCell(idx,1)
+ else:detail.setPlainText('没有匹配阵容')
+table.currentCellChanged.connect(select);skin.install(globals());search.textChanged.connect(lambda:skin.refresh());skin.refresh();w.show()
+if '--preview' in sys.argv:
+ w.resize(1600,1000);app.processEvents();w.grab().save('dashboard.png');stack.setCurrentIndex(0);app.processEvents();w.grab().save('ranking.png');openMini();app.processEvents();mini.grab().save('overlay.png');sys.exit()
+if '--test' in sys.argv:
+ for c in comps:
+  page=guide(c);routes(c)
+  for k in board(c)+list(c['carryItems']):
+   if k in units:assert colored(k) in page,k
+ for level,lo,hi,allow in [(6,2,3,True),(7,2,3,True),(8,3,4,True),(9,4,5,True),(9,4,4,False),(10,5,5,True)]:
+  for emblem in tiers:
+   for _,_,_,team,_,_,carry,tank in solve(emblem,level,'','','',allow)[1]:
+    if level==10:
+     x,y=secondary(team,carry,tank)
+     assert len({x,y,carry,tank})==4 and sum(units[k]['cost']<=2 for k in team)<=2
+    assert level!=6 or max(units[k]["cost"] for k in team)<=3
+    assert len(team)==level and {carry,tank}<=team and units[tank]['role']=='tank' and units[carry]['role']!='tank'
+    assert all(lo<=units[k]['cost']<=hi for k in (carry,tank))
+    assert any(units[k]['cost']==5 for k in team)==(level>=9 and allow)
+ print('population checks passed');pop.setValue(7);adjust('主宰',1);adjust('摇滚恶魔',1);adjust('海之歌',1);calculate();pop.setValue(10);calculate();assert '副坦' in report.toPlainText();print(report.toPlainText()[:190]);adjust();back.click()
+ stack.setCurrentIndex(1);openMini();app.processEvents();adjust(next(iter(tiers)),2);run.click();assert panel.currentIndex()==1;toggle();toggle();mini.close();assert panel.parent()==calc;print(len(tiers),len(comps));solve(next(iter(tiers)),8,'','','',True);print('OK')
+else:sys.exit(app.exec())
+
+
+
+
+

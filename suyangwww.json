@@ -1,0 +1,7430 @@
+{
+  "champions": [
+    {
+      "id": "elise",
+      "name": "伊莉丝",
+      "en": "Elise",
+      "cost": 1,
+      "traits": [
+        "离子火花",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/elise.png?v=s19skin",
+      "nick": "蜘蛛",
+      "ability": {
+        "name": "结茧",
+        "desc": "变为蜘蛛形态，获得280/330/400 %i:scaleAP%生命值。随后向本回合造成最多伤害的敌人发射蛛网，晕眩命中的第一个敌人1.5秒，并造成90/135/200 %i:scaleAP%魔法伤害。\n\n后续施放会治疗230/300/350 %i:scaleAP%生命值，然后发射蛛网。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.6,
+        "mana": 120,
+        "initMana": 60
+      }
+    },
+    {
+      "id": "zoe",
+      "name": "佐伊",
+      "en": "Zoe",
+      "cost": 1,
+      "traits": [
+        "海之歌",
+        "法师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/zoe.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "板式网球",
+        "desc": "向后方发射一颗板式网球并将其引导向相距最远的敌人，对第一个命中的敌人造成470/705/1200 %i:scaleAP%魔法伤害。如果目标阵亡，则该球继续弹射，对下一个命中的敌人造成溢出的伤害。"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 90,
+        "initMana": 15,
+        "range": 4
+      }
+    },
+    {
+      "id": "kennen",
+      "name": "凯南",
+      "en": "Kennen",
+      "cost": 1,
+      "traits": [
+        "真实伤害",
+        "护卫"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/kennen.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "电流冲击",
+        "desc": "被动：受到的所有伤害降低13/16/21 %i:scaleAP%。每秒电击邻格的敌人们，造成12/18/30 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.65,
+        "mana": 0,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "kayn",
+      "name": "凯隐",
+      "en": "Kayn",
+      "cost": 1,
+      "traits": [
+        "心之钢",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/kayn.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "夜之黑影",
+        "desc": "冲刺挥斩，对2格直线上的敌人造成120/185/285 %i:scaleAD% %i:scaleAP%物理伤害。\n\n? 心之钢升级：? 在生命值降至70%时变为暗影刺客，短暂进入不可选取状态，并在本场战斗的剩余时间内造成35%额外魔法伤害。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 30,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "katarina",
+      "name": "卡特琳娜",
+      "en": "Katarina",
+      "cost": 1,
+      "traits": [
+        "古典乐",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/katarina.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "刀锋奏鸣曲",
+        "desc": "转动身体，斩击邻格的敌人，造成120/180/285 %i:scaleAP%魔法伤害。然后，将当前目标大卸八块，造成240/360/610 %i:scaleAP%魔法伤害。命中的敌人会被沉醉8秒。\n\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 40,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "kobuko",
+      "name": "可酷伯",
+      "en": "Kobuko",
+      "cost": 1,
+      "traits": [
+        "高能流行",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/kobuko.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "燥起来！",
+        "desc": "被动：你最强大的那个【可酷伯】会获得额外生命值，数额相当于来自你【高能流行】的75%【热度】。(当前生命值：?)\n\n主动：激活强化，持续8秒，每秒治疗42/57.6/82.68 %i:scaleHealth% %i:scaleAP%生命值。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.6,
+        "mana": 90,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "ziggs",
+      "name": "吉格斯",
+      "en": "Ziggs",
+      "cost": 1,
+      "traits": [
+        "高能流行",
+        "法师",
+        "迅击鼓手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/ziggs.png?v=s19skin",
+      "nick": "炸弹人",
+      "ability": {
+        "name": "闪粉炸弹",
+        "desc": "被动：攻击造成40/60/90 %i:scaleAP%额外魔法伤害。\n\n主动：向目标投掷一颗炸弹，对其造成155/235/355 %i:scaleAP%魔法伤害，并对邻格的敌人们造成70/105/160 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 50,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "taric",
+      "name": "塔里克",
+      "en": "Taric",
+      "cost": 1,
+      "traits": [
+        "海之歌",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/taric.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "美妙回响",
+        "desc": "为【塔里克】和附近一名受伤的友军提供持续4秒的275/350/500 %i:scaleAP%护盾值。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.65,
+        "mana": 90,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "olaf",
+      "name": "奥拉夫",
+      "en": "Olaf",
+      "cost": 1,
+      "traits": [
+        "五杀乐队",
+        "摇滚恶魔",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/olaf.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "诸神黄昏摇滚",
+        "desc": "被动：攻击时，治疗自身18.5/27.7/46.06 %i:scaleHealth% %i:scaleAP%生命值。\n\n阵亡时，转而治疗至满生命值并获得100%攻击速度，但每秒持续失去22%最大生命值。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.6,
+        "mana": 0,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "neeko",
+      "name": "妮蔻",
+      "en": "Neeko",
+      "cost": 1,
+      "traits": [
+        "K/DA",
+        "安可",
+        "天才"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/neeko.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "K/DA粉丝俱乐部",
+        "desc": "召集K/DA粉丝俱乐部，向目标投掷3条彩带，每条彩带造成70/105/155 %i:scaleAP%魔法伤害。如果该伤害击杀了敌人，则永久获得1%法术加成。\n\n当前加成：?法术加成"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 40,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "sett",
+      "name": "瑟提",
+      "en": "Sett",
+      "cost": 1,
+      "traits": [
+        "心之钢",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/sett.png?v=s19skin",
+      "nick": "腕豪",
+      "ability": {
+        "name": "我行我路",
+        "desc": "被动：从所有来源获得的最大生命值提升30%。\n\n主动：回复228/260/311 %i:scaleAP% %i:scaleHealth%生命值。攻击目标两次，每次造成49/88/159 %i:scaleHealth%物理伤害。\n\n? 心之钢升级：? 每4秒回复4%最大生命值，回复量随已损失生命值提升，至多提升100%。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.6,
+        "mana": 90,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "gnar",
+      "name": "纳尔",
+      "en": "Gnar",
+      "cost": 1,
+      "traits": [
+        "五杀乐队",
+        "花式射手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/gnar.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "硬石摇滚",
+        "desc": "被动：每第三次攻击会转为投掷岩石，造成120/180/270 %i:scaleAD%物理伤害，并为【纳尔】提供9% %i:scaleAP%攻击速度。"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 3,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "yunara",
+      "name": "芸阿娜",
+      "en": "Yunara",
+      "cost": 1,
+      "traits": [
+        "离子火花",
+        "迅击鼓手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/yunara.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "青春灵蕴拳",
+        "desc": "本场战斗结束前，攻击会额外发射一颗法球，造成16/25/37 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 80,
+        "initMana": 50,
+        "range": 4
+      }
+    },
+    {
+      "id": "lillia",
+      "name": "莉莉娅",
+      "en": "Lillia",
+      "cost": 1,
+      "traits": [
+        "K/DA",
+        "护卫"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/lillia.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "我们爱你们，K/DA",
+        "desc": "治疗280/350/550 %i:scaleAP%生命值并打击目标位置，对半径1格内的敌人造成120/180/270 %i:scaleAP%魔法伤害和持续5秒的10%弱化。\n\n弱化：降低造成的伤害"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.6,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "varus",
+      "name": "韦鲁斯",
+      "en": "Varus",
+      "cost": 1,
+      "traits": [
+        "摇滚恶魔",
+        "安可"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/varus.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "一千根箭",
+        "desc": "射出一阵箭雨，对目标造成275/415/660 %i:scaleAD% %i:scaleAP%物理伤害，并对邻格的敌人们造成137.5/207.5/330 %i:scaleAD% %i:scaleAP%伤害。施加持续4秒的20%缓速。\n\n缓速：降低攻击速度"
+      },
+      "stats": {
+        "hp": 500,
+        "armor": 25,
+        "mr": 25,
+        "as": 0.7,
+        "mana": 70,
+        "initMana": 30,
+        "range": 4
+      }
+    },
+    {
+      "id": "ezreal",
+      "name": "伊泽瑞尔",
+      "en": "Ezreal",
+      "cost": 2,
+      "traits": [
+        "心之钢",
+        "安可"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/ezreal.png?v=s19skin",
+      "nick": "ez",
+      "ability": {
+        "name": "咬紧牙关",
+        "desc": "发射一枚飞弹标记目标，随后发射一道震波将其引爆。爆炸对目标造成220/330/510 %i:scaleAD% %i:scaleAP%物理伤害，并对1格内的敌人造成72.6/108.9/168.3 %i:scaleAD% %i:scaleAP%物理伤害。\n\n? 【心之钢】升级：? 引爆造成25%额外伤害。每第3次施放会改为命中半径2格内的敌人。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 35,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "illaoi",
+      "name": "俄洛伊",
+      "en": "Illaoi",
+      "cost": 2,
+      "traits": [
+        "大触打击乐",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/illaoi.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "金曲版税",
+        "desc": "主动：治疗275/325/525 %i:scaleAP%生命值并在一条长2格的直线上造成 120/180/270 %i:scaleAP%魔法伤害。\n\n任务：在玩家战斗期间施放技能时，【俄洛伊】获得2名望，且你每拥有10金币，【俄洛伊】便额外多获得1名望，每次获得名望最大值出现在70金币。在185名望时，【俄洛伊】晋升为白金认证，从而获得15%伤害减免，并且每次施放技能时转而掉落1金币。\n\n? (当前名望：?/185)? 【俄洛伊】晋升为白金认证！? (已生成金币：?)"
+      },
+      "stats": {
+        "hp": 950,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.65,
+        "mana": 90,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "nasus",
+      "name": "内瑟斯",
+      "en": "Nasus",
+      "cost": 2,
+      "traits": [
+        "古典乐",
+        "护卫"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/nasus.png?v=s19skin",
+      "nick": "狗头",
+      "ability": {
+        "name": "文艺恩主",
+        "desc": "创造一个大小为2格的华丽领域，持续5秒。在激活状态下，每秒治疗自身100/130/225 %i:scaleAP%生命值，并为领域内的友军治疗20/30/50 %i:scaleAP%生命值。敌人会受到30/45/70 %i:scaleAP%魔法伤害，如果他们的最大生命值低于【内瑟斯】，则会被沉醉。\n\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      },
+      "stats": {
+        "hp": 950,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.6,
+        "mana": 75,
+        "initMana": 25
+      }
+    },
+    {
+      "id": "karthus",
+      "name": "卡尔萨斯",
+      "en": "Karthus",
+      "cost": 2,
+      "traits": [
+        "五杀乐队",
+        "法师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/karthus.png?v=s19skin",
+      "nick": "死歌",
+      "ability": {
+        "name": "安魂曲",
+        "desc": "短暂延迟后，对当前目标造成440/660/1000 %i:scaleAP%魔法伤害。如果目标阵亡，则以70%效能重新施放该技能。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 50,
+        "initMana": 10,
+        "range": 4
+      }
+    },
+    {
+      "id": "camille",
+      "name": "卡蜜尔",
+      "en": "Camille",
+      "cost": 2,
+      "traits": [
+        "摇滚恶魔",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/camille.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "穿心钩索",
+        "desc": "被动：目标阵亡时，向下一个目标射出钩索，并对其造成90/135/210 %i:scaleAD%物理伤害。\n\n主动：挥腿横扫，在锥形范围内造成240/360/585 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 750,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 40,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "lucian",
+      "name": "卢锡安",
+      "en": "Lucian",
+      "cost": 2,
+      "traits": [
+        "爵士乐",
+        "音乐制作人",
+        "安可"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/lucian.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "冷酷追击",
+        "desc": "冲刺至附近的一个格子，随后向目标射出两发子弹，每发造成93/142/218 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 20,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "gragas",
+      "name": "古拉加斯",
+      "en": "Gragas",
+      "cost": 2,
+      "traits": [
+        "K/DA",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/gragas.png?v=s19skin",
+      "nick": "酒桶",
+      "ability": {
+        "name": "粉丝欢闹",
+        "desc": "在5秒内变得活力四射，从而每秒回复75/95.2/129.56 %i:scaleHealth% %i:scaleAP%生命值并且攻击造成117/182.6/284.68 %i:scaleHealth% %i:scaleAP%额外魔法伤害。\n\n每有一名3星【K/DA】友军，这两个效果都会提升15%。(总计提升：?)"
+      },
+      "stats": {
+        "hp": 950,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.55,
+        "mana": 80,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "qiyana",
+      "name": "奇亚娜",
+      "en": "Qiyana",
+      "cost": 2,
+      "traits": [
+        "真实伤害",
+        "非主流"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/qiyana.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "随机播放歌单",
+        "desc": "被动：【奇亚娜】的环刃会定期改变颜色，为她的技能提供加成效果。\n\n主动：冲刺，攻击一条直线上的敌人，对目标造成240/360/545 %i:scaleAD% %i:scaleAP%物理伤害，对其他命中的敌人造成120/180/272.5 %i:scaleAD% %i:scaleAP%物理伤害。\n\n红色：造成20%额外伤害\n绿色：治疗自身相当于20%造成伤害的生命值\n蓝色：返还10法力值\n金色：获得1金币，并随机使用另一种效果。(已获得金币：?)"
+      },
+      "stats": {
+        "hp": 750,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 40,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "annie",
+      "name": "安妮",
+      "en": "Annie",
+      "cost": 2,
+      "traits": [
+        "离子火花",
+        "法师",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/annie.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "就是我们点的火",
+        "desc": "获得持续4秒的350/400/550 %i:scaleAP%护盾。释放一道锥形火焰，造成80/120/180 %i:scaleAP%魔法伤害和持续4秒的1%灼烧和重伤。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.6,
+        "mana": 80,
+        "initMana": 20
+      }
+    },
+    {
+      "id": "tristana",
+      "name": "崔丝塔娜",
+      "en": "Tristana",
+      "cost": 2,
+      "traits": [
+        "高能流行",
+        "音乐制作人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/tristana.png?v=s19skin",
+      "nick": "小炮",
+      "ability": {
+        "name": "爆头狂摇",
+        "desc": "向附近3名敌人投掷炸弹并引爆，每颗炸弹造成140/210/315 %i:scaleAD% %i:scaleAP%物理伤害。最后一次引爆会改为造成280/420/630 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 55,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "lux",
+      "name": "拉克丝",
+      "en": "Lux",
+      "cost": 2,
+      "traits": [
+        "离子火花",
+        "天才"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/lux.png?v=s19skin",
+      "nick": "光辉",
+      "ability": {
+        "name": "拉克丝拉克丝射线！",
+        "desc": "将棱镜抛向空中，随后发出光束轰击棱镜。光束分裂，对目标造成 300/450/675 %i:scaleAP%魔法伤害，并对另一名附近的敌人造成160/240/360 %i:scaleAP%伤害。每有一个敌人因此阵亡，就会获得8法力值。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 40,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "renata",
+      "name": "烈娜塔·戈拉斯克",
+      "en": "Renata Glasc",
+      "cost": 2,
+      "traits": [
+        "古典乐",
+        "编舞师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/renata.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "音谋诡计",
+        "desc": "向目标发射一道音符，为其施加2层毒素。毒素层数会在15秒内持续造成160/240/580 %i:scaleAP%魔法伤害。此外，对2个附近的敌人施加1层毒素，优先选择未中毒的敌人。\n\n敌人在被施加毒素时会被沉醉3秒，如果其星级小于【烈娜塔·戈拉斯克】，则持续6秒。\n\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 45,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "lulu",
+      "name": "璐璐",
+      "en": "Lulu",
+      "cost": 2,
+      "traits": [
+        "高能流行",
+        "编舞师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/lulu.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "气氛女孩",
+        "desc": "在两种效果间轮换：\n\n奇思妙想！：为一名友军提供80/90/100% %i:scaleAP%持续衰减的攻击速度和20/30/45 %i:scaleAP%普攻附加魔法伤害，持续5秒。\n\n狂野生长：在5秒内，使一名友军的生命值提升175/260/395 %i:scaleAP%。在激活状态下，邻格的敌人们每秒受到20/30/45 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 40,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "ashe",
+      "name": "艾希",
+      "en": "Ashe",
+      "cost": 2,
+      "traits": [
+        "海之歌",
+        "迅击鼓手"
+      ],
+      "range": 5,
+      "role": "back",
+      "icon": "assets/champions/ashe.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "感觉射射射",
+        "desc": "接下来的6次攻击获得50% %i:scaleAP%攻击速度，且攻击会替换为连射3支箭矢。每支箭矢造成35/53/80 %i:scaleAD%物理伤害。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 60,
+        "initMana": 20,
+        "range": 5
+      }
+    },
+    {
+      "id": "samira",
+      "name": "莎弥拉",
+      "en": "Samira",
+      "cost": 2,
+      "traits": [
+        "古典乐",
+        "非主流",
+        "花式射手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/samira.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "子弹与玫瑰",
+        "desc": "被动：【莎弥拉】对敌人造成暴击时，目标会被沉醉7秒。\n\n主动：向当前目标射出10发子弹，每发造成42/63/95 %i:scaleAD% %i:scaleAP%伤害。\n\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      },
+      "stats": {
+        "hp": 550,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 55,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "seraphine",
+      "name": "萨勒芬妮",
+      "en": "Seraphine",
+      "cost": 2,
+      "traits": [
+        "独立音乐人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/seraphine.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "宠粉直播",
+        "desc": "独立音乐人：向目标释放音符洪流，同时为粉丝摆出造型，在2.5秒里持续造成550/825/1160 %i:scaleAP%魔法伤害。\n\n明日新星：对附近的敌人释放额外音符。\n\n超级巨星：对每个敌人投掷高音音符。"
+      },
+      "stats": {
+        "hp": 700,
+        "armor": 30,
+        "mr": 30,
+        "as": 0.75,
+        "mana": 50,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "jax",
+      "name": "贾克斯",
+      "en": "Jax",
+      "cost": 2,
+      "traits": [
+        "电子舞曲",
+        "护卫",
+        "迅击鼓手"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/jax.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "瞬间上头",
+        "desc": "被动：每第?次攻击获得强化，额外造成200/300/480 %i:scaleAP%魔法伤害。击杀目标时，会跳向新目标并施展一次强化攻击。\n\n主动：获得15%攻击速度，持续到本场战斗结束。\n\n? 【电子舞曲】升级：? 强化攻击会向距离最近的2个敌人发射光束，造成? 50/75/115 %i:scaleAP%? 50/75/115 %i:scaleAP%魔法伤害，每穿透一个敌人则伤害降低40%。"
+      },
+      "stats": {
+        "hp": 750,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.75,
+        "mana": 30,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "renekton",
+      "name": "雷克顿",
+      "en": "Renekton",
+      "cost": 2,
+      "traits": [
+        "海之歌",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/renekton.png?v=s19skin",
+      "nick": "鳄鱼",
+      "ability": {
+        "name": "鳄鱼摇滚",
+        "desc": "体型变大，获得180/230/325 %i:scaleAP%最大生命值，持续到本场战斗结束。随后旋转，从而对邻格的敌人们造成176/281.8/486.24 %i:scaleHealth% %i:scaleAD%物理伤害。"
+      },
+      "stats": {
+        "hp": 950,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.65,
+        "mana": 110,
+        "initMana": 60
+      }
+    },
+    {
+      "id": "evelynn",
+      "name": "伊芙琳",
+      "en": "Evelynn",
+      "cost": 3,
+      "traits": [
+        "K/DA",
+        "非主流"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/evelynn.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "VILLAIN(反派)",
+        "desc": "被动：战斗开始时，传送至当前目标的背后，然后获得持续15秒的隐蔽状态。处于隐蔽状态时，不可被普攻选取，在至少有3名其他友军存活时，获得50%伤害减免。\n\n主动：对当前目标造成230/345/550 %i:scaleAP%魔法伤害，并对半圆范围内的其他敌人造成90/135/215 %i:scaleAP%魔法伤害。无视敌人的40%魔法抗性。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.8,
+        "mana": 40,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "viego",
+      "name": "佛耶戈",
+      "en": "Viego",
+      "cost": 3,
+      "traits": [
+        "五杀乐队",
+        "编舞师",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/viego.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "特别对待",
+        "desc": "在目标周围召唤?把剑。短暂延迟后，将其贯穿，每把剑造成31/47/74 %i:scaleAD% %i:scaleAP%物理伤害。\n\n每参与击杀8次，就会永久获得一把剑。(当前参与击杀数：?)"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 55,
+        "mr": 55,
+        "as": 0.8,
+        "mana": 40,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "galio",
+      "name": "加里奥",
+      "en": "Galio",
+      "cost": 3,
+      "traits": [
+        "爵士乐",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/galio.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "奏响风暴",
+        "desc": "获得持续4秒的435/598/906.4 %i:scaleHealth% %i:scaleAP%护盾值。晕眩本场战斗中造成最多伤害的敌人1秒，并对其造成120/180/300 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.65,
+        "mana": 120,
+        "initMana": 50
+      }
+    },
+    {
+      "id": "kaisa",
+      "name": "卡莎",
+      "en": "Kai'Sa",
+      "cost": 3,
+      "traits": [
+        "K/DA",
+        "花式射手"
+      ],
+      "range": 5,
+      "role": "back",
+      "icon": "assets/champions/kaisa.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "弹如雨下",
+        "desc": "被动：每3次攻击发射3枚飞弹，造成39/59/95 %i:scaleAD% %i:scaleAP%物理伤害。\n\n主动：获得持续到战斗结束的15%攻击速度。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 30,
+        "initMana": 0,
+        "range": 5
+      }
+    },
+    {
+      "id": "ksante",
+      "name": "奎桑提",
+      "en": "K'Sante",
+      "cost": 3,
+      "traits": [
+        "心之钢",
+        "护卫"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/ksante.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "在你的世界！",
+        "desc": "获得550/650/800 %i:scaleAP%护盾，持续4秒。冲锋并推走目标，使目标和命中的其他敌人晕眩1.25秒。随后将目标砸下，造成150/225/360 %i:scaleAD%物理伤害。冲锋后嘲讽附近的敌人。\n\n? 心之钢升级：? 获得? 25? 25护甲和魔法抗性，普通攻击造成? 50/75/120 %i:scaleArmor% %i:scaleMR%? 50/75/120 %i:scaleArmor% %i:scaleMR%额外物理伤害。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.65,
+        "mana": 140,
+        "initMana": 70
+      }
+    },
+    {
+      "id": "bard",
+      "name": "巴德",
+      "en": "Bard",
+      "cost": 3,
+      "traits": [
+        "爵士乐",
+        "迅击鼓手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/bard.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "来与我共嗡",
+        "desc": "被动：获得【旅者号角】。在被装备的状态下，施放技能会生成经验值并且攻击会提供额外法力值。\n\n主动：召唤一波木灵，对命中的敌人造成245/365/590 %i:scaleAP%魔法伤害，每穿过一个敌人，造成的伤害就会降低30%(最低为30%)。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 80,
+        "initMana": 20,
+        "range": 4
+      }
+    },
+    {
+      "id": "braum",
+      "name": "布隆",
+      "en": "Braum",
+      "cost": 3,
+      "traits": [
+        "大触打击乐",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/braum.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "重打猛击",
+        "desc": "获得持续4秒的385/523/731 %i:scaleAP% %i:scaleHealth%护盾。然后猛击地面，对邻格的敌人们造成120/180/300 %i:scaleAP%魔法伤害，并将其晕眩1.5秒。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.6,
+        "mana": 135,
+        "initMana": 75
+      }
+    },
+    {
+      "id": "draven",
+      "name": "德莱文",
+      "en": "Draven",
+      "cost": 3,
+      "traits": [
+        "大触打击乐",
+        "花式射手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/draven.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "你让我团团转(就像把飞斧)",
+        "desc": "向目标投掷一张巨大的旋转唱片，造成155/235/370 %i:scaleAD%物理伤害。唱片会留下一个持续3秒的漩涡，使1格内的敌人每秒分摊130/200/310 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 60,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "tibbers",
+      "name": "提伯斯",
+      "en": "Tibbers",
+      "cost": 3,
+      "traits": [
+        "离子火花",
+        "护卫"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/tibbers.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "女孩最好的朋友",
+        "desc": "被动：在30%生命值时，或当你最强大的那个【安妮】阵亡时，进入狂暴状态，获得300/500/800最大生命值、100%物理加成，以及在6秒内持续衰减的200%攻击速度。\n\n主动：获得持续4秒的550/650/800 %i:scaleAP%护盾。如果已处于狂暴状态，则刷新该持续衰减的攻击速度。"
+      },
+      "stats": {
+        "armor": 50,
+        "mr": 50,
+        "as": 0.65,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "swain",
+      "name": "斯维因",
+      "en": "Swain",
+      "cost": 3,
+      "traits": [
+        "摇滚恶魔",
+        "法师",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/swain.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "残酷恶魔的行动纲领",
+        "desc": "进入恶魔形态，获得220/275/400 %i:scaleAP%最大生命值，且每秒对邻格的敌人们造成20/30/48 %i:scaleAP%魔法伤害。后续施放时治疗275/350/475 %i:scaleAP%生命值，并使伤害提升5/8/12 %i:scaleAP%。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.6,
+        "mana": 120,
+        "initMana": 70
+      }
+    },
+    {
+      "id": "malzahar",
+      "name": "玛尔扎哈",
+      "en": "Malzahar",
+      "cost": 3,
+      "traits": [
+        "作曲家",
+        "天才"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/malzahar.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "禁忌魔音",
+        "desc": "对目标发射一道光束达2秒，造成260/390/625 %i:scaleAP%魔法伤害。该能量会按一定节奏爆炸4次，对1格范围内的敌人施加持续4秒的30%魔抗击碎，且每次爆发都会造成36/54/86 %i:scaleAP%魔法伤害。\n\n魔抗击碎：降低魔法抗性"
+      },
+      "stats": {
+        "hp": 800,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.8,
+        "mana": 55,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "ekko",
+      "name": "艾克",
+      "en": "Ekko",
+      "cost": 3,
+      "traits": [
+        "真实伤害",
+        "主宰",
+        "天才"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/ekko.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "时光倒流",
+        "desc": "被动：回溯4秒内的30%所受伤害。\n\n主动：立即治疗自身，相当于正在回溯的所有伤害+125/150/200 %i:scaleAP%生命值。随后敲击当前目标，造成230/345/675 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.65,
+        "mana": 120,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "briar",
+      "name": "贝蕾亚",
+      "en": "Briar",
+      "cost": 3,
+      "traits": [
+        "离子火花",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/briar.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "零食噬击",
+        "desc": "治疗100/150/200 %i:scaleAP%生命值，并向3格内相距最远的敌人踢出一份零食。冲向它，在1格区域内造成95/145/230 %i:scaleAD%物理伤害。\n\n随后大快朵颐，在接下来的3次攻击中获得200%攻击速度，并将这些攻击替换为斩击，造成80/120/190 %i:scaleAD%物理伤害。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.8,
+        "mana": 30,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "senna",
+      "name": "赛娜",
+      "en": "Senna",
+      "cost": 3,
+      "traits": [
+        "真实伤害",
+        "音乐制作人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/senna.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "混响消亡",
+        "desc": "轰击目标，造成200/300/480 %i:scaleAD% %i:scaleAP%物理伤害并标记该目标。如果其已被标记，则转而将它引爆，造成300/450/720 %i:scaleAD% %i:scaleAP%伤害。\n\n在引爆或击杀被标记的敌人后，获得持续到战斗结束的8%伤害增幅。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 20,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "syndra",
+      "name": "辛德拉",
+      "en": "Syndra",
+      "cost": 3,
+      "traits": [
+        "海之歌",
+        "编舞师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/syndra.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "发球时间",
+        "desc": "向当前目标扣杀一记排球，造成330/495/790 %i:scaleAP%魔法伤害。它会弹射到目标身后装备最少的那个敌人，造成110/165/265 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 650,
+        "armor": 35,
+        "mr": 35,
+        "as": 0.75,
+        "mana": 30,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "amumu",
+      "name": "阿木木",
+      "en": "Amumu",
+      "cost": 3,
+      "traits": [
+        "EMO"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/amumu.png?v=s19skin",
+      "nick": "木木",
+      "ability": {
+        "name": "如此悲伤而孤独",
+        "desc": "治疗450/575/725 %i:scaleAP%生命值。向相距最近的4名敌人投掷绷带，造成100/150/240 %i:scaleAP%魔法伤害并使其晕眩1.25/1.5/1.75秒。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.65,
+        "mana": 120,
+        "initMana": 60
+      }
+    },
+    {
+      "id": "yasuo",
+      "name": "亚索",
+      "en": "Yasuo",
+      "cost": 4,
+      "traits": [
+        "真实伤害",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/yasuo.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "狂风绝息斩",
+        "desc": "冲刺并向前突刺，对一条直线内的敌人们造成180/270/1400 %i:scaleAD%物理伤害。\n\n每第3次施放会击飞当前目标，并对其造成400/600/2500 %i:scaleAD%物理伤害。然后将其猛砸下来，对1/1/2格内的敌人们造成210/315/2200 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.85,
+        "mana": 30,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "kayle",
+      "name": "凯尔",
+      "en": "Kayle",
+      "cost": 4,
+      "traits": [
+        "五杀乐队",
+        "迅击鼓手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/kayle.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "前往地狱的阶梯",
+        "desc": "被动：攻击会造成40/60/500 %i:scaleAP%额外魔法伤害。\n\n主动：在4秒内，获得80%攻击速度、无限距离，并且每次攻击都会召唤一把圣剑。随后，对目标降下剑雨，对2格内的所有敌人造成180/270/2000 %i:scaleAP%伤害，并且每把圣剑会对目标额外造成45/68/480 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 50,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "wukong",
+      "name": "孙悟空",
+      "en": "Wukong",
+      "cost": 4,
+      "traits": [
+        "国风"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/wukong.png?v=s19skin",
+      "nick": "猴子 悟空",
+      "ability": {
+        "name": "万千幻象戏法",
+        "desc": "治疗483/644.4/2349.92 %i:scaleHealth% %i:scaleAP%生命值，并在一个2格圆形范围中派出6个分身，随后分身会迅速折返。分身会从它们途经的敌人身上偷取5护甲和魔法抗性，并造成30/45/2500 %i:scaleAD%物理伤害。当它们返回时，【孙悟空】获得这些偷来的防御属性。"
+      },
+      "stats": {
+        "hp": 1350,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.65,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "shyvana",
+      "name": "希瓦娜",
+      "en": "Shyvana",
+      "cost": 4,
+      "traits": [
+        "离子火花",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/shyvana.png?v=s19skin",
+      "nick": "龙女",
+      "ability": {
+        "name": "龙之力量",
+        "desc": "被动：在70/70/95%生命值时，变身为魔龙形态。在变身状态下，获得250/450/3000最大生命值、150/150/250%攻击速度，并且每第3次攻击会在1格范围内造成100/150/3000 %i:scaleAP%额外魔法伤害。\n\n主动：获得持续4秒的? %i:scaleHealth% %i:scaleAP%护盾。"
+      },
+      "stats": {
+        "armor": 60,
+        "mr": 60,
+        "as": 0.65,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "yuumi",
+      "name": "悠米",
+      "en": "Yuumi",
+      "cost": 4,
+      "traits": [
+        "大触打击乐",
+        "安可"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/yuumi.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "女孩，把你的唱片放在 (你的头上)",
+        "desc": "投掷一张旋转光碟，对目标造成195/295/1500 %i:scaleAP%魔法伤害并堆叠在目标头顶，每秒降低其1魔法抗性。\n\n敌人拥有5枚光碟时，已堆叠的光碟会倒塌，对目标造成40%的总堆叠光碟伤害，并将除此之外的40%伤害分摊给附近的4个敌人。\n\n如果身上带有光碟的敌人阵亡，则它会转移到另一名敌人身上。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 20,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "zac",
+      "name": "扎克",
+      "en": "Zac",
+      "cost": 4,
+      "traits": [
+        "海之歌",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/zac.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "炮弹式入水！",
+        "desc": "蓄力2/2/1秒，获得15/15/50%伤害减免并治疗631/805.8/3005.44 %i:scaleAP% %i:scaleHealth%生命值。然后跃击并撞向目标，对邻格的敌人们造成250/375/3500 %i:scaleAP%魔法伤害并将其短暂击飞。"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.6,
+        "mana": 110,
+        "initMana": 60
+      }
+    },
+    {
+      "id": "alune",
+      "name": "拉露恩",
+      "en": "Alune",
+      "cost": 4,
+      "traits": [
+        "心之钢",
+        "经纪人",
+        "天才"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/alune.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "聚光灯",
+        "desc": "为目标打下聚光灯，造成315/475/2250 %i:scaleAP%魔法伤害。目标2格内的所有敌人会分摊340/510/2750 %i:scaleAP%魔法伤害。如果目标阵亡，则将溢出伤害分摊给最近的2名敌人。\n\n? 心之钢升级：? 向目标发射5道冲击波，每道造成? 30/45/72 %i:scaleAP%? 30/45/72 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 800,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.75,
+        "mana": 65,
+        "initMana": 20,
+        "range": 4
+      }
+    },
+    {
+      "id": "graves",
+      "name": "格雷福斯",
+      "en": "Graves",
+      "cost": 4,
+      "traits": [
+        "海之歌",
+        "非主流"
+      ],
+      "range": 2,
+      "role": "back",
+      "icon": "assets/champions/graves.png?v=s19skin",
+      "nick": "男枪",
+      "ability": {
+        "name": "左手腾空",
+        "desc": "接下来的2次攻击获得125%攻击速度，冲刺至目标，并且将普通攻击替换为以锥形范围发射5发子弹，每发造成47/70/360 %i:scaleAD% %i:scaleAP%物理伤害。击杀时，强化额外的一次攻击。"
+      },
+      "stats": {
+        "hp": 1100,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.6,
+        "mana": 30,
+        "initMana": 0,
+        "range": 2
+      }
+    },
+    {
+      "id": "mel",
+      "name": "梅尔",
+      "en": "Mel",
+      "cost": 4,
+      "traits": [
+        "R&B",
+        "法师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/mel.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "蓝调之锁链",
+        "desc": "发射30/30/60枚飞弹，由3个相距最近的敌人分摊，每枚飞弹造成19/29/200 %i:scaleAP%魔法伤害，并施加一层【蓝调】。每拥有3层【蓝调】，敌人受到的该技能伤害就会增加5%。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.75,
+        "mana": 40,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "yone",
+      "name": "永恩",
+      "en": "Yone",
+      "cost": 4,
+      "traits": [
+        "心之钢",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/yone.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "两面",
+        "desc": "被动：此技能根据攻击力和法术强度中较高的一项获得加成。普通攻击造成55/82/123 %i:scaleAD%物理伤害。\n\n主动：快速攻击目标及附近至多2名敌人10/10/30次，每次造成42/63/350 %i:scaleAD%物理伤害。攻击结束后，释放一道巨大斩击，对目标造成200/300/1500 %i:scaleAD%物理伤害。\n\n? 心之钢升级：? 技能额外攻击2次，并无视? 25%? 25%的护甲。"
+      },
+      "stats": {
+        "hp": 1150,
+        "armor": 70,
+        "mr": 70,
+        "as": 0.85,
+        "mana": 50,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "locke",
+      "name": "洛克",
+      "en": "Locke",
+      "cost": 4,
+      "traits": [
+        "摇滚恶魔",
+        "迅击鼓手"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/locke.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "逐罪 (驱魔大钉之歌)",
+        "desc": "被动：攻击造成45/68/500 %i:scaleAP%额外魔法伤害。敌人身上的每个标记都会使【洛克】对其造成的所有伤害提高15%。\n\n主动：向4格内相距最远的敌人投掷3枚驱魔大钉，每枚造成15/22/400 %i:scaleAP%魔法伤害，并标记所有命中的敌人。然后，传送到该敌人身边，造成125/185/2500 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "armor": 65,
+        "mr": 65,
+        "as": 0.9,
+        "mana": 25,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "jhin",
+      "name": "烬",
+      "en": "Jhin",
+      "cost": 4,
+      "traits": [
+        "古典乐",
+        "安可"
+      ],
+      "range": 5,
+      "role": "back",
+      "icon": "assets/champions/jhin.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "弦乐四重奏",
+        "desc": "被动：将1%额外攻击速度转化为0.8%物理加成。\n\n攻击会召唤小提琴发起同步攻击，造成27/41/124 %i:scaleAD%物理伤害并使该目标沉醉4秒。每第4次攻击将获得强化，造成94/141/848 %i:scaleAD% %i:scaleAP%物理伤害，并重置小提琴。\n\n从第4个序列开始，所有小提琴将持续存在，【烬】获得无限距离，并且攻击会贯穿，每命中一个目标，造成的伤害就会降低60%。"
+      },
+      "stats": {
+        "hp": 804,
+        "armor": 44,
+        "mr": 44,
+        "as": 0.84,
+        "mana": 4,
+        "initMana": 4,
+        "range": 5
+      }
+    },
+    {
+      "id": "garen",
+      "name": "盖伦",
+      "en": "Garen",
+      "cost": 4,
+      "traits": [
+        "合成器浪潮",
+        "编舞师"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/garen.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "真理之剑",
+        "desc": "治疗456/630.8/2905.44 %i:scaleHealth% %i:scaleAP%生命值，然后向当前目标发射一道波纹，对命中的敌人造成70/105/2800 %i:scaleAD%物理伤害和持续4秒的10%弱化。\n\n弱化：降低造成的伤害"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 70,
+        "mr": 70,
+        "as": 0.65,
+        "mana": 100,
+        "initMana": 30
+      }
+    },
+    {
+      "id": "yorick",
+      "name": "约里克",
+      "en": "Yorick",
+      "cost": 4,
+      "traits": [
+        "五杀乐队",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/yorick.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "死之舞",
+        "desc": "表演一段技惊四座的独奏，从而回复544/712/2337 %i:scaleHealth% %i:scaleAP%生命值，并创造一片2格大的地带，每秒对敌人们造成25/40/1250 %i:scaleAP%魔法伤害。最后一记音符会对该地带内的敌人们造成100/150/2400 %i:scaleAP%伤害和持续4秒的20%缓速。\n\n缓速：降低攻击速度"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.6,
+        "mana": 100,
+        "initMana": 50
+      }
+    },
+    {
+      "id": "leona",
+      "name": "蕾欧娜",
+      "en": "Leona",
+      "cost": 4,
+      "traits": [
+        "K/DA",
+        "护卫",
+        "经纪人"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/leona.png?v=s19skin",
+      "nick": "日女",
+      "ability": {
+        "name": "协调灯光秀",
+        "desc": "获得持续4秒的600/750/2000 %i:scaleAP%护盾值。召唤7/7/25道光束轰击附近的敌人，每道光束造成50/75/1500 %i:scaleAP%魔法伤害，并使目标的魔法抗性降低4。"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.65,
+        "mana": 115,
+        "initMana": 60
+      }
+    },
+    {
+      "id": "vayne",
+      "name": "薇恩",
+      "en": "Vayne",
+      "cost": 4,
+      "traits": [
+        "摇滚恶魔",
+        "花式射手"
+      ],
+      "range": 5,
+      "role": "back",
+      "icon": "assets/champions/vayne.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "至暗时刻",
+        "desc": "被动：在施放或被命中时，翻滚并获得持续2秒的50% %i:scaleAP%伤害减免。(4秒冷却时间)\n\n主动：接下来的3次攻击获得强化，造成175/265/2400 %i:scaleAD%物理伤害+相当于目标1.5/2.5/20%最大生命值的真实伤害。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 50,
+        "initMana": 0,
+        "range": 5
+      }
+    },
+    {
+      "id": "jinx",
+      "name": "金克丝",
+      "en": "Jinx",
+      "cost": 4,
+      "traits": [
+        "离子火花",
+        "音乐制作人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/jinx.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "轰轰砰砰",
+        "desc": "快速向附近的敌人发射? %i:scaleAS%枚飞弹，每枚造成49/74/380 %i:scaleAD% %i:scaleAP%物理伤害。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 90,
+        "initMana": 30,
+        "range": 4
+      }
+    },
+    {
+      "id": "thresh",
+      "name": "锤石",
+      "en": "Thresh",
+      "cost": 4,
+      "traits": [
+        "古典乐",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/thresh.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "魂引之灯 (再现)",
+        "desc": "被动：每6秒，使相距最远且暂未沉醉的敌人沉醉12秒。\n\n主动：治疗300/400/2000 %i:scaleAP%生命值。随后，在3秒内从至多3个附近的敌人身上汲取80/100/1000 %i:scaleAP%最大生命值。在汲取状态下，获得15%伤害减免。\n\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.6,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "alistar",
+      "name": "阿利斯塔",
+      "en": "Alistar",
+      "cost": 4,
+      "traits": [
+        "乡村音乐"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/alistar.png?v=s19skin",
+      "nick": "牛头",
+      "ability": {
+        "name": "雨中哭泣的蓝奶牛",
+        "desc": "治疗285/320/2000 %i:scaleAP%生命值，根据已损失生命值，最多可提升100%。随后猛击目标，将其周围3格内的敌人击飞1.5/1.75/8秒，并对所有命中的敌人造成100/150/2500 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 1400,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.65,
+        "mana": 155,
+        "initMana": 70
+      }
+    },
+    {
+      "id": "ahri",
+      "name": "阿狸",
+      "en": "Ahri",
+      "cost": 4,
+      "traits": [
+        "K/DA",
+        "编舞师"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/ahri.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "让星火坠落",
+        "desc": "被动：战斗开始时拥有6团狐火，并且在施放技能后获得2/2/4团，最多至14团。然后进入心流状态，移动速度提升，并强化后续技能。\n\n主动：向目标发射所有狐火，每团造成27/40/400 %i:scaleAP%魔法伤害。如果在心流状态中，改为向目标发射一颗爱心，造成235/350/2000 %i:scaleAP%魔法伤害，并将狐火分摊给2格内的所有敌人。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 30,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "阿萝拉",
+      "en": "Aurora",
+      "cost": 4,
+      "traits": [
+        "离子火花",
+        "非主流"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/aurora.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "双界缝隙",
+        "desc": "闪烁离开，并发射一道震波穿过最佳直线。该震波会对生命值最高的两名敌人造成320/480/2000 %i:scaleAP%魔法伤害，并对其余敌人造成95/145/1500 %i:scaleAP%魔法伤害。随后，闪烁回来。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.75,
+        "mana": 60,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "xayah",
+      "name": "霞",
+      "en": "Xayah",
+      "cost": 4,
+      "traits": [
+        "国风",
+        "音乐制作人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/xayah.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "羽刃飞如风中叶",
+        "desc": "召唤30/30/60根羽刃攻击当前目标，每根羽刃造成25/38/166 %i:scaleAD% %i:scaleAP%物理伤害并降低1护甲。"
+      },
+      "stats": {
+        "hp": 850,
+        "armor": 40,
+        "mr": 40,
+        "as": 0.8,
+        "mana": 60,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "nunu",
+      "name": "努努和威朗普",
+      "en": "Nunu & Willump",
+      "cost": 5,
+      "traits": [
+        "迪斯科",
+        "主唱"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/nunu.png?v=s19skin",
+      "nick": "努努",
+      "ability": {
+        "name": "迪斯科时间到！",
+        "desc": "被动：获得10/10/40法力回复。在四周缓慢滚动一颗迪斯科球，对它途经的所有敌人造成? %i:scaleAP%魔法伤害。\n\n主动：获得移动速度，并使迪斯科球的体型和伤害提升30/30/200%，持续到本场战斗结束。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.5,
+        "mana": 75,
+        "initMana": 20
+      }
+    },
+    {
+      "id": "aphelios",
+      "name": "厄斐琉斯",
+      "en": "Aphelios",
+      "cost": 5,
+      "traits": [
+        "心之钢"
+      ],
+      "range": 5,
+      "role": "back",
+      "icon": "assets/champions/aphelios.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "“邦呀 邦呀 邦呀”",
+        "desc": "被动：每进行4次普通攻击，获得一枚飞轮，至多15枚。每枚已装备的飞轮都会使普通攻击造成7/10/200 %i:scaleAD%额外物理伤害。集齐15枚后，获得30/30/500%攻击力和无限攻击距离。\n\n主动：向最近的3名敌人发射弩箭，造成340/510/3300 %i:scaleAD% %i:scaleAP%物理伤害，随后分裂为16支弩箭，对沿途的敌人造成51/76.5/3300 %i:scaleAD% %i:scaleAP%物理伤害。获得75%攻击速度，持续4秒。\n\n? 心之钢升级：? 战斗开始时便装备5枚飞轮。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 180,
+        "initMana": 40,
+        "range": 5
+      }
+    },
+    {
+      "id": "missfortune",
+      "name": "厄运小姐",
+      "en": "Miss Fortune",
+      "cost": 5,
+      "traits": [
+        "8比特音乐",
+        "音乐制作人"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/missfortune.png?v=s19skin",
+      "nick": "女枪",
+      "ability": {
+        "name": "弹球奇才",
+        "desc": "向目标发射一颗弹球，造成165/250/2245 %i:scaleAD% %i:scaleAP%物理伤害。弹球命中敌人后会继续弹跳，直至累计对敌人造成12次伤害，每次命中都会使它的伤害降低30%。(最低伤害：20%)"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 50,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "taliyah",
+      "name": "塔莉垭",
+      "en": "Taliyah",
+      "cost": 5,
+      "traits": [
+        "海之歌",
+        "安可"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/taliyah.png?v=s19skin",
+      "nick": "岩雀",
+      "ability": {
+        "name": "人群冲浪",
+        "desc": "向目标投掷3块岩石，每块造成200/300/2000 %i:scaleAP%魔法伤害。\n\n每第3/3/1次施放时，转而迅速变换位置并沿直线冲浪。命中的敌人会受到160/240/2000 %i:scaleAP%+相当于其3/4/50% %i:scaleAP%最大生命值的魔法伤害，并被短暂击飞。"
+      },
+      "stats": {
+        "hp": 950,
+        "armor": 50,
+        "mr": 50,
+        "as": 0.8,
+        "mana": 40,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "nidalee",
+      "name": "奈德丽",
+      "en": "Nidalee",
+      "cost": 5,
+      "traits": [
+        "马里亚奇",
+        "编舞师"
+      ],
+      "range": 6,
+      "role": "back",
+      "icon": "assets/champions/nidalee.png?v=s19skin",
+      "nick": "豹女",
+      "ability": {
+        "name": "猛扑派对/生命之舞",
+        "desc": "猛扑派对：对敌人们猛扑4/4/99次，每次造成125/185/2000 %i:scaleAP%魔法伤害，每次猛扑的伤害提升40/40/75%。\n\n生命之舞：治疗325/500/2000 %i:scaleAP%。随后对当前目标投掷标枪，造成360/540/3000 %i:scaleAP%魔法伤害并在其周围散落3朵花。花朵会在短暂延迟后，对半径1格内的敌人造成80/120/500 %i:scaleAP%魔法伤害。\n\n在美洲狮形态下施放【猛扑派对】，在人类形态下施放【生命之舞】。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.8,
+        "mana": 45,
+        "initMana": 20,
+        "range": 6
+      }
+    },
+    {
+      "id": "twistedfate",
+      "name": "崔斯特",
+      "en": "Twisted Fate",
+      "cost": 5,
+      "traits": [
+        "探戈",
+        "花式射手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/twistedfate.png?v=s19skin",
+      "nick": "卡牌",
+      "ability": {
+        "name": "百搭可塔朵",
+        "desc": "被动：战斗开始时，商店中每有一个弈子，便抽一张牌。如果你的商店本回合已刷新过，则根据已抽到的卡牌获得战利品！\n\n? 两条及以下：1/1/100金币\n? 三条：随机弈子\n? 四条：神秘宝箱\n? 五条：皇家神秘宝箱！\n\n主动：接下来的5次攻击获得100%攻击速度，并替换为投掷卡牌，对目标造成100/150/2000 %i:scaleAP%魔法伤害，并对附近2名敌人造成30/45/1000 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 50,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "vladimir",
+      "name": "弗拉基米尔",
+      "en": "Vladimir",
+      "cost": 5,
+      "traits": [
+        "古典乐",
+        "法师"
+      ],
+      "range": 2,
+      "role": "back",
+      "icon": "assets/champions/vladimir.png?v=s19skin",
+      "nick": "吸血鬼",
+      "ability": {
+        "name": "歌剧魅影",
+        "desc": "被动：获得30/30/100%全能吸血。处于减益状态的敌人陷入沉醉。\n\n主动：对3个相距最近的敌人造成120/180/999 %i:scaleAP%魔法伤害和持续3秒的沉醉。\n\n每第5/5/1次施放技能时，会在棋盘上掉落一盏吊灯。吊灯会对所有敌人造成400/640/9999 %i:scaleAP%魔法伤害，敌人每远离爆炸中心一格，这个伤害就会降低10%。\n\n减益：灼烧、重伤、魔抗击碎、护甲击碎、破法、弱化、缓速、易损"
+      },
+      "stats": {
+        "hp": 1150,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.75,
+        "mana": 40,
+        "initMana": 0,
+        "range": 2
+      }
+    },
+    {
+      "id": "teemo",
+      "name": "提莫",
+      "en": "Teemo",
+      "cost": 5,
+      "traits": [
+        "高能流行",
+        "气氛大王"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/teemo.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "病毒式传播",
+        "desc": "被动：攻击会施加病毒效果，在15秒里持续造成85/130/1337 %i:scaleAP%魔法伤害。被感染的敌人阵亡时会变成丧尸，追踪未受感染的敌人并自爆，对邻格的敌人们造成70/105/800 %i:scaleAP%伤害并施加病毒效果。\n\n主动：投掷一个蘑菇，对半径3格内的敌人施加病毒效果，并造成460/725/13337 %i:scaleAP%魔法伤害，每远离中心一格，该伤害就会降低20%。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 100,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "leesin",
+      "name": "李青",
+      "en": "Lee Sin",
+      "cost": 5,
+      "traits": [
+        "国风"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/leesin.png?v=s19skin",
+      "nick": "盲僧",
+      "ability": {
+        "name": "天界连击，震慑苍穹",
+        "desc": "释放一套强力的2/2/99段连击，以神龙猛击起手，并依次施展后续招式。后续释放会延长连招长度。\n\n神龙猛击：对目标造成190/300/10560 %i:scaleAD% %i:scaleAP%物理伤害。在2格内的其他敌人会受到40%的该伤害。\n\n风回雷转：对目标造成256.5/405/14256 %i:scaleAD% %i:scaleAP%物理伤害，并将其击飞1/1/10秒。在1格内的其他敌人会受到50%的该伤害。\n\n天穹重拳：对目标造成475/750/26400 %i:scaleAD% %i:scaleAP%物理伤害并标记该目标。如果该目标已被标记，则该次重拳将直击要害，造成400%额外真实伤害。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 70,
+        "mr": 70,
+        "as": 0.85,
+        "mana": 50,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "gwen",
+      "name": "格温",
+      "en": "Gwen",
+      "cost": 5,
+      "traits": [
+        "离子火花",
+        "灵罗吉他"
+      ],
+      "range": 2,
+      "role": "back",
+      "icon": "assets/champions/gwen.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "长夜发亮的花火",
+        "desc": "被动：攻击对目标额外造成60/90/1000 %i:scaleAP%魔法伤害，对锥形范围内的其他敌人造成22/35/500 %i:scaleAP%魔法伤害。冲刺至新目标。\n\n主动：在战场上召唤一把巨大的剪刀。短暂延迟后，在目标处切出一道横线，对所有命中的敌人造成90/135/4000 %i:scaleAP%魔法伤害，以及由他们分摊的830/1300/8000 %i:scaleAP%伤害。如果命中的敌人数量不超过1个，则返还50/50/200法力值。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.8,
+        "mana": 100,
+        "initMana": 0,
+        "range": 2
+      }
+    },
+    {
+      "id": "zeri",
+      "name": "泽丽",
+      "en": "Zeri",
+      "cost": 5,
+      "traits": [
+        "哥特",
+        "迅击鼓手"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/zeri.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "午夜镭射",
+        "desc": "在棋盘上快速冲刺，将6道激光瞄准当前目标。激光连续发射，每道激光对命中的敌人们造成165/245/1500 %i:scaleAD% %i:scaleAP%物理伤害，并无视其40%护甲。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.8,
+        "mana": 150,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "pyke",
+      "name": "派克",
+      "en": "Pyke",
+      "cost": 5,
+      "traits": [
+        "摇滚恶魔",
+        "非主流"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/pyke.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "赐你处决",
+        "desc": "被动：每当一名敌人生命值低于10/10/93% %i:scaleAP%时，立即对其施放技能，然后冲刺回当前目标。\n\n主动：对目标造成320/515/4000 %i:scaleAD%物理伤害，并对一个X型区域内的敌人们造成100/150/800 %i:scaleAD%伤害。处决任何生命值低于10/10/93% %i:scaleAP%的敌人。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.9,
+        "mana": 30,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "rell",
+      "name": "芮尔",
+      "en": "Rell",
+      "cost": 5,
+      "traits": [
+        "R&B",
+        "节奏大师"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/rell.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "韵律爆音 / 金属小马俱乐部",
+        "desc": "韵律爆音：在4秒期间，获得650/800/2000 %i:scaleAP%护盾值，并召唤3个扬声器。扬声器每秒释放一道音波，对命中的敌人造成104/156/1950 %i:scaleArmor% %i:scaleMR%魔法伤害。\n\n金属小马俱乐部：猛击一个敌群，对中心的敌人造成124.8/187.2/39000 %i:scaleArmor% %i:scaleMR%魔法伤害，以及由2格范围内的敌人分摊的187.2/280.8/39000 %i:scaleArmor% %i:scaleMR%伤害。\n\n非骑乘状态施放【韵律爆音】，骑乘状态施放【金属小马俱乐部】。"
+      },
+      "stats": {
+        "hp": 1400,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.7,
+        "mana": 100,
+        "initMana": 40
+      }
+    },
+    {
+      "id": "mordekaiser",
+      "name": "莫德凯撒",
+      "en": "Mordekaiser",
+      "cost": 5,
+      "traits": [
+        "五杀乐队"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/mordekaiser.png?v=s19skin",
+      "nick": "铁男",
+      "ability": {
+        "name": "末日之手",
+        "desc": "短暂获得40%伤害减免。召唤一只利爪，在一条宽广的直线上造成100/150/800 %i:scaleAP%魔法伤害。相距最近的4名敌人受到的伤害提升25%，并被拉向【莫德凯撒】。\n\n在战斗的剩余时间里，获得20%全能吸血与+1攻击距离，同时将普通攻击替换为猛击，对目标造成300/480/3000 %i:scaleAP%魔法伤害，并对2格内的所有其他敌人造成70/105/1500 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.5,
+        "mana": 60,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "drmundo",
+      "name": "蒙多医生",
+      "en": "Dr. Mundo",
+      "cost": 5,
+      "traits": [
+        "唱片大亨",
+        "经纪人"
+      ],
+      "range": 1,
+      "role": "tank",
+      "icon": "assets/champions/drmundo.png?v=s19skin",
+      "nick": "蒙多",
+      "ability": {
+        "name": "大买卖",
+        "desc": "被动：当【蒙多医生】拥有3000或更多最大生命值时，会进入【斗志满满】状态，从而获得25/25/300%最大生命值，并使攻击额外造成89/145.2/5212 %i:scaleHealth%魔法伤害。\n\n主动：在5/5/3.5秒内回复555/709/7212 %i:scaleHealth%生命值，并每秒对2/2/5格内的所有敌人造成25/39.4/218.48 %i:scaleHealth% %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.6,
+        "mana": 80,
+        "initMana": 20
+      }
+    },
+    {
+      "id": "vi",
+      "name": "蔚",
+      "en": "Vi",
+      "cost": 5,
+      "traits": [
+        "电子舞曲",
+        "主宰"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/vi.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "节拍痛击",
+        "desc": "召唤2只巨大的全息拳头。获得300/400/500 %i:scaleAP%护盾，持续2秒，并为附近2/2/10名友军提供125/165/215 %i:scaleAP%护盾。猛击目标5/5/40次，每次对其造成130/200/1000 %i:scaleAD%物理伤害，并对2格内的所有其他敌人造成35/55/400 %i:scaleAD%伤害。\n\n? 电子舞曲升级：? 额外猛击一次，并回复相当于此技能所造成伤害15%的生命值。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.9,
+        "mana": 50,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "janna",
+      "name": "迦娜",
+      "en": "Janna",
+      "cost": 5,
+      "traits": [
+        "乐风仙子",
+        "国风",
+        "天才"
+      ],
+      "range": 4,
+      "role": "back",
+      "icon": "assets/champions/janna.png?v=s19skin",
+      "nick": "风女",
+      "ability": {
+        "name": "天风赞歌",
+        "desc": "向附近至多3个敌人释放天龙，每只天龙造成155/250/9999 %i:scaleAP%魔法伤害。\n\n施放第4/4/1次技能后，天风将席卷全场，在45秒内对所有敌人造成1800/2700/9000 %i:scaleAP%魔法伤害。"
+      },
+      "stats": {
+        "hp": 900,
+        "armor": 45,
+        "mr": 45,
+        "as": 0.85,
+        "mana": 45,
+        "initMana": 0,
+        "range": 4
+      }
+    },
+    {
+      "id": "akali",
+      "name": "阿卡丽",
+      "en": "Akali",
+      "cost": 5,
+      "traits": [
+        "K/DA"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/akali.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "滑板少女",
+        "desc": "踩着滑板滑过由未被喷涂的敌人所连成的最长直线，对这些敌人造成80/120/5999 %i:scaleAD% %i:scaleAP%物理伤害并且对他们及沿途的格子喷涂颜料。被涂上颜料或处于颜料格子上的敌人会被施加10%的易损效果。\n\n每施放3次技能后，将引燃颜料，对所有被涂上颜料或处于颜料格子上的敌人造成260/390/19496.75 %i:scaleAD% %i:scaleAP%物理伤害。\n\n易损：提升受到的伤害"
+      },
+      "altAbility": {
+        "label": "真实伤害形态",
+        "name": "像多米诺被推翻",
+        "desc": "B面被动：每参与击杀4次，获得1/1/10玩家生命值。(?/4)\n\n主动：快速斩击当前目标，造成520/780/9999 %i:scaleAP%魔法伤害，对坦克额外造成50%伤害。在施放技能的状态下，获得25%伤害减免并且无法被攻击选作目标。\n\n随后，闪烁越过目标并投掷一枚炸弹，造成620/930/9999 %i:scaleAP%魔法伤害，该伤害由2/2/8格内的所有敌人分摊。"
+      },
+      "stats": {
+        "hp": 1200,
+        "armor": 60,
+        "mr": 60,
+        "as": 0.85,
+        "mana": 45,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "smeech",
+      "name": "史密奇",
+      "en": "Smeech",
+      "cost": 7,
+      "traits": [
+        "爵士乐",
+        "舞者"
+      ],
+      "range": 1,
+      "role": "fighter",
+      "icon": "assets/champions/smeech.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "节奏上扬",
+        "desc": "被动：每次攻击获得1/1/4到4/4/10节拍值。每4秒施放一次。\n\n主动：获得持续3/3/10秒的250/375/40000 %i:scaleAP%护盾并对2格内的所有敌人造成100/150/4000 %i:scaleAD%物理伤害。随后打击当前目标4次，每次造成215/325/2600 %i:scaleAD%物理伤害+12/18/350 %i:scaleAD%×节拍值的物理伤害。\n\n在释放15节拍值后，获得一个你并未激活的羁绊纹章，并提升所需节拍值数量。\n\n(已释放节拍值：?/15)"
+      },
+      "stats": {
+        "hp": 1300,
+        "armor": 65,
+        "mr": 65,
+        "as": 0.9,
+        "mana": 4,
+        "initMana": 0
+      }
+    },
+    {
+      "id": "sona",
+      "name": "娑娜",
+      "en": "Sona",
+      "cost": 7,
+      "traits": [
+        "音乐总监",
+        "合奏"
+      ],
+      "range": 10,
+      "role": "back",
+      "icon": "assets/champions/sona.png?v=s19skin",
+      "nick": "琴女",
+      "ability": {
+        "name": "客串：娑娜",
+        "desc": "被动：无法攻击，转而每3秒获得?法力值，对3/3/10个相距最近的敌人造成120/180/1000 %i:scaleAP%魔法伤害，并且使2/2/5名友军获得持续3/3/10秒的40/65/9999 %i:scaleAP%护盾值。【娑娜】获得不可阻挡效果。\n\n主动：在战场上释放一道音波，造成由所有敌人分摊的1500/2400/9999999 %i:scaleAP%魔法伤害，并晕眩他们2/2/30秒。友军获得由他们分摊且持续5/5/10秒的250/450/99999 %i:scaleAP%护盾值。"
+      },
+      "stats": {
+        "armor": 50,
+        "mr": 50,
+        "as": 0.8,
+        "mana": 240,
+        "initMana": 0,
+        "range": 10
+      }
+    },
+    {
+      "id": "rakan",
+      "name": "洛",
+      "en": "Rakan",
+      "cost": 7,
+      "traits": [
+        "幻翎BOYS",
+        "编舞师"
+      ],
+      "range": 2,
+      "role": "back",
+      "icon": "assets/champions/rakan.png?v=s19skin",
+      "nick": "",
+      "ability": {
+        "name": "翩若孔雀",
+        "desc": "冲向附近的一群敌人，然后猛掷8/8/32根羽毛，由1格内的敌人们分摊，每根造成115/190/2400 %i:scaleAP%魔法伤害。\n\n【洛】的本尊会命中2格内的敌人，并将他们短暂击飞。"
+      },
+      "stats": {
+        "hp": 1450,
+        "armor": 80,
+        "mr": 80,
+        "as": 0.9,
+        "mana": 55,
+        "initMana": 0,
+        "range": 2
+      }
+    },
+    {
+      "id": "baron",
+      "name": "纳什男爵",
+      "en": "Baron Nashor",
+      "cost": 7,
+      "traits": [
+        "一只怪乐团"
+      ],
+      "range": 2,
+      "role": "back",
+      "icon": "assets/champions/baron.png?v=s19skin",
+      "nick": "大龙",
+      "ability": {
+        "name": "乐团成团",
+        "desc": "召唤一支8人乐团和一只即兴先锋，将所有敌人击飞1秒，并造成550/825/2475 %i:scaleAD%物理伤害和650/1000/3000 %i:scaleAP%魔法伤害，由所有敌人分摊。\n\n每个小兵攻击4次，每次攻击造成33/50/250 %i:scaleAD%物理伤害。"
+      },
+      "stats": {
+        "hp": 2500,
+        "armor": 80,
+        "mr": 80,
+        "as": 0.55,
+        "mana": 120,
+        "initMana": 80,
+        "range": 2
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "recurve_bow",
+      "api": "DA_Component_RecurveBow",
+      "name": "反曲之弓",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_RecurveBow.png",
+      "nick": "弓 反曲弓",
+      "recipe": []
+    },
+    {
+      "id": "tear",
+      "api": "DA_Component_TearOfTheGoddess",
+      "name": "女神之泪",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_TearOfTheGoddess.png",
+      "nick": "水滴 眼泪",
+      "recipe": []
+    },
+    {
+      "id": "giants_belt",
+      "api": "DA_Component_GiantsBelt",
+      "name": "巨人腰带",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_GiantsBelt.png",
+      "nick": "腰带",
+      "recipe": []
+    },
+    {
+      "id": "sparring_gloves",
+      "api": "DA_Component_SparringGloves",
+      "name": "拳套",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_SparringGloves.png",
+      "nick": "拳套",
+      "recipe": []
+    },
+    {
+      "id": "large_rod",
+      "api": "DA_Component_NeedlesslyLargeRod",
+      "name": "无用大棒",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_NeedlesslyLargeRod.png",
+      "nick": "大棒",
+      "recipe": []
+    },
+    {
+      "id": "bf_sword",
+      "api": "DA_Component_BFSword",
+      "name": "暴风大剑",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_BFSword.png",
+      "nick": "大剑",
+      "recipe": []
+    },
+    {
+      "id": "negatron_cloak",
+      "api": "DA_Component_NegatronCloak",
+      "name": "负极斗篷",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_NegatronCloak.png",
+      "nick": "斗篷 魔抗",
+      "recipe": []
+    },
+    {
+      "id": "spatula",
+      "api": "DA_Component_Spatula",
+      "name": "金铲铲",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_Spatula.png",
+      "nick": "铲子 金铲",
+      "recipe": []
+    },
+    {
+      "id": "frying_pan",
+      "api": "DA_Component_FryingPan",
+      "name": "金锅锅",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_FryingPan.png",
+      "nick": "锅 金锅",
+      "recipe": []
+    },
+    {
+      "id": "chain_vest",
+      "api": "DA_Component_ChainVest",
+      "name": "锁子甲",
+      "kind": "component",
+      "icon": "assets/items/DA_Component_ChainVest.png",
+      "nick": "甲 锁子甲",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_infinityforce",
+      "api": "DA_Artifact_InfinityForce",
+      "name": "三相之力",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_InfinityForce.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_zhonyasparadox",
+      "api": "DA_Artifact_ZhonyasParadox",
+      "name": "中娅悖论",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_ZhonyasParadox.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_lightshieldcrest",
+      "api": "DA_Artifact_LightshieldCrest",
+      "name": "光盾徽章",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_LightshieldCrest.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_randuinsomen",
+      "api": "DA_RanduinsOmen",
+      "name": "兰顿之兆",
+      "kind": "completed",
+      "icon": "assets/items/DA_RanduinsOmen.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_zzrotportal",
+      "api": "DA_ZZRotPortal",
+      "name": "兹若特传送门",
+      "kind": "completed",
+      "icon": "assets/items/DA_ZZRotPortal.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "crownguard",
+      "api": "DA_Crownguard",
+      "name": "冕卫",
+      "kind": "completed",
+      "icon": "assets/items/DA_Crownguard.png",
+      "nick": "",
+      "recipe": [
+        "large_rod",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "da_artifact_ludenstempest",
+      "api": "DA_Artifact_LudensTempest",
+      "name": "卢登的激荡",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_LudensTempest.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "protectors_vow",
+      "api": "DA_ProtectorsVow",
+      "name": "圣盾使的誓约",
+      "kind": "completed",
+      "icon": "assets/items/DA_ProtectorsVow.png",
+      "nick": "冰甲 誓约",
+      "recipe": [
+        "chain_vest",
+        "tear"
+      ]
+    },
+    {
+      "id": "steadfast_heart",
+      "api": "DA_SteadfastHeart",
+      "name": "坚定之心",
+      "kind": "completed",
+      "icon": "assets/items/DA_SteadfastHeart.png",
+      "nick": "",
+      "recipe": [
+        "chain_vest",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_zekesherald",
+      "api": "DA_ZekesHerald",
+      "name": "基克的先驱",
+      "kind": "completed",
+      "icon": "assets/items/DA_ZekesHerald.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "edge_of_night",
+      "api": "DA_EdgeOfNight",
+      "name": "夜之锋刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_EdgeOfNight.png",
+      "nick": "夜刃",
+      "recipe": [
+        "bf_sword",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "da_artifact_mogulsmail",
+      "api": "DA_Artifact_MogulsMail",
+      "name": "大亨之铠",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_MogulsMail.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "archangel",
+      "api": "DA_ArchangelsStaff",
+      "name": "大天使之杖",
+      "kind": "completed",
+      "icon": "assets/items/DA_ArchangelsStaff.png",
+      "nick": "大天使",
+      "recipe": [
+        "large_rod",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_heavenscale19_heavenlyprayer",
+      "api": "DA_Heavenscale19_HeavenlyPrayer",
+      "name": "天祈绘卷",
+      "kind": "completed",
+      "icon": "assets/items/DA_Heavenscale19_HeavenlyPrayer.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_silvermeredawn",
+      "api": "DA_Artifact_SilvermereDawn",
+      "name": "密银黎明",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_SilvermereDawn.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "giant_slayer",
+      "api": "DA_GiantSlayer",
+      "name": "巨人杀手",
+      "kind": "completed",
+      "icon": "assets/items/DA_GiantSlayer.png",
+      "nick": "巨杀",
+      "recipe": [
+        "bf_sword",
+        "recurve_bow"
+      ]
+    },
+    {
+      "id": "da_artifact_titanichydra",
+      "api": "DA_Artifact_TitanicHydra",
+      "name": "巨型九头蛇",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_TitanicHydra.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "dragons_claw",
+      "api": "DA_DragonsClaw",
+      "name": "巨龙之爪",
+      "kind": "completed",
+      "icon": "assets/items/DA_DragonsClaw.png",
+      "nick": "龙牙",
+      "recipe": [
+        "negatron_cloak",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "da_artifact_lichbane",
+      "api": "DA_Artifact_LichBane",
+      "name": "巫妖之祸",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_LichBane.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_bard19_uniqueitem",
+      "api": "DA_Bard19_UniqueItem",
+      "name": "巴德的旅者号角",
+      "kind": "completed",
+      "icon": "assets/items/DA_Bard19_UniqueItem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_cappajuice",
+      "api": "DA_Artifact_CappaJuice",
+      "name": "帽子饮品",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_CappaJuice.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_luckyitemchest",
+      "api": "DA_LuckyItemChest",
+      "name": "幸运装备宝箱",
+      "kind": "completed",
+      "icon": "assets/items/DA_LuckyItemChest.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_heavenscale19_dangerousitem",
+      "api": "DA_Heavenscale19_DangerousItem",
+      "name": "异兽绘卷",
+      "kind": "completed",
+      "icon": "assets/items/DA_Heavenscale19_DangerousItem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "strikers_flail",
+      "api": "DA_StrikersFlail",
+      "name": "强袭者的链枷",
+      "kind": "completed",
+      "icon": "assets/items/DA_StrikersFlail.png",
+      "nick": "破防者 强袭者",
+      "recipe": [
+        "giants_belt",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_artifact_hellfirehatchet",
+      "api": "DA_Artifact_HellfireHatchet",
+      "name": "恶火小斧",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_HellfireHatchet.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_scissorsalvager",
+      "api": "DA_ScissorSalvager",
+      "name": "打捞术",
+      "kind": "completed",
+      "icon": "assets/items/DA_ScissorSalvager.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_gamblersblade",
+      "api": "DA_Artifact_GamblersBlade",
+      "name": "投机者之刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_GamblersBlade.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "spirit_visage",
+      "api": "DA_SpiritVisage",
+      "name": "振奋盔甲",
+      "kind": "completed",
+      "icon": "assets/items/DA_SpiritVisage.png",
+      "nick": "振奋",
+      "recipe": [
+        "giants_belt",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_artifact_seekersarmguard",
+      "api": "DA_Artifact_SeekersArmguard",
+      "name": "探索者的护臂",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_SeekersArmguard.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_statikkshiv",
+      "api": "DA_Artifact_StatikkShiv",
+      "name": "斯塔缇克电刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_StatikkShiv.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "steraks",
+      "api": "DA_SteraksGage",
+      "name": "斯特拉克的挑战护手",
+      "kind": "completed",
+      "icon": "assets/items/DA_SteraksGage.png",
+      "nick": "血手",
+      "recipe": [
+        "bf_sword",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "infinity_edge",
+      "api": "DA_InfinityEdge",
+      "name": "无尽之刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_InfinityEdge.png",
+      "nick": "无尽",
+      "recipe": [
+        "bf_sword",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "sunfire",
+      "api": "DA_SunfireCape",
+      "name": "日炎斗篷",
+      "kind": "completed",
+      "icon": "assets/items/DA_SunfireCape.png",
+      "nick": "日炎",
+      "recipe": [
+        "chain_vest",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "da_artifact_witsend",
+      "api": "DA_Artifact_WitsEnd",
+      "name": "智慧末刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_WitsEnd.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "last_whisper",
+      "api": "DA_LastWhisper",
+      "name": "最后的轻语",
+      "kind": "completed",
+      "icon": "assets/items/DA_LastWhisper.png",
+      "nick": "轻语",
+      "recipe": [
+        "recurve_bow",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "shojin",
+      "api": "DA_SpearOfShojin",
+      "name": "朔极之矛",
+      "kind": "completed",
+      "icon": "assets/items/DA_SpearOfShojin.png",
+      "nick": "青龙刀",
+      "recipe": [
+        "bf_sword",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_masterworkupgrade",
+      "api": "DA_MasterworkUpgrade",
+      "name": "杰作升级",
+      "kind": "completed",
+      "icon": "assets/items/DA_MasterworkUpgrade.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_blightingjewel",
+      "api": "DA_Artifact_BlightingJewel",
+      "name": "枯萎珠宝",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_BlightingJewel.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "bramble_vest",
+      "api": "DA_BrambleVest",
+      "name": "棘刺背心",
+      "kind": "completed",
+      "icon": "assets/items/DA_BrambleVest.png",
+      "nick": "反甲",
+      "recipe": [
+        "chain_vest",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "hand_of_justice",
+      "api": "DA_HandOfJustice",
+      "name": "正义之手",
+      "kind": "completed",
+      "icon": "assets/items/DA_HandOfJustice.png",
+      "nick": "正义",
+      "recipe": [
+        "tear",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "deathblade",
+      "api": "DA_Deathblade",
+      "name": "死亡之刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_Deathblade.png",
+      "nick": "杀人剑",
+      "recipe": [
+        "bf_sword",
+        "bf_sword"
+      ]
+    },
+    {
+      "id": "da_artifact_deathsdefiance",
+      "api": "DA_Artifact_DeathsDefiance",
+      "name": "死亡蔑视",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_DeathsDefiance.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "quicksilver",
+      "api": "DA_Quicksilver",
+      "name": "水银",
+      "kind": "completed",
+      "icon": "assets/items/DA_Quicksilver.png",
+      "nick": "",
+      "recipe": [
+        "negatron_cloak",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_artifact_eternalpact",
+      "api": "DA_Artifact_EternalPact",
+      "name": "永恒契约",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_EternalPact.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "titans_resolve",
+      "api": "DA_TitansResolve",
+      "name": "泰坦的坚决",
+      "kind": "completed",
+      "icon": "assets/items/DA_TitansResolve.png",
+      "nick": "泰坦",
+      "recipe": [
+        "recurve_bow",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "hextech_gunblade",
+      "api": "DA_HextechGunblade",
+      "name": "海克斯科技枪刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_HextechGunblade.png",
+      "nick": "科技枪",
+      "recipe": [
+        "bf_sword",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "krakens_fury",
+      "api": "DA_KrakensFury",
+      "name": "海妖之怒",
+      "kind": "completed",
+      "icon": "assets/items/DA_KrakensFury.png",
+      "nick": "海妖",
+      "recipe": [
+        "recurve_bow",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "rabadon",
+      "api": "DA_RabadonsDeathcap",
+      "name": "灭世者的死亡之帽",
+      "kind": "completed",
+      "icon": "assets/items/DA_RabadonsDeathcap.png",
+      "nick": "帽子 大帽",
+      "recipe": [
+        "large_rod",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "warmog",
+      "api": "DA_WarmogsArmor",
+      "name": "狂徒铠甲",
+      "kind": "completed",
+      "icon": "assets/items/DA_WarmogsArmor.png",
+      "nick": "狂徒",
+      "recipe": [
+        "giants_belt",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "da_artifact_snipersfocus",
+      "api": "DA_Artifact_SnipersFocus",
+      "name": "狙击手的专注",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_SnipersFocus.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "jeweled_gauntlet",
+      "api": "DA_JeweledGauntlet",
+      "name": "珠光护手",
+      "kind": "completed",
+      "icon": "assets/items/DA_JeweledGauntlet.png",
+      "nick": "法爆",
+      "recipe": [
+        "large_rod",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_artifact_rapidfirecannon",
+      "api": "DA_Artifact_RapidFireCannon",
+      "name": "疾射火炮",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_RapidFireCannon.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "gargoyle",
+      "api": "DA_GargoyleStoneplate",
+      "name": "石像鬼石板甲",
+      "kind": "completed",
+      "icon": "assets/items/DA_GargoyleStoneplate.png",
+      "nick": "板甲 石像鬼",
+      "recipe": [
+        "chain_vest",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "da_artifact_hullcrusher",
+      "api": "DA_Artifact_Hullcrusher",
+      "name": "碎舰者",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_Hullcrusher.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_forbiddenidol",
+      "api": "DA_Artifact_ForbiddenIdol",
+      "name": "禁忌雕像",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_ForbiddenIdol.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "ionic_spark",
+      "api": "DA_IonicSpark",
+      "name": "离子火花",
+      "kind": "completed",
+      "icon": "assets/items/DA_IonicSpark.png",
+      "nick": "",
+      "recipe": [
+        "large_rod",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "thiefs_gloves",
+      "api": "DA_ThiefsGloves",
+      "name": "窃贼手套",
+      "kind": "completed",
+      "icon": "assets/items/DA_ThiefsGloves.png",
+      "nick": "偷偷",
+      "recipe": [
+        "sparring_gloves",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "red_buff",
+      "api": "DA_RedBuff",
+      "name": "红霸符",
+      "kind": "completed",
+      "icon": "assets/items/DA_RedBuff.png",
+      "nick": "",
+      "recipe": [
+        "recurve_bow",
+        "recurve_bow"
+      ]
+    },
+    {
+      "id": "nashor",
+      "api": "DA_NashorsTooth",
+      "name": "纳什之牙",
+      "kind": "completed",
+      "icon": "assets/items/DA_NashorsTooth.png",
+      "nick": "纳什",
+      "recipe": [
+        "recurve_bow",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "da_artifact_navoriflickerblade",
+      "api": "DA_Artifact_NavoriFlickerblade",
+      "name": "纳沃利烁刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_NavoriFlickerblade.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_chaliceofpower",
+      "api": "DA_ChaliceOfPower",
+      "name": "能量圣杯",
+      "kind": "completed",
+      "icon": "assets/items/DA_ChaliceOfPower.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "morello",
+      "api": "DA_Morellonomicon",
+      "name": "莫雷洛秘典",
+      "kind": "completed",
+      "icon": "assets/items/DA_Morellonomicon.png",
+      "nick": "鬼书",
+      "recipe": [
+        "giants_belt",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "tft19_mundounique_contract",
+      "api": "TFT19_MundoUnique_Contract",
+      "name": "蒙多医生的唱片合约",
+      "kind": "completed",
+      "icon": "assets/items/TFT19_MundoUnique_Contract.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "blue_buff",
+      "api": "DA_BlueBuff",
+      "name": "蓝霸符",
+      "kind": "completed",
+      "icon": "assets/items/DA_BlueBuff.png",
+      "nick": "蓝buff",
+      "recipe": [
+        "tear",
+        "tear"
+      ]
+    },
+    {
+      "id": "evenshroud",
+      "api": "DA_Evenshroud",
+      "name": "薄暮法袍",
+      "kind": "completed",
+      "icon": "assets/items/DA_Evenshroud.png",
+      "nick": "薄暮",
+      "recipe": [
+        "negatron_cloak",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "void_staff",
+      "api": "DA_VoidStaff",
+      "name": "虚空之杖",
+      "kind": "completed",
+      "icon": "assets/items/DA_VoidStaff.png",
+      "nick": "法穿棒 虚空杖",
+      "recipe": [
+        "recurve_bow",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_artifact_voidgauntlet",
+      "api": "DA_Artifact_VoidGauntlet",
+      "name": "虚空护手",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_VoidGauntlet.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_horizonfocus",
+      "api": "DA_Artifact_HorizonFocus",
+      "name": "视界专注",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_HorizonFocus.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_mittens",
+      "api": "DA_Artifact_Mittens",
+      "name": "连指手套",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_Mittens.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "adaptive_helm",
+      "api": "DA_AdaptiveHelm",
+      "name": "适应性头盔",
+      "kind": "completed",
+      "icon": "assets/items/DA_AdaptiveHelm.png",
+      "nick": "头盔",
+      "recipe": [
+        "tear",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "da_artifact_goldcollector",
+      "api": "DA_Artifact_GoldCollector",
+      "name": "金币收集者",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_GoldCollector.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_tacticianscrown",
+      "api": "DA_TacticiansCrown",
+      "name": "金铲铲冠冕",
+      "kind": "completed",
+      "icon": "assets/items/DA_TacticiansCrown.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "spatula"
+      ]
+    },
+    {
+      "id": "da_tacticianscape",
+      "api": "DA_TacticiansCape",
+      "name": "金锅铲冠冕",
+      "kind": "completed",
+      "icon": "assets/items/DA_TacticiansCape.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "frying_pan"
+      ]
+    },
+    {
+      "id": "da_tacticiansshield",
+      "api": "DA_TacticiansShield",
+      "name": "金锅锅冠冕",
+      "kind": "completed",
+      "icon": "assets/items/DA_TacticiansShield.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "frying_pan"
+      ]
+    },
+    {
+      "id": "da_artifact_theindomitable",
+      "api": "DA_Artifact_TheIndomitable",
+      "name": "顽强不屈",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_TheIndomitable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_item_artifact_talismanofascension",
+      "api": "DA_Item_Artifact_TalismanOfAscension",
+      "name": "飞升护符",
+      "kind": "completed",
+      "icon": "assets/items/DA_Item_Artifact_TalismanOfAscension.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "bloodthirster",
+      "api": "DA_Bloodthirster",
+      "name": "饮血剑",
+      "kind": "completed",
+      "icon": "assets/items/DA_Bloodthirster.png",
+      "nick": "饮血",
+      "recipe": [
+        "bf_sword",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "guinsoo",
+      "api": "DA_GuinsoosRageblade",
+      "name": "鬼索的狂暴之刃",
+      "kind": "completed",
+      "icon": "assets/items/DA_GuinsoosRageblade.png",
+      "nick": "羊刀",
+      "recipe": [
+        "recurve_bow",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "da_artifact_manazane",
+      "api": "DA_Artifact_Manazane",
+      "name": "魔蕴",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_Manazane.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_fishbones",
+      "api": "DA_Artifact_Fishbones",
+      "name": "鱼骨头",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_Fishbones.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_aegisofdusk",
+      "api": "DA_Artifact_AegisOfDusk",
+      "name": "黄昏圣盾",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_AegisOfDusk.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_aegisofdawn",
+      "api": "DA_Artifact_AegisOfDawn",
+      "name": "黎明圣盾",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_AegisOfDawn.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_artifact_dawncore",
+      "api": "DA_Artifact_Dawncore",
+      "name": "黎明核心",
+      "kind": "completed",
+      "icon": "assets/items/DA_Artifact_Dawncore.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_kda19_emblem",
+      "api": "DA_KDA19_Emblem",
+      "name": "K/DA纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_KDA19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "da_frontman19_emblem",
+      "api": "DA_Frontman19_Emblem",
+      "name": "主唱纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Frontman19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "da_juggernaut19_emblem",
+      "api": "DA_Juggernaut19_Emblem",
+      "name": "主宰纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Juggernaut19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_pentakill19_emblem",
+      "api": "DA_Pentakill19_Emblem",
+      "name": "五杀乐队纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Pentakill19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "bf_sword"
+      ]
+    },
+    {
+      "id": "da_virtuosos19_emblem",
+      "api": "DA_Virtuosos19_Emblem",
+      "name": "古典乐纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Virtuosos19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "recurve_bow"
+      ]
+    },
+    {
+      "id": "da_illbeats19_emblem",
+      "api": "DA_IllBeats19_Emblem",
+      "name": "大触打击乐纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_IllBeats19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "giants_belt"
+      ]
+    },
+    {
+      "id": "tft_emblem_changeme",
+      "api": "TFT_Emblem_CHANGEME",
+      "name": "天才纹章",
+      "kind": "emblem",
+      "icon": "assets/items/TFT_Emblem_CHANGEME.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_heartsteel19_emblem",
+      "api": "DA_Heartsteel19_Emblem",
+      "name": "心之钢纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Heartsteel19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "da_bodyguard19_emblem",
+      "api": "DA_Bodyguard19_Emblem",
+      "name": "护卫纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Bodyguard19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "chain_vest"
+      ]
+    },
+    {
+      "id": "da_demonvision19_emblem",
+      "api": "DA_DemonVision19_Emblem",
+      "name": "摇滚恶魔纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_DemonVision19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_arcanist19_emblem",
+      "api": "DA_Arcanist19_Emblem",
+      "name": "法师纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Arcanist19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "large_rod"
+      ]
+    },
+    {
+      "id": "sea_shanty_emblem",
+      "api": "DA_Oceansong19_Emblem",
+      "name": "海之歌纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Oceansong19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "tear"
+      ]
+    },
+    {
+      "id": "da_jazz19_emblem",
+      "api": "DA_Jazz19_Emblem",
+      "name": "爵士乐纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Jazz19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_truedamage19_emblem",
+      "api": "DA_TrueDamage19_Emblem",
+      "name": "真实伤害纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_TrueDamage19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_emblem",
+      "api": "DA_IonicSpark19_Emblem",
+      "name": "离子火花纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_IonicSpark19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "spatula",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "da_manager19_emblem",
+      "api": "DA_Manager19_Emblem",
+      "name": "经纪人纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Manager19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_choreographer19_emblem",
+      "api": "DA_Choreographer19_Emblem",
+      "name": "编舞师纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Choreographer19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_mosher19_emblem",
+      "api": "DA_Mosher19_Emblem",
+      "name": "舞者纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Mosher19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "negatron_cloak"
+      ]
+    },
+    {
+      "id": "da_swiftstriker19_emblem",
+      "api": "DA_Swiftstriker19_Emblem",
+      "name": "迅击鼓手纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Swiftstriker19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "recurve_bow"
+      ]
+    },
+    {
+      "id": "da_renegade19_emblem",
+      "api": "DA_Renegade19_Emblem",
+      "name": "非主流纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Renegade19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "sparring_gloves"
+      ]
+    },
+    {
+      "id": "da_hitmaker19_emblem",
+      "api": "DA_Hitmaker19_Emblem",
+      "name": "音乐制作人纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_Hitmaker19_Emblem.png",
+      "nick": "",
+      "recipe": [
+        "frying_pan",
+        "bf_sword"
+      ]
+    },
+    {
+      "id": "da_glitterbomb19_emblem",
+      "api": "DA_GlitterBomb19_Emblem",
+      "name": "高能流行纹章",
+      "kind": "emblem",
+      "icon": "assets/items/DA_GlitterBomb19_Emblem.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_smallasconsumable",
+      "api": "DA_IonicSpark19_SmallASConsumable",
+      "name": "元气护符",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SmallASConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_smallhpconsumable",
+      "api": "DA_IonicSpark19_SmallHPConsumable",
+      "name": "喜悦护符",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SmallHPConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_largeapconsumable",
+      "api": "DA_IonicSpark19_LargeAPConsumable",
+      "name": "大型海克斯组合",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_LargeAPConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_largecritconsumable",
+      "api": "DA_IonicSpark19_LargeCritConsumable",
+      "name": "大型猫咪卷包",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_LargeCritConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_largehpconsumable",
+      "api": "DA_IonicSpark19_LargeHPConsumable",
+      "name": "大型芹菜碎粒",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_LargeHPConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_largeasconsumable",
+      "api": "DA_IonicSpark19_LargeASConsumable",
+      "name": "大型鲨鱼薯片",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_LargeASConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_sonaconsumable",
+      "api": "DA_IonicSpark19_SonaConsumable",
+      "name": "娑娜的手工饼干",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SonaConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_smallcritconsumable",
+      "api": "DA_IonicSpark19_SmallCritConsumable",
+      "name": "幸运护符",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SmallCritConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "tft_consumable_championduplicator_i",
+      "api": "TFT_Consumable_ChampionDuplicator_I",
+      "name": "微型英雄复制器",
+      "kind": "consumable",
+      "icon": "assets/items/TFT_Consumable_ChampionDuplicator_I.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_smalladconsumable",
+      "api": "DA_IonicSpark19_SmallADConsumable",
+      "name": "无畏护符",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SmallADConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_consumable_lesserchampionduplicator",
+      "api": "DA_Consumable_LesserChampionDuplicator",
+      "name": "次级英雄复制器",
+      "kind": "consumable",
+      "icon": "assets/items/DA_Consumable_LesserChampionDuplicator.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_ionicspark19_smallapconsumable",
+      "api": "DA_IonicSpark19_SmallAPConsumable",
+      "name": "热情护符",
+      "kind": "consumable",
+      "icon": "assets/items/DA_IonicSpark19_SmallAPConsumable.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_consumable_championduplicator",
+      "api": "DA_Consumable_ChampionDuplicator",
+      "name": "英雄复制器",
+      "kind": "consumable",
+      "icon": "assets/items/DA_Consumable_ChampionDuplicator.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_consumable_itemremover",
+      "api": "DA_Consumable_ItemRemover",
+      "name": "装备拆卸器",
+      "kind": "consumable",
+      "icon": "assets/items/DA_Consumable_ItemRemover.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_reforger",
+      "api": "DA_Reforger",
+      "name": "装备重铸器",
+      "kind": "consumable",
+      "icon": "assets/items/DA_Reforger.png",
+      "nick": "",
+      "recipe": []
+    },
+    {
+      "id": "da_consumable_goldenitemremover",
+      "api": "DA_Consumable_GoldenItemRemover",
+      "name": "金制装备拆卸器",
+      "kind": "consumable",
+      "icon": "assets/items/DA_Consumable_GoldenItemRemover.png",
+      "nick": "",
+      "recipe": []
+    }
+  ],
+  "augments": [
+    {
+      "id": "DA_CheatCodePrismatic",
+      "name": "作弊码 III",
+      "en": "Cheat Code III",
+      "tier": "棱彩",
+      "tags": [],
+      "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。"
+    },
+    {
+      "id": "DA_DangerousDuetIII",
+      "name": "奇异二重奏 III",
+      "en": "Strange Duet III",
+      "tier": "棱彩",
+      "tags": [],
+      "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。"
+    },
+    {
+      "id": "DA_CelestialBlessingIII",
+      "name": "星界赐福 III",
+      "en": "Celestial Blessing III",
+      "tier": "棱彩",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得全能吸血。溢出的治疗量会转化为护盾，最高可达到护盾值。"
+    },
+    {
+      "id": "DA_PrismaticDestiny",
+      "name": "棱彩命运",
+      "en": "Prismatic Destiny",
+      "tier": "棱彩",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机的棱彩阶强化符文和金币。"
+    },
+    {
+      "id": "DA_PrismaticDestinyPlus",
+      "name": "棱彩命运+",
+      "en": "Prismatic Destiny+",
+      "tier": "棱彩",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机的棱彩阶强化符文和金币。"
+    },
+    {
+      "id": "DA_19_KDAPrismaticTour",
+      "name": "棱彩巡演：K/DA",
+      "en": "K/DA Prismatic Tour",
+      "tier": "棱彩",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、2个【微型英雄复制器】、1个【次级英雄复制器】和10金币。  【K/DA】的弈子总星级达到！"
+    },
+    {
+      "id": "DA_19_KDAPrismaticTourPlus",
+      "name": "棱彩巡演：K/DA+",
+      "en": "K/DA Prismatic Tour+",
+      "tier": "棱彩",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得【K/DA】棱彩任务、3个【K/DA】弈子、个【微型英雄复制器】、个【次级英雄复制器】和6次免费刷新。  【K/DA】的弈子总星级达到 ！"
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTour",
+      "name": "棱彩巡演：五杀乐队",
+      "en": "Pentakill Prismatic Tour",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得【五杀乐队】棱彩任务、3个【五杀乐队】弈子、1个【幸运装备宝箱】和7金币。  在激活【(7)五杀乐队】的情况下，让【光明使者】拿到多杀并到达10级！"
+    },
+    {
+      "id": "DA_19_PentakillPrismaticTourPlus",
+      "name": "棱彩巡演：五杀乐队+",
+      "en": "Pentakill Prismatic Tour+",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得【五杀乐队】棱彩任务、3个【五杀乐队】弈子、2件基础装备和10金币。  在激活【(7)五杀乐队】的情况下，让【光明使者】拿到多杀并到达10级！"
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTour",
+      "name": "棱彩巡演：心之钢",
+      "en": "Heartsteel Prismatic Tour",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item",
+        "combat"
+      ],
+      "desc": "获得【心之钢】棱彩任务、3个【心之钢】弈子、1个【幸运装备宝箱】和7金币。  在【(7)心之钢】激活时，让【心之钢】友军造成伤害、格挡伤害和治疗生命值！"
+    },
+    {
+      "id": "DA_19_HeartsteelPrismaticTourPlus",
+      "name": "棱彩巡演：心之钢+",
+      "en": "Heartsteel Prismatic Tour+",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item",
+        "combat"
+      ],
+      "desc": "获得【心之钢】棱彩任务、3个【心之钢】弈子、3件基础装备和2金币。  在激活【(7)心之钢】的情况下，让【心之钢】友军造成伤害、格挡伤害和治疗生命值！"
+    },
+    {
+      "id": "DA_19_TrueDamagePrismaticTour",
+      "name": "棱彩巡演：真实伤害",
+      "en": "True Damage Prismatic Tour",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得【真实伤害】棱彩任务、3个【真实伤害】弈子、3件基础装备和2金币。  在激活【(5)真实伤害】的情况下，完成正确的胜负序列！"
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTour",
+      "name": "棱彩巡演：离子火花",
+      "en": "Ionic Spark Prismatic Tour",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得【离子火花】棱彩任务、3个【离子火花】弈子、1个【幸运装备宝箱】和7金币。  在激活【(7)离子火花】的情况下，在10个回合内收集专辑签名，然后登场【(10)离子火花】！"
+    },
+    {
+      "id": "DA_19_IonicSparkPrismaticTourPlus",
+      "name": "棱彩巡演：离子火花+",
+      "en": "Ionic Spark Prismatic Tour+",
+      "tier": "棱彩",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得【离子火花】棱彩任务、3个【离子火花】弈子、2件基础装备和10金币。  在激活【(7)离子火花】的情况下，在10个回合内收集专辑签名，然后登场【(10)离子火花】！"
+    },
+    {
+      "id": "DA_PrismaticTicket",
+      "name": "棱彩门票",
+      "en": "Prismatic Ticket",
+      "tier": "棱彩",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每次商店刷新时，你都有%几率获得1次免费刷新。"
+    },
+    {
+      "id": "DA_PandorasItemsIII",
+      "name": "潘朵拉的装备 III",
+      "en": "Pandora's Items III",
+      "tier": "棱彩",
+      "tags": [
+        "item"
+      ],
+      "desc": "回合开始时：你备战席上的装备会随机变化。  获得件光明武器。"
+    },
+    {
+      "id": "DA_BuriedTreasuresIII",
+      "name": "珍藏财宝 III",
+      "en": "Buried Treasures III",
+      "tier": "棱彩",
+      "tags": [
+        "item"
+      ],
+      "desc": "立刻以及接下来的个回合开始时，获得1件随机基础装备。"
+    },
+    {
+      "id": "DA_VerticalityIII",
+      "name": "纵深 III",
+      "en": "Verticality III",
+      "tier": "棱彩",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得物理加成、法术加成、护甲和魔法抗性。"
+    },
+    {
+      "id": "DA_OneBuffTwoBuff",
+      "name": "1个霸符，2个霸符",
+      "en": "One Buff Two Buff",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【红霸符】、1个【蓝霸符】和1个【英雄复制器】。"
+    },
+    {
+      "id": "DA_EpicRolldown",
+      "name": "8级D干的传说",
+      "en": "Epic Rolldown",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你到达级时，获得次商店刷新。  2023【符文大陆传说】全球总决赛"
+    },
+    {
+      "id": "DA_FindYourCenter",
+      "name": "C位的觉悟",
+      "en": "Find Your Center",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "在战斗开始时处在前排中心的那个己方弈子获得伤害增幅和最大生命值。"
+    },
+    {
+      "id": "DA_TradeSector",
+      "name": "DD街区",
+      "en": "Trade Sector",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每回合获得1次商店刷新。获得金币。"
+    },
+    {
+      "id": "DA_TradeSectorPlus",
+      "name": "DD街区+",
+      "en": "Trade Sector+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每回合获得1次商店刷新。获得金币。"
+    },
+    {
+      "id": "DA_TheDrop",
+      "name": "Drop",
+      "en": "The Drop",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "战斗开始秒后，你的队伍治疗最大生命值，并且敌人受到相当于最大生命值的真实伤害。"
+    },
+    {
+      "id": "DA_TheDropGold",
+      "name": "Drop II",
+      "en": "The Drop II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "战斗开始秒后，你的队伍治疗最大生命值，并且敌人受到相当于最大生命值的真实伤害。"
+    },
+    {
+      "id": "DA_RollingForDays",
+      "name": "D个痛快！",
+      "en": "Rolling For Days",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得次免费商店刷新。"
+    },
+    {
+      "id": "DA_OneTwosThree",
+      "name": "一二二三",
+      "en": "One Twos Three",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得2个1费弈子、2个2费弈子和1个3费弈子。"
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_BigSolo",
+      "name": "一枝独秀",
+      "en": "Big Solo",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "你【心之钢】的【本命】额外获得所有已激活的【心之钢】加成。获得1个【瑟提】、1个【凯隐】和1个【伊泽瑞尔】。"
+    },
+    {
+      "id": "DA_SpeedyDoubleKill",
+      "name": "一波带走俩",
+      "en": "Speedy Double Kill",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个【鬼索的狂暴之刃】。当名玩家淘汰后，获得金币。  2021【命运之轮】全球总决赛"
+    },
+    {
+      "id": "DA_OneTwoFive",
+      "name": "一，二，五！",
+      "en": "One, Two, Five!",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1件随机基础装备、2金币和1个随机5费弈子。"
+    },
+    {
+      "id": "DA_LegionOfThrees",
+      "name": "三幻神",
+      "en": "Legion Of Threes",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "item",
+        "combat"
+      ],
+      "desc": "获得1个随机纹章。你的3费弈子们和携带着纹章的友军获得生命值和攻击速度。  2021【光明与黑暗】全球总决赛"
+    },
+    {
+      "id": "DA_UpwardMobility",
+      "name": "上进心",
+      "en": "Upward Mobility",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "购买经验值的费用减少。每当你升级时，获得生命值和次商店刷新。"
+    },
+    {
+      "id": "DA_NoScoutNoPivot",
+      "name": "不侦察，不变阵",
+      "en": "NO SCOUT NO PIVOT",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "在玩家对战回合登场参战后，弈子无法再回到备战席或出售。在玩家对战回合后，你的弈子们获得生命值、物理加成和法术加成。"
+    },
+    {
+      "id": "DA_YoungAndWildAndFree",
+      "name": "不拘一格",
+      "en": "Young and Wild and Free",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "选秀环节期间，你可自由移动。获得金币。"
+    },
+    {
+      "id": "DA_ExclusiveCustomization",
+      "name": "专属定制",
+      "en": "Exclusive Customization",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【幸运装备宝箱】和1个【装备拆卸器】和金币。"
+    },
+    {
+      "id": "DA_WorldTour",
+      "name": "世界巡演",
+      "en": "World Tour",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "每过场玩家对战，获得1个【成装锻造器】。"
+    },
+    {
+      "id": "DA_Renegade19_HighRolling",
+      "name": "丶掷骰犭王人灬",
+      "en": "High Rolling",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "【非主流】击杀敌人时有几率掉落战利品，且该几率会基于暴击几率提升。战利品的价值也可以触发暴击，从而提供更多的奖励。获得1个【奇亚娜】。"
+    },
+    {
+      "id": "DA_Annie19_HeroAugment",
+      "name": "举高点，提伯斯！我看不到舞台",
+      "en": "Tibbers! I Can't See the Stage",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【安妮】并解锁【提伯斯】。你最强大的那个【安妮】成为一个魔法术师，在战斗开始时会跳到你最强大的那个【提伯斯】身上。"
+    },
+    {
+      "id": "DA_BattleOfTheBands",
+      "name": "乐队之战",
+      "en": "Battle of the Bands",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "如果你拥有支及以上的已激活乐队，你的队伍获得物理加成和法术加成。"
+    },
+    {
+      "id": "DA_KnowYourEnemy",
+      "name": "了解你的敌人",
+      "en": "Know Your Enemy",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "你可以看到你下一回合将要和谁战斗。己方获得伤害增幅。如果你和你的对手有任何相同的已激活羁绊，则转而获得伤害增幅。"
+    },
+    {
+      "id": "DA_SliceOfLife",
+      "name": "人生切片",
+      "en": "Slice of Life",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "每个阶段两次，获得一个随机弈子。它的费用会在每个阶段提升。这个效果会在收到个费弈子后结束。"
+    },
+    {
+      "id": "DA_Kennen19_HeroAugment",
+      "name": "他是电 他是光",
+      "en": "He's Electric",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【凯南】。你最强大的那个【凯南】成为一个魔法刺客。他在获得击杀后，会永久增加其技能的真实伤害。"
+    },
+    {
+      "id": "DA_LatentForge",
+      "name": "休眠锻炉",
+      "en": "Latent Forge",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "在场玩家对战后，获得1个【神器锻造器】。"
+    },
+    {
+      "id": "DA_CheatCode",
+      "name": "作弊码",
+      "en": "Cheat Code",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。"
+    },
+    {
+      "id": "DA_CheatCodeGold",
+      "name": "作弊码 II",
+      "en": "Cheat Code II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻以及每阶段开始时，获得1条新的“作弊码”。当你完成“作弊码”规定的动作序列时，获得1个奖励(每条“作弊码”仅限1次)。"
+    },
+    {
+      "id": "DA_PortableForge",
+      "name": "便携锻炉",
+      "en": "Portable Forge",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "在4件神器中选择1件。神器是可以提供独特效果的强力装备。"
+    },
+    {
+      "id": "DA_WorththeWait",
+      "name": "值得等待",
+      "en": "Worth the Wait",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个随机1费弈子。每回合开始时都会获得该弈子的又一个1星复制体，持续至本局游戏结束。"
+    },
+    {
+      "id": "DA_WorththeWaitII",
+      "name": "值得等待 II",
+      "en": "Worth the Wait II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得2个相同的随机2费弈子。每回合开始时都会获得该弈子的另一个1星副本，持续至本局游戏结束。"
+    },
+    {
+      "id": "DA_Dummify",
+      "name": "假人化",
+      "en": "Dummify",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "失去你棋盘上和备战席的所有弈子。获得1个【训练假人】，其生命值为失去的所有弈子总生命值的。【训练假人】每阶段获得生命值。获得1个随机【非坦克】2星2费弈子。"
+    },
+    {
+      "id": "DA_Omelas",
+      "name": "假人祭品",
+      "en": "Sacrificial Dummy",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个拥有伤害减免的【训练假人】。在它存活时，你的弈子受到的所有伤害都会转移给该假人。"
+    },
+    {
+      "id": "DA_RadiantRelic",
+      "name": "光明圣物",
+      "en": "Radiant Relics",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "从5件光明武器中选择1件。获得1个【装备拆卸器】。"
+    },
+    {
+      "id": "DA_RadiantRascal",
+      "name": "光明无赖",
+      "en": "Radiant Rascal",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个【光明版窃贼手套】。其能为携带者每回合随机配备2件光明武器。"
+    },
+    {
+      "id": "DA_Cloning",
+      "name": "克隆",
+      "en": "Cloning",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每场玩家对战后，获得1个在你棋盘上随机弈子的复制体。  如果你不同的弈子少于个，你会转而获得金币。"
+    },
+    {
+      "id": "DA_RanduinsOmenAugment",
+      "name": "兰顿之兆",
+      "en": "Randuin's Omen",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个【兰顿之兆】，该装备能提供护甲和魔法抗性给携带者和格内的友军。"
+    },
+    {
+      "id": "DA_ZZRotAugment",
+      "name": "兹若特传送门",
+      "en": "Zz'Rot Portal",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个【兹若特传送门】，该装备能召唤1个大型虚灵。"
+    },
+    {
+      "id": "DA_SubmitToThePit",
+      "name": "冲进舞池",
+      "en": "Submit to the Pit",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你和你的对手的前2排变为舞池。友军每在舞池中停留1秒，就会获得物理加成和法术加成。"
+    },
+    {
+      "id": "DA_BodyguardTraining",
+      "name": "利落保镖",
+      "en": "Bodyguard Training",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "己方弈子们获得护甲和魔抗，该加成会提升x玩家等级。  2022【双城之战】全球总决赛"
+    },
+    {
+      "id": "DA_MissedConnections",
+      "name": "别再错过",
+      "en": "Missed Connections",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得每个1费弈子各1个。"
+    },
+    {
+      "id": "DA_Glitterbomb19_RerollExe",
+      "name": "刷新.exe",
+      "en": "reroll.exe",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每阶段开始时(以及当前阶段)，获得次免费刷新，你每拥有来自【高能流行】的【热度】，还会再获得1次。获得1个2星【吉格斯】。"
+    },
+    {
+      "id": "DA_FrontlineFoundation",
+      "name": "前线地基",
+      "en": "Frontline Foundation",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个2星1费坦克弈子，以及一个与其职业相匹配的纹章。"
+    },
+    {
+      "id": "DA_SwordSmith1",
+      "name": "剑之工匠",
+      "en": "Swordsmith",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得件由【暴风大剑】合成的随机成装。"
+    },
+    {
+      "id": "DA_Swordsmith",
+      "name": "剑之工匠 II",
+      "en": "Swordsmith II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻获得件由【暴风大剑】合成的随机成装，并在个回合后再获得1件。"
+    },
+    {
+      "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+      "name": "千刀万剐",
+      "en": "Death by a Thousand Cuts",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "在【迅击鼓手】攻击次和次后，都会获得1个【成装锻造器】和金币。获得1个【吉格斯】和1个【芸阿娜】。"
+    },
+    {
+      "id": "DA_LevelUp",
+      "name": "升级咯！",
+      "en": "Level Up!",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你购买经验值时，获得额外经验值。立刻获得经验值。"
+    },
+    {
+      "id": "DA_SoloPlate",
+      "name": "单身板甲",
+      "en": "Solo Plate",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【石像鬼石板甲】。如果己方弈子在战斗开始时是所在排的唯一弈子并携带了【石像鬼石板甲】，该弈子获得最大生命值。"
+    },
+    {
+      "id": "DA_KickStart",
+      "name": "博弈开启",
+      "en": "Kick Start",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机星费弈子和金币。"
+    },
+    {
+      "id": "DA_URF",
+      "name": "厨神阿福",
+      "en": "U.R.F",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个【金铲铲】。【金铲铲】和【金锅锅】系装备获得攻击速度和法力回复。"
+    },
+    {
+      "id": "DA_ArcaneViktory",
+      "name": "双城赢家",
+      "en": "Arcane Viktor-y",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "在战斗开始秒后，晕眩所有敌方弈子秒。在战斗秒后，重复该效果。  2024云顶之弈澳门公开赛"
+    },
+    {
+      "id": "DA_TwinGuardians",
+      "name": "双子守护神",
+      "en": "Twin Guardians",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "如果你的第一排有且只有个弈子，为他们提供生命值、护甲和魔抗。"
+    },
+    {
+      "id": "DA_DuoQueue",
+      "name": "双排",
+      "en": "Duo Queue",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得2个随机5费弈子和2件相同的随机基础装备。"
+    },
+    {
+      "id": "DA_Replication",
+      "name": "反响",
+      "en": "Replication",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "在3件基础装备中选择1件。在接下来的回合，获得1件该基础装备。"
+    },
+    {
+      "id": "DA_ClockworkAccelerator",
+      "name": "发条增速器",
+      "en": "Clockwork Accelerator",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "你的队伍在战斗中每过秒就会获得攻击速度。"
+    },
+    {
+      "id": "DA_Recombobulator",
+      "name": "变形重组器",
+      "en": "Recombobulator",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "你棋盘上的弈子们永久变形为1个比自身高1费的随机弈子(最高5费)。获得个【装备拆卸器】和次免费刷新。"
+    },
+    {
+      "id": "DA_KDA19_RunningWild",
+      "name": "叫嚣着狂乱的极致",
+      "en": "Running Wild",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "战斗开始时，你最强大的个且身上的装备件数未达到的【K/DA】弈子获得1件临时的推荐装备和生命值。获得1个【妮蔻】和1个【莉莉娅】。"
+    },
+    {
+      "id": "DA_Min_Max",
+      "name": "可大可小",
+      "en": "Min-Max",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【金制拆卸器】、4件随机基础装备和金币。"
+    },
+    {
+      "id": "DA_BacklineBlueprint",
+      "name": "后排蓝图",
+      "en": "Backline Blueprint",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得一名3费非坦克弈子，以及一个与其最后列出羁绊相匹配的纹章。"
+    },
+    {
+      "id": "DA_LateGameSpecialist",
+      "name": "后期专家",
+      "en": "Late Game Specialist",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你到达级时，提供金币。"
+    },
+    {
+      "id": "DA_LateGameScaling",
+      "name": "后期收益",
+      "en": "Late Game Scaling",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "每个玩家战斗回合开始时，获得经验值。你的5费弈子获得生命值和攻击速度。  2025【赛博之城】全球总决赛"
+    },
+    {
+      "id": "DA_ThreeFourTime",
+      "name": "四分之三拍",
+      "en": "3/4 Time",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "立刻获得金币、玩家生命值和次刷新，并在个回合后获得1个随机费弈子。"
+    },
+    {
+      "id": "DA_FourFourTime",
+      "name": "四分之四拍",
+      "en": "4/4 Time",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "立刻获得金币、玩家生命值和次刷新，并在个回合后获得1个随机费弈子。"
+    },
+    {
+      "id": "DA_GoodFOURtune",
+      "name": "四喜临门",
+      "en": "Good FOURtune",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "开启一个由2星4费弈子组成的商店。你只能购买其中一个。获得金币。"
+    },
+    {
+      "id": "DA_TeamBuilding",
+      "name": "团队建设",
+      "en": "Team Building",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【次级英雄复制器】。在个玩家对战回合后获得另一个。  这个物品允许你能复制一个3费或以下的弈子。"
+    },
+    {
+      "id": "DA_Classical19_CombatAugment",
+      "name": "在剧院中永生",
+      "en": "Immortalized in Theater",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "最先阵亡的名友军会变为雕像。当雕像阵亡时，其会使邻格的敌人陷入【沉醉】秒。获得1个【卡特琳娜】和1个【烈娜塔·戈拉斯克】。"
+    },
+    {
+      "id": "DA_HoldTheLine",
+      "name": "坚守防线",
+      "en": "Hold the Line",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "战斗开始时，你的前排每有1名友军，后2排的友军就会获得法术加成和物理加成。"
+    },
+    {
+      "id": "DA_TankApprentice",
+      "name": "坦克学徒",
+      "en": "Tank Apprentice",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【巨人腰带】。在个玩家对战回合后，获得1个【负极斗篷】。"
+    },
+    {
+      "id": "DA_ZekesHeraldAugment",
+      "name": "基克的先驱",
+      "en": "Zeke's Herald",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个【基克的先驱】，该装备能提供攻击速度给携带者和同一排格内的友军。"
+    },
+    {
+      "id": "DA_ComponentQuest",
+      "name": "基础装备大冒险",
+      "en": "Component Quest",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1件随机基础装备和金币。下7次你赢得玩家对战回合时，获得1件不同的随机基础装备。在此之后，获得金币。"
+    },
+    {
+      "id": "DA_ComponentBuffet",
+      "name": "基础装备自助餐",
+      "en": "Component Buffet",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "每当你将要获得1件基础装备时，转而获得1个【基础装备锻造器】。获得1件随机基础装备。这个锻造器提供4个选项。"
+    },
+    {
+      "id": "DA_ShoppingSpree",
+      "name": "大买特买",
+      "en": "Shopping Spree",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你升级时，获得相当于你等级数+的商店刷新次数。获得金币。"
+    },
+    {
+      "id": "DA_SwordOverflow",
+      "name": "大剑溢流",
+      "en": "Sword Overflow",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【暴风大剑】。你的【暴风大剑】提供+攻击速度。"
+    },
+    {
+      "id": "DA_StarOfTheShow",
+      "name": "大明星",
+      "en": "Star of the Show",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个星费非坦克弈子和1个该弈子某一羁绊的纹章。在-回合，额外获得个该弈子的1星复制体。"
+    },
+    {
+      "id": "DA_BigGrabBag",
+      "name": "大百宝袋",
+      "en": "Big Grab Bag",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得3件随机基础装备、金币和1个【装备重铸器】。"
+    },
+    {
+      "id": "DA_GiantAndMighty",
+      "name": "大而有力",
+      "en": "Giant and Mighty",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "己方队伍体型变大，获得生命值和最大生命值。"
+    },
+    {
+      "id": "DA_DangerousDuet",
+      "name": "奇异二重奏",
+      "en": "Strange Duet",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。"
+    },
+    {
+      "id": "DA_DangerousDuetII",
+      "name": "奇异二重奏 II",
+      "en": "Strange Duet II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "战斗开始时，你独立成对的友军获得伤害减免和伤害增幅。"
+    },
+    {
+      "id": "DA_LuxurySubscription",
+      "name": "奢侈品订购",
+      "en": "Luxury Subscription",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个包裹，包含1个费弈子、1个2星费弈子和金币。  在接下来的个阶段开始时，再次获得该包裹。"
+    },
+    {
+      "id": "DA_DoubleTrouble",
+      "name": "好事成双",
+      "en": "Double Trouble",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "如果你恰好登场了相同英雄的2个弈子，那么他们都会获得物理加成和法术加成、护甲和魔法抗性。当你将弈子升至3星时，获得该英雄的1个2星弈子。"
+    },
+    {
+      "id": "DA_CalculatedLoss",
+      "name": "存心失利",
+      "en": "Calculated Loss",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你输掉战斗之后，获得金币和1次免费的商店刷新。"
+    },
+    {
+      "id": "DA_EarlyLearnings",
+      "name": "宝宝学院",
+      "en": "Early Learnings",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得%物理加成和法术加成。在每场玩家对战回合结束后，该加成提升%。1费弈子们获得双倍该加成。"
+    },
+    {
+      "id": "DA_DemonVision19_Deathbringer",
+      "name": "寄灭绝于偶像",
+      "en": "Deathbringer",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "【摇滚恶魔】弈子或【地狱偶像】每参与次击杀，就会为【地狱偶像】永久提供生命值、%物理加成和法术加成。获得1个【韦鲁斯】、1个【奥拉夫】和1个【卡蜜尔】。"
+    },
+    {
+      "id": "DA_HedgeFund",
+      "name": "对冲基金",
+      "en": "Hedge Fund",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。你的最大利息提升至10金币。"
+    },
+    {
+      "id": "DA_MarksmanApprentice",
+      "name": "射手学徒",
+      "en": "Marksman Apprentice",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【反曲之弓】。在个玩家对战回合后，获得1个【暴风大剑】。"
+    },
+    {
+      "id": "DA_Augment19_Heartsteel_SmallSquad",
+      "name": "小分队",
+      "en": "Small Squad",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "当你登场个或更少的【心之钢】弈子时，将其加成提升。获得1个【瑟提】和1个【伊泽瑞尔】。"
+    },
+    {
+      "id": "DA_SmallGrabBag",
+      "name": "小小福袋",
+      "en": "Small Grab Bag",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得件随机基础装备。"
+    },
+    {
+      "id": "DA_StatsOnStats",
+      "name": "属性叠属性",
+      "en": "Stats On Stats",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻以及每过个回合，获得个提升属性的消耗品。"
+    },
+    {
+      "id": "DA_StatsOnStatsII",
+      "name": "属性叠属性 II",
+      "en": "Stats On Stats II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻以及每过个回合，获得个提升属性的消耗品。"
+    },
+    {
+      "id": "DA_KDA19_StarPower",
+      "name": "巨星能量",
+      "en": "Star Power",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "当你将1个【K/DA】弈子升至2星时，免费获得1个【K/DA】弈子。获得1个【莉莉娅】和1个【妮蔻】。"
+    },
+    {
+      "id": "DA_BeltSmith1",
+      "name": "带之工匠",
+      "en": "Beltsmith",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得件由【巨人腰带】合成的随机成装。"
+    },
+    {
+      "id": "DA_BeltSmith2",
+      "name": "带之工匠 II",
+      "en": "Beltsmith II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻获得1件由【巨人腰带】合成的随机成装，并在个回合后再获得1件。"
+    },
+    {
+      "id": "DA_LuckyGloves",
+      "name": "幸运手套",
+      "en": "Lucky Gloves",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。获得个【拳套】和金币。"
+    },
+    {
+      "id": "DA_LuckyGlovesPlus",
+      "name": "幸运手套+",
+      "en": "Lucky Gloves+",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "【窃贼手套】总会为你的弈子们提供理想的装备。立刻获得个【拳套】，然后在场玩家对战后获得另一个。"
+    },
+    {
+      "id": "DA_MakeshiftArmorII",
+      "name": "应急护甲 II",
+      "en": "Makeshift Armor II",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "没有携带任何装备的弈子们获得护甲和魔法抗性。"
+    },
+    {
+      "id": "DA_PlotArmor",
+      "name": "应急护盾",
+      "en": "Plot Armor",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得护甲和魔法抗性。在生命值降至以下时，这个加成提升至，持续至战斗结束。"
+    },
+    {
+      "id": "DA_ChampionAirdrop",
+      "name": "弈子空投",
+      "en": "Champion Airdrop",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻获得个费弈子，并在个回合后再获得个。每次空投后，下次空投需等待的回合数和提供的弈子数量都会增加。"
+    },
+    {
+      "id": "DA_ChampDelivery",
+      "name": "弈子配送",
+      "en": "Champ Delivery",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个费弈子。在个回合后，再获得个。"
+    },
+    {
+      "id": "DA_ChampDeliveryPlus",
+      "name": "弈子配送+",
+      "en": "Champ Delivery+",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个费弈子。在个回合后，再获得个。"
+    },
+    {
+      "id": "DA_ChampDeliveryPlusPlus",
+      "name": "弈子配送++",
+      "en": "Champ Delivery++",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个费弈子。在个回合后，再获得个。"
+    },
+    {
+      "id": "DA_Kingslayer",
+      "name": "弑君突刺",
+      "en": "Kingslayer",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "在赢下玩家对战回合后，获得金币。如果这位玩家之前的生命值多于你的生命值，则转而获得金币。获得金币。"
+    },
+    {
+      "id": "DA_AugmentedPower",
+      "name": "强化之能量",
+      "en": "Augmented Power",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "你的下一个强化符文级别提高一级。"
+    },
+    {
+      "id": "DA_BoosterBox",
+      "name": "强化宝盒",
+      "en": "Booster Box",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻以及接下来的个阶段开始时，获得一组弈子。(保证至少一个全息弈子！)"
+    },
+    {
+      "id": "DA_DemonVision19_RockAllNite",
+      "name": "彻夜摇滚",
+      "en": "Rock All Nite",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "【摇滚恶魔】弈子获得%物理加成和法术加成。【地狱偶像】每存活秒，他们还会再获得%该加成。获得1个【韦鲁斯】、1个【奥拉夫】和1个【卡蜜尔】。"
+    },
+    {
+      "id": "DA_Warpath",
+      "name": "征战之路",
+      "en": "Warpath",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个2星2费弈子。在造成玩家伤害后，获得1个装有高费弈子们和装备的宝箱。"
+    },
+    {
+      "id": "DA_HeartOfSteel",
+      "name": "心之钢",
+      "en": "Heart of Steel",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【坚定之心】。【坚定之心】的携带者每存活秒，【坚定之心】就会额外获得永久最大生命值。"
+    },
+    {
+      "id": "DA_MaliciousMonetization",
+      "name": "恶意货币化",
+      "en": "Malicious Monetization",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。接下来个回合，敌方弈子会在阵亡时掉落金币。"
+    },
+    {
+      "id": "DA_ArmedAndGenerous",
+      "name": "悬枪济世",
+      "en": "Armed and Generous",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【海克斯科技枪刃】。你的【海克斯科技枪刃】现在治疗友军时会以效能治疗第二个目标。"
+    },
+    {
+      "id": "DA_BonusGift",
+      "name": "意外之礼",
+      "en": "Bonus Gifts",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "每当你开启1个战利品法球时，你有几率获得1个灰色战利品法球。获得个灰色战利品法球。"
+    },
+    {
+      "id": "DA_BonusGiftPlus",
+      "name": "意外之礼+",
+      "en": "Bonus Gifts+",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "每当你开启1个战利品法球时，你有几率获得1个灰色战利品法球。获得个灰色战利品法球。"
+    },
+    {
+      "id": "DA_ExpectedUnexpectedness",
+      "name": "意料之中的意外",
+      "en": "Expected Unexpectedness",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "现在以及下2个阶段开始时，投掷3个骰子。根据总点数获得各种奖励。"
+    },
+    {
+      "id": "DA_TonsOfStatsII",
+      "name": "成吨的属性！",
+      "en": "TONS of Stats!",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得生命值、物理加成、法术加成、护甲、魔法抗性、攻击速度和法力值。"
+    },
+    {
+      "id": "DA_Lillia19_HeroAugment",
+      "name": "我又蹦又唱",
+      "en": "Dancin' n' Prancin'",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【莉莉娅】。你最强大的那个【莉莉娅】成为一个魔法战士，围绕着棋盘蹦蹦跳跳，并造成可叠加的持续魔法伤害。"
+    },
+    {
+      "id": "DA_FighterApprentice",
+      "name": "战士学徒",
+      "en": "Fighter Apprentice",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得【拳套】。在个玩家对战回合后，获得1个【锁子甲】。"
+    },
+    {
+      "id": "DA_FighterFlight",
+      "name": "战斗机编队",
+      "en": "Fighter Flight",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的战士和刺客移动得更快，并获得攻击速度。当生命值低于时，这些加成翻倍。"
+    },
+    {
+      "id": "DA_FighterFlightII",
+      "name": "战斗机编队 II",
+      "en": "Fighter Flight II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的战士和刺客移动得更快，并获得攻击速度。当生命值低于时，这些加成翻倍。"
+    },
+    {
+      "id": "DA_BackupBows",
+      "name": "战时补给：反曲之弓",
+      "en": "Backup Bows",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【反曲之弓】。在你的弈子们攻击次后，额外获得个。"
+    },
+    {
+      "id": "DA_FlowingTears",
+      "name": "战时补给：女神之泪",
+      "en": "Flowing Tears",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【女神之泪】。在你的弈子们消耗法力值后，额外获得个。"
+    },
+    {
+      "id": "DA_ExtraBuckles",
+      "name": "战时补给：巨人腰带",
+      "en": "Extra Buckles",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【巨人腰带】。在你的弈子们承受伤害后，额外获得个。"
+    },
+    {
+      "id": "DA_CarveAPath",
+      "name": "战时补给：暴风大剑",
+      "en": "Carve a Path",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【暴风大剑】。在你的弈子们造成物理伤害后，额外获得个。"
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "手气不错",
+      "en": "Feeling Lucky",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币，然后抛掷1枚硬币。如果硬币正面朝上，额外获得金币。"
+    },
+    {
+      "id": "DA_FeelingLucky",
+      "name": "手气不错+",
+      "en": "Feeling Lucky+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币，然后抛掷1枚硬币。如果硬币正面朝上，额外获得金币。"
+    },
+    {
+      "id": "DA_SalvageBin",
+      "name": "打捞桶",
+      "en": "Salvage Bin",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "item"
+      ],
+      "desc": "立刻获得1件随机成装，并在个玩家对战回合之后提供1个基础装备。出售弈子会将其携带的成装拆分成基础装备(冠冕系装备和纹章除外)。"
+    },
+    {
+      "id": "DA_SalvageBinPlus",
+      "name": "打捞桶+",
+      "en": "Salvage Bin+",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "item"
+      ],
+      "desc": "立刻获得1件随机成装，并在个玩家对战回合后提供1个基础装备。出售弈子会将其携带的成装拆分成基础装备(冠冕系装备和纹章除外)。"
+    },
+    {
+      "id": "DA_BoosterPack",
+      "name": "扩展包",
+      "en": "Booster Pack",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得价值金币的随机弈子。（保证至少一个费弈子！）"
+    },
+    {
+      "id": "DA_BoosterPackPlus",
+      "name": "扩展包+",
+      "en": "Booster Pack+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得价值金币的随机弈子。（保证至少一个费弈子！）"
+    },
+    {
+      "id": "DA_BoosterPackPlusPlus",
+      "name": "扩展包++",
+      "en": "Booster Pack++",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得价值金币的随机弈子。（保证至少一个费弈子！）"
+    },
+    {
+      "id": "DA_PromisedProtection",
+      "name": "承诺之护",
+      "en": "Promised Protection",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【圣盾使的誓约】。【圣盾使的誓约】为其携带者提供自所有来源的额外法力值和最大生命值。"
+    },
+    {
+      "id": "DA_GroupHugII",
+      "name": "拥抱 II",
+      "en": "Group Hug II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "战斗开始时：友军为其他邻格友军提供护甲和魔法抗性。此效果可叠加。"
+    },
+    {
+      "id": "DA_BoxingLessons",
+      "name": "拳击课程",
+      "en": "Boxing Lessons",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "战斗开始时，前排每有1个友军，你的队伍获得生命值。"
+    },
+    {
+      "id": "DA_ConstructACompanion",
+      "name": "挑个好伙计！",
+      "en": "Construct a Companion",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你购买的下个费弈子变为星。获得金币。"
+    },
+    {
+      "id": "DA_ChallengersGrace",
+      "name": "挑战者的优雅",
+      "en": "Challenger's Grace",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "在战斗开始时，友军会获得攻击速度，持续秒。在参与击杀后，友军向他们的下一个目标冲刺，并再次获得此加成。"
+    },
+    {
+      "id": "DA_Pilfer",
+      "name": "挖角",
+      "en": "Pilfer",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每回合，获得你在上场战斗中首先击杀的那个弈子的1个1星复制体。当你通过这种方式获得的弈子总价值达到金币时，获得1个【窃贼手套】。"
+    },
+    {
+      "id": "DA_MoneyMonsoon",
+      "name": "摇钱树",
+      "en": "Money Monsoon",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻并在剩余游戏时间内每回合获得金币。"
+    },
+    {
+      "id": "DA_Renekton19_HeroAugment",
+      "name": "救生员值班中",
+      "en": "Lifeguard on Duty",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【雷克顿】。你最强大的那个【雷克顿】成为一个物理战士。他在战斗开始时会惬意地晒着日光浴，但当1名友军陷入危险时会跳入战场。"
+    },
+    {
+      "id": "DA_SpiritOfRedemption",
+      "name": "救赎盔甲",
+      "en": "Spirit Of Redemption",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【振奋盔甲】。每秒，【振奋盔甲】会为格内的友军治疗已损失生命值。"
+    },
+    {
+      "id": "DA_Epoch",
+      "name": "新纪元",
+      "en": "Epoch",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻以及每阶段开始时，获得经验值和次免费刷新。"
+    },
+    {
+      "id": "DA_EpochPlus",
+      "name": "新纪元+",
+      "en": "Epoch+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻以及每阶段开始时，获得经验值和次免费刷新。"
+    },
+    {
+      "id": "DA_TimeSkip",
+      "name": "时间跳跃",
+      "en": "Time Skip",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在接下来的个回合中禁用你的商店。然后获得经验值。"
+    },
+    {
+      "id": "DA_CelestialBlessingII",
+      "name": "星界赐福 II",
+      "en": "Celestial Blessing II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得全能吸血。溢出的治疗量会转化为护盾，最高可达到护盾值。"
+    },
+    {
+      "id": "DA_CritQuintessence",
+      "name": "暴击符文",
+      "en": "Crit Rune",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "获得金币。你的队伍获得暴击几率。"
+    },
+    {
+      "id": "DA_CritQuintessence",
+      "name": "暴击符文+",
+      "en": "Crit Rune+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "获得金币。你的队伍获得暴击几率。"
+    },
+    {
+      "id": "DA_DeadlierCaps",
+      "name": "更要命的帽子",
+      "en": "Deadlier Caps",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【灭世者的死亡之帽】。【灭世者的死亡之帽】提供法力回复，并且它的携带者每参与1次击杀，它就会永久获得法术加成。"
+    },
+    {
+      "id": "DA_DeadlierBlades",
+      "name": "更要命的战刃",
+      "en": "Deadlier Blades",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【死亡之刃】。【死亡之刃】的携带者每参与击杀一次，【死亡之刃】就会永久获得物理加成。"
+    },
+    {
+      "id": "DA_StaffSmith1",
+      "name": "杖之工匠",
+      "en": "Staffsmith",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得件由【无用大棒】合成的随机成装。"
+    },
+    {
+      "id": "DA_Staffsmith",
+      "name": "杖之工匠 II",
+      "en": "Staffsmith II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "立刻获得件由【无用大棒】合成的随机成装，并在个回合后再获得1件。"
+    },
+    {
+      "id": "DA_BuildABud",
+      "name": "来个好伙计！",
+      "en": "Build A Bud",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机星费英雄。获得金币。"
+    },
+    {
+      "id": "DA_Retribution",
+      "name": "正义报复",
+      "en": "Retribution",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得个【正义之手】。携带【正义之手】的友军获得技能暴击和暴击几率。  【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+    },
+    {
+      "id": "DA_ThreeStepsAhead",
+      "name": "武者之心，灭而后生",
+      "en": "Three Steps Ahead",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "你下次输掉玩家对战时，每次都会获得1个5费弈子和件基础装备。  2026【星神】全球总决赛"
+    },
+    {
+      "id": "DA_WeStickTogether",
+      "name": "水乳交融",
+      "en": "We Stick Together",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "item"
+      ],
+      "desc": "获得1个随机羁绊的纹章和1个【成装锻造器】。拥有该羁绊的友军获得攻击速度。 {Augment.Variant.WeStickTogether.Tooltip}{Augment.Va"
+    },
+    {
+      "id": "DA_HealingOrbsII",
+      "name": "治疗法球 II",
+      "en": "Healing Orbs II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "当1名敌人阵亡时，1名附近的友军治疗生命值。"
+    },
+    {
+      "id": "DA_CasterApprentice",
+      "name": "法师学徒",
+      "en": "Caster Apprentice",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【女神之泪】。在个玩家对战回合后，获得1个【无用大棒】。"
+    },
+    {
+      "id": "DA_WandOverflow",
+      "name": "法杖溢流",
+      "en": "Wand Overflow",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【无用大棒】。你的【无用大棒】提供+攻击速度。"
+    },
+    {
+      "id": "DA_CryMeARiver",
+      "name": "泪流成河",
+      "en": "Cry Me A River",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【女神之泪】。你的队伍获得法力回复。对战开始秒后，该数值提升至。"
+    },
+    {
+      "id": "DA_Jazz19_DigOnThis",
+      "name": "洗耳恭听",
+      "en": "Dig on This",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "你的【爵士乐】弈子从【爵士乐】羁绊中获得的生命值和伤害增幅提升。获得1个【卢锡安】和1个【加里奥】。"
+    },
+    {
+      "id": "DA_LivingForge",
+      "name": "活体锻炉",
+      "en": "Living Forge",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "立刻以及每场玩家对战回合后，获得1个【神器锻造器】。"
+    },
+    {
+      "id": "DA_ThatsThatEspresso",
+      "name": "浓缩咖啡",
+      "en": "Espresso",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【反曲之弓】。你的队伍获得攻击速度。战斗开始秒后，该加成提升至。"
+    },
+    {
+      "id": "DA_CallToChaos",
+      "name": "混沌召唤",
+      "en": "Call To Chaos",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个强大的随机奖励。"
+    },
+    {
+      "id": "DA_ClearMind",
+      "name": "清晰头脑",
+      "en": "Clear Mind",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "如果在一个玩家对战回合结束时你的备战席没有任何弈子，则获得经验。"
+    },
+    {
+      "id": "DA_CaretakersAlly",
+      "name": "游神的盟友",
+      "en": "Caretaker's Ally",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立即获得1个随机2费弈子。在你每次升级时，再次获得1个相同弈子。"
+    },
+    {
+      "id": "DA_CaretakersFavor",
+      "name": "游神的眷顾",
+      "en": "Caretaker's Favor",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "在你到达5、6、7和8级时，获得1个【基础装备锻造器】。  【基础装备锻造器】提供4个选项。"
+    },
+    {
+      "id": "DA_CyberneticUplink_Gold",
+      "name": "源计划上行链路",
+      "en": "Cybernetic Uplink",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "你的弈子们只要携带了1件装备，就会获得生命值和法力回复。获得1个【女神之泪】。"
+    },
+    {
+      "id": "DA_PandorasBench",
+      "name": "潘朵拉的备战席",
+      "en": "Pandora's Bench",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在每个回合开始时，处在备战席最右侧个栏位的弈子变为随机的同费用弈子。获得金币。"
+    },
+    {
+      "id": "DA_PandorasBox",
+      "name": "潘朵拉的盒子",
+      "en": "Pandora's Box",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "你棋盘上的弈子永久变形为1个比自身高1费的随机弈子(最高5费)。然后重铸你的所有装备，获得1个随机黄金阶强化符文，并获得1件随机成装。"
+    },
+    {
+      "id": "DA_PandorasItemsIIMinus",
+      "name": "潘朵拉的装备 II",
+      "en": "Pandora's Items II",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "回合开始时：你备战席上的装备会随机变化。  获得件随机基础装备和金币。"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlus",
+      "name": "潘朵拉的装备 II+",
+      "en": "Pandora's Items II+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "回合开始时：你备战席上的装备会随机变化。  获得件随机基础装备和金币。"
+    },
+    {
+      "id": "DA_PandorasItemsIIPlusPlus",
+      "name": "潘朵拉的装备 II++",
+      "en": "Pandora's Items II++",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "回合开始时：你备战席上的装备会随机变化。  获得件随机基础装备和金币。"
+    },
+    {
+      "id": "DA_LoadedDice",
+      "name": "灌铅骰子",
+      "en": "Loaded Dice",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你在投掷骰子或抛掷硬币时总能更幸运。  投掷1个骰子，获得与点数相等的金币。然后抛掷1枚硬币，如果硬币正面朝上，获得金币。"
+    },
+    {
+      "id": "DA_Flexible",
+      "name": "灵活摇摆",
+      "en": "Flexible",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "获得1个随机纹章。在每个阶段开始时，获得1个随机纹章。你的队伍每携带一个纹章，就会获得生命值。"
+    },
+    {
+      "id": "DA_SoulAwakening",
+      "name": "灵魂唤醒",
+      "en": "Soul Awakening",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "战斗开始时：你的队伍每秒获得物理加成和法术加成，持续秒。在最大层数时，造成额外真实伤害。"
+    },
+    {
+      "id": "DA_SeraphimsStaff",
+      "name": "炽天使之拥",
+      "en": "Seraphim's Staff",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【大天使之杖】。如果【大天使之杖】的携带者拥有或以上的法术加成，那么【大天使之杖】还会为其额外提供法力回复。"
+    },
+    {
+      "id": "DA_Sett19_HeroAugment",
+      "name": "爆梗重拳",
+      "en": "Punch Line",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【瑟提】。你最强大的那个【瑟提】成为一个物理战士。他现在可以出拳处决敌人，并将其揍飞。"
+    },
+    {
+      "id": "DA_ExplosiveGrowth",
+      "name": "爆炸式增长",
+      "en": "Explosive Growth",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻以及接下来的个回合开始时，获得经验值。"
+    },
+    {
+      "id": "DA_ExplosiveGrowthPlus",
+      "name": "爆炸式增长+",
+      "en": "Explosive Growth+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻以及接下来的个回合开始时，获得经验值。"
+    },
+    {
+      "id": "DA_Royalties",
+      "name": "版税",
+      "en": "Royalties",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个【金铲铲冠冕】和金币。在剩余游戏时间内，每回合获得金币。"
+    },
+    {
+      "id": "DA_Slammin",
+      "name": "物尽其用",
+      "en": "Slammin'",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得金币。在每场玩家对战回合结束时，如果你的备战席没有任何装备(消耗品除外)，获得经验值。"
+    },
+    {
+      "id": "DA_SlamminPlus",
+      "name": "物尽其用+",
+      "en": "Slammin'+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "立刻获得金币和经验值。在每场玩家对战回合结束时，如果你的备战席没有任何装备(消耗品除外)，获得经验值。"
+    },
+    {
+      "id": "DA_Olaf19_HeroAugment",
+      "name": "狂斧渐强音",
+      "en": "Axe Crescendo",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【奥拉夫】。你最强大的那个【奥拉夫】成为一个远程物理射手。他的技能现在是单体目标技能，每次施放都会使该技能变得更强。"
+    },
+    {
+      "id": "DA_SoloLeveling",
+      "name": "独自升级",
+      "en": "Solo Leveling",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "在接下来的个战斗回合，你的小队规模为，但你登场的那个弈子拥有巨幅提升过的各属性。该弈子的每次击杀都会使你获得经验值。在此之后，获得件基础装备。"
+    },
+    {
+      "id": "DA_GlassCannon_Gold",
+      "name": "玻璃大炮 II",
+      "en": "Glass Cannon II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "在后排开始战斗的弈子，在战斗开始时的生命值为，但会获得伤害增幅。"
+    },
+    {
+      "id": "DA_JeweledLotus_II",
+      "name": "珠光莲花 II",
+      "en": "Jeweled Lotus II",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得%暴击几率、%暴击伤害和技能暴击。  【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+    },
+    {
+      "id": "DA_SweetTreats",
+      "name": "甜点",
+      "en": "Sweet Treats",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "获得1个【神器锻造器】。你的弈子每携带1件装备，你的队伍就会获得生命值。"
+    },
+    {
+      "id": "DA_BirthdayPresent",
+      "name": "生日礼物",
+      "en": "Birthday Present",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在你每次升级时获得1个2星弈子和金币。这个弈子的费用位阶是你的等级减(最大值：费)。"
+    },
+    {
+      "id": "DA_BirthdayReunion",
+      "name": "生日聚会",
+      "en": "Birthday Reunion",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1个随机星费弈子。在级时，获得1件随机基础装备。在级时，获得1个随机星费弈子。  2024【画中灵】全球总决赛"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrack",
+      "name": "生涯规划",
+      "en": "Management Track",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得1个【经纪人纹章】和1个【蕾欧娜】。每当弈子从【经纪人】处获得加成时，你都有几率获得金币。  从【经纪人】羁绊中收集到金币后，获得1个【蒙多医生】和1个【狂徒铠甲】。"
+    },
+    {
+      "id": "DA_Augment19_Manager_ManagementTrackPlus",
+      "name": "生涯规划+",
+      "en": "Management Track+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得1个【经纪人纹章】和1个【蕾欧娜】。每当弈子从【经纪人】处获得加成时，你都有几率获得金币。  从【经纪人】羁绊中收集到金币后，获得1个【蒙多医生】和1个【狂徒铠甲】。"
+    },
+    {
+      "id": "DA_ElectrochargeII",
+      "name": "电火花 II",
+      "en": "Electrocharge II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "友军每受到次攻击，就会对附近的敌人造成-(基于当前阶段)魔法伤害(秒冷却)。"
+    },
+    {
+      "id": "DA_BaronsLair",
+      "name": "男爵幻域",
+      "en": "Baron's Lair",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "获得1件随机【坦克】装备。在战斗开始秒后，你的队伍每秒获得额外物理加成和法术加成，持续至战斗结束。  2025云顶之弈巴黎公开赛"
+    },
+    {
+      "id": "DA_Pinata",
+      "name": "皮纳塔",
+      "en": "Piñata",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个携带着个【巨人腰带】的【训练假人】。你的【训练假人】每受到伤害，就会掉落1金币。"
+    },
+    {
+      "id": "DA_ArmorStand",
+      "name": "盔甲架",
+      "en": "Armor Stand",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【训练假人】，其携带着1个总能刷新出坦克装备的【窃贼手套】。"
+    },
+    {
+      "id": "DA_DuplicatorDeal",
+      "name": "盗宗逆徒",
+      "en": "Duplicator Deal",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【英雄复制器】。但你不能再将弈子升至3星。"
+    },
+    {
+      "id": "DA_VIPAccessII",
+      "name": "盲盒 II",
+      "en": "Blind Box II",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机棱彩阶强化符文，但会失去金币。"
+    },
+    {
+      "id": "DA_KnowledgeDownload",
+      "name": "知识下载",
+      "en": "Knowledge Download",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得经验值。"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "知识下载 II",
+      "en": "Knowledge Download II",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得经验值。"
+    },
+    {
+      "id": "DA_HardBargain",
+      "name": "砍价高手",
+      "en": "Hard Bargain",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item",
+        "combat"
+      ],
+      "desc": "你无法选择你的选秀奖励。每次选秀回合获得额外的玩家生命值和金币。 若你没有选择选秀奖励，你会获得一个未被选择的弈子和其携带的装备。"
+    },
+    {
+      "id": "DA_MadScience",
+      "name": "科学狂人",
+      "en": "Mad Science",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "每名友军会随机变得更大或更小。  变大的单位获得最大生命值、物理加成和法术加成。变小的单位获得伤害减免和攻击速度"
+    },
+    {
+      "id": "DA_BandOfThieves",
+      "name": "窃贼帮派",
+      "en": "Band of Thieves",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【窃贼手套】。"
+    },
+    {
+      "id": "DA_BandOfThievesII",
+      "name": "窃贼帮派 II",
+      "en": "Band of Thieves II",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【窃贼手套】。在场玩家对战回合后，获得另一个。"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlus",
+      "name": "窃贼帮派 II+",
+      "en": "Band of Thieves II+",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【窃贼手套】。在场玩家对战回合后，获得另一个。"
+    },
+    {
+      "id": "DA_BandOfThievesIIPlusPlus",
+      "name": "窃贼帮派 II++",
+      "en": "Band of Thieves II++",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得个【窃贼手套】。在场玩家对战回合后，获得另一个。"
+    },
+    {
+      "id": "DA_CraftedCrafting",
+      "name": "精心打造",
+      "en": "Crafted Crafting",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每当你打造一件成装时，获得次刷新。"
+    },
+    {
+      "id": "DA_VerticalityII",
+      "name": "纵深 II",
+      "en": "Verticality II",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得物理加成、法术加成、护甲和魔法抗性。"
+    },
+    {
+      "id": "DA_ClutteredMind",
+      "name": "纷乱头脑",
+      "en": "Cluttered Mind",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立即获得个费弈子。如果玩家对战回合结束时你的备战席已满，提供经验。"
+    },
+    {
+      "id": "DA_WovenMagic",
+      "name": "纺织魔法",
+      "en": "Woven Magic",
+      "tier": "黄金",
+      "tags": [
+        "item"
+      ],
+      "desc": "获得1件随机基础装备。你的弈子们每消耗法力值，就会提供1件额外基础装备(最大：/)。"
+    },
+    {
+      "id": "DA_BronzeForLifeII",
+      "name": "终身黄铜 II",
+      "en": "Bronze For Life II",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "每拥有1个黄铜级羁绊，你的队伍获得伤害增幅和护甲与魔法抗性。"
+    },
+    {
+      "id": "DA_ComebackStory",
+      "name": "绝境反击",
+      "en": "Comeback Story",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "每损失1玩家生命值，你的队伍获得生命值和攻击速度。"
+    },
+    {
+      "id": "DA_TraitLadder",
+      "name": "羁绊天梯",
+      "en": "Trait Ladder",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个随机纹章。在1场玩家对战回合中登场个非单人羁绊后，获得1个奖励。此后提高获得奖励所需的羁绊数，以及奖励的大小。"
+    },
+    {
+      "id": "DA_TheTraitTree",
+      "name": "羁绊树",
+      "en": "The Trait Tree",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得个随机纹章和金币。"
+    },
+    {
+      "id": "DA_TheTraitTreePlus",
+      "name": "羁绊树+",
+      "en": "The Trait Tree+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem",
+        "item"
+      ],
+      "desc": "获得个随机纹章、1个【装备重铸器】和金币。"
+    },
+    {
+      "id": "DA_PatientStudy",
+      "name": "耐心学习",
+      "en": "Patient Study",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在与玩家的战斗后，如果你赢了则获得经验，如果你输了则获得经验。"
+    },
+    {
+      "id": "DA_StandUnited",
+      "name": "联合作战",
+      "en": "Stand United",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "每有1个已激活的非单人羁绊，你的队伍就会获得物理加成和法术加成。"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeeting",
+      "name": "股东大会",
+      "en": "Stakeholder Management",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得2个额外的【经纪人格】。位于【经纪人格】内的【经纪人】获得最大生命值和额外的格子加成。在个回合后，获得1个【蕾欧娜】和2个【天才】弈子。"
+    },
+    {
+      "id": "DA_Augment19_Manager_StakeholderMeetingLate",
+      "name": "股东大会+",
+      "en": "Stakeholder Management+",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得2个额外的【经纪人格】。位于【经纪人格】内的【经纪人】获得最大生命值和额外的格子加成。获得1个【蕾欧娜】和2个【天才】弈子。"
+    },
+    {
+      "id": "DA_ChaliceOfPowerAugment",
+      "name": "能量圣杯",
+      "en": "Chalice of Power",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "获得1个【能量圣杯】，该装备能提供法术加成和法力回复给携带者和同一排格内的友军。"
+    },
+    {
+      "id": "DA_Corrosion",
+      "name": "腐蚀",
+      "en": "Corrosion",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "前两排的敌人每秒损失护甲和魔抗。"
+    },
+    {
+      "id": "DA_BeltOverflow",
+      "name": "腰带溢流",
+      "en": "Belt Overflow",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得个【巨人腰带】。你的【巨人腰带】提供+额外生命值。"
+    },
+    {
+      "id": "DA_Choreographer19_DanceParty",
+      "name": "舞蹈派对",
+      "en": "Dance Party",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "当你赢得战斗时，每有1个存活的弈子，就会有几率掉落金币。每登场1个【编舞师】，该几率还会再提升。获得2个【编舞师】。"
+    },
+    {
+      "id": "DA_BranchingOut",
+      "name": "节外生枝",
+      "en": "Branching Out",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个随机纹章。"
+    },
+    {
+      "id": "DA_BranchingOutPlus",
+      "name": "节外生枝+",
+      "en": "Branching Out+",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "item"
+      ],
+      "desc": "获得1个随机纹章和1个【装备重铸器】。"
+    },
+    {
+      "id": "DA_Hustler",
+      "name": "花到上头",
+      "en": "Hustler",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你不再获得利息，但会在每个玩家对战回合开始时获得金币。立刻获得金币。  利息是你每储存 金币时获得的额外金币。"
+    },
+    {
+      "id": "DA_HeroicGrabBag",
+      "name": "英勇福袋",
+      "en": "Heroic Grab Bag",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得2个【次级英雄复制器】。获得金币。"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlus",
+      "name": "英勇福袋+",
+      "en": "Heroic Grab Bag+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得2个【次级英雄复制器】。获得金币。"
+    },
+    {
+      "id": "DA_HeroicGrabBagPlusPlus",
+      "name": "英勇福袋++",
+      "en": "Heroic Grab Bag++",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得2个【次级英雄复制器】。获得金币。"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "获得21金币",
+      "en": "Gain 21 Gold",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。"
+    },
+    {
+      "id": "DA_GainGold",
+      "name": "获得28金币",
+      "en": "Gain 28 Gold",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。"
+    },
+    {
+      "id": "DA_SpreadingRoots",
+      "name": "蔓延之根",
+      "en": "Spreading Roots",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个随机纹章。在场玩家对战回合后，获得另一个。"
+    },
+    {
+      "id": "DA_SpreadingRootsPlus",
+      "name": "蔓延之根+",
+      "en": "Spreading Roots+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得个随机纹章和金币。"
+    },
+    {
+      "id": "DA_BundleOShrooms",
+      "name": "蘑菇大礼包",
+      "en": "Bundle o' Shrooms",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "获得个蘑菇，每个蘑菇提供其中一项奖励：次刷新、经验值或玩家生命值。  蘑菇有小概率变成巨型蘑菇，提供双倍战利品。"
+    },
+    {
+      "id": "DA_BundleOShrooms",
+      "name": "蘑菇大礼包 II",
+      "en": "Bundle o' Shrooms II",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "获得个蘑菇，每个蘑菇提供其中一项奖励：次刷新、经验值或玩家生命值。  蘑菇有小概率变成巨型蘑菇，提供双倍战利品。"
+    },
+    {
+      "id": "DA_CognitiveTax",
+      "name": "认知税",
+      "en": "Cognitive Tax",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币和经验值。"
+    },
+    {
+      "id": "DA_CognitiveTaxPlus",
+      "name": "认知税+",
+      "en": "Cognitive Tax+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币和经验值。"
+    },
+    {
+      "id": "DA_CognitiveOverload",
+      "name": "认知过载",
+      "en": "Cognitive Overload",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币、个星费弈子、个费弈子、个费弈子、经验值以及次商店刷新。"
+    },
+    {
+      "id": "DA_CursedCrown",
+      "name": "诅咒冠冕",
+      "en": "Cursed Crown",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得+最大队伍规模，但你在输掉一场玩家对战回合后会承受2倍的玩家伤害。"
+    },
+    {
+      "id": "DA_MoneyHungry_NotBroken",
+      "name": "贪财",
+      "en": "Money Hungry",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻获得金币，然后在每个阶段开始时获得金币。拾取金币会令你的小小英雄变大。"
+    },
+    {
+      "id": "DA_MoneyHungryPlus",
+      "name": "贪财+",
+      "en": "Money Hungry+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻获得金币，然后在每个阶段开始时获得金币。拾取金币会令你的小小英雄变大。"
+    },
+    {
+      "id": "DA_CommerceCore",
+      "name": "贸易中心",
+      "en": "Commerce Core",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻获得次免费商店刷新，并在剩余游戏时间内每回合获得次免费商店刷新。"
+    },
+    {
+      "id": "DA_CapitalGainsII",
+      "name": "资本利得 II",
+      "en": "Capital Gains II",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "储存相当于你获得利息的金币。在-回合，获得相当于你已储存金币的金币。立刻获得金币。"
+    },
+    {
+      "id": "DA_Oceansong19_EconAugment",
+      "name": "赶海",
+      "en": "Unearthed Treasure",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "在每场玩家对战后，被【海之歌】乐器强化的每个不同的【海之歌】弈子都有几率发掘一些战利品！获得1个【塔里克】、1个【佐伊】和1个【雷克顿】。"
+    },
+    {
+      "id": "DA_Steamroll",
+      "name": "跟上节奏",
+      "en": "Keeping Tempo",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "在赢得玩家对战后，获得1次免费商店刷新。"
+    },
+    {
+      "id": "DA_SlightlyMagicRoll",
+      "name": "轻量魔法投掷",
+      "en": "Slightly Magic Roll",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "投掷一个骰子。基于投出的点数获得奖励。  {Augment.Variant.SlightlyMagicRoll.Reward}"
+    },
+    {
+      "id": "DA_CalledShot",
+      "name": "进攻宣告",
+      "en": "Called Shot",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "将你的连胜数设为+。获得金币。"
+    },
+    {
+      "id": "DA_Expedition",
+      "name": "远征",
+      "en": "Expedition",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "每回合开始时，失去备战席最右侧栏位的弈子。当你通过这种方式失去的弈子总价值达到金币时，获得1个强力奖励。立刻获得1个3费弈子。"
+    },
+    {
+      "id": "DA_QuickStreaks",
+      "name": "连败连胜才能连鸡",
+      "en": "Quick Streaks",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你现在赢得或输掉对战后，增加的连胜或连败数翻倍。获得金币。"
+    },
+    {
+      "id": "DA_GoingLong",
+      "name": "遥遥领先",
+      "en": "Going Long",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你不再获得利息。立刻获得金币。在每场玩家对战后，获得经验值。  利息是你每储存金币时获得的额外金币。"
+    },
+    {
+      "id": "DA_PartialAscension",
+      "name": "部分飞升",
+      "en": "Partial Ascension",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "在战斗开始秒后，你的弈子们会获得伤害增幅。"
+    },
+    {
+      "id": "DA_ReunionShowII",
+      "name": "重聚演出 II",
+      "en": "Reunion Show II",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得总价值金币且拥有同一羁绊的弈子。"
+    },
+    {
+      "id": "DA_CookingPot",
+      "name": "金色炊具",
+      "en": "Cooking Pot",
+      "tier": "黄金",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "在每回合开始时，所有携带【金锅锅】或【金铲铲】系装备的友军都会为相距最近的弈子提供永久生命值。获得1个【金锅锅】。"
+    },
+    {
+      "id": "DA_GoldenEgg",
+      "name": "金蛋",
+      "en": "The Golden Egg",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个大金蛋，需要个回合来孵化，在孵化时提供大量战利品。赢得玩家对战回合会使孵化倒计时加快1个额外回合。"
+    },
+    {
+      "id": "DA_TheGoldenDragon",
+      "name": "金霖龙",
+      "en": "The Golden Dragon",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "获得1个【大亨之铠】。携带【大亨之铠】的弈子们占用+个弈子栏位，但获得生命值和伤害减免。  【大亨之铠】提供金币，以及战斗力。 2022【巨龙之境】全球总决赛"
+    },
+    {
+      "id": "DA_ShimmerscaleEssence",
+      "name": "金鳞精萃",
+      "en": "Shimmerscale Essence",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得1个【投机者之刃】。在场玩家对战回合后，获得1个【大亨之铠】。"
+    },
+    {
+      "id": "DA_TacticiansKitchen",
+      "name": "锅铲厨房",
+      "en": "Tactician's Kitchen",
+      "tier": "黄金",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个随机纹章。在个回合后，获得1个【金锅铲冠冕】。"
+    },
+    {
+      "id": "DA_NestingAnvils",
+      "name": "锻造器套娃",
+      "en": "Nesting Anvils",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得金币。"
+    },
+    {
+      "id": "DA_NestingAnvilsPlus",
+      "name": "锻造器套娃+",
+      "en": "Nesting Anvils+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【神器锻造器】。在你开启它之后，获得1个【基础装备锻造器】。开启这个【基础装备锻造器】后，又获得金币。"
+    },
+    {
+      "id": "DA_ForgeAFriend",
+      "name": "锻造挚友",
+      "en": "Forge A Friend",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "你购买的下个费弈子变为星。获得金币。"
+    },
+    {
+      "id": "DA_GildedSteel",
+      "name": "镀金钢铁",
+      "en": "Gilded Steel",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "获得2个5费弈子。如果你登场了至少一个5费弈子，你的1至4费弈子们获得伤害减免。  2025【天下无双格斗大赛】全球总决赛"
+    },
+    {
+      "id": "DA_AllThatShimmers",
+      "name": "闪若金鳞",
+      "en": "All That Shimmers",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "选择一个生成金币的神器。获得1个【装备拆卸器】。"
+    },
+    {
+      "id": "DA_AllThatShimmers+",
+      "name": "闪若金鳞+",
+      "en": "All That Shimmers+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "选择一个生成金币的神器。获得1个【装备拆卸器】和金币。"
+    },
+    {
+      "id": "DA_UrfsGrabBag",
+      "name": "阿福的百宝袋",
+      "en": "Urf's Grab Bag",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得个【金铲铲】、件随机基础装备和金币。"
+    },
+    {
+      "id": "DA_FocusedFire",
+      "name": "集中火力",
+      "en": "Focused Fire",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "你的队伍获得物理加成。每秒，他们额外获得。"
+    },
+    {
+      "id": "DA_MaxBuild",
+      "name": "顶尖构筑",
+      "en": "Max Build",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得次免费商店刷新。当你到达级时，获得次免费商店刷新和1个【英雄复制器】。  2020【银河战争】全球总决赛"
+    },
+    {
+      "id": "DA_Pentakill19_GatheringStorm",
+      "name": "风暴聚集",
+      "en": "Gathering Storm",
+      "tier": "黄金",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "每次通过【五杀乐队】羁绊处决1个敌人时，你的【五杀乐队】弈子都会永久获得生命值。获得1个【奥拉夫】、1个【纳尔】和1个【卡尔萨斯】。"
+    },
+    {
+      "id": "DA_Ascension",
+      "name": "飞升",
+      "en": "Ascension",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "在战斗开始秒后，你的弈子们会获得伤害增幅。"
+    },
+    {
+      "id": "DA_TheTower",
+      "name": "高塔",
+      "en": "The Tower",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个巨大的【训练假人】。每秒，电击距离最近的名敌人，造成最大生命值真实伤害。"
+    },
+    {
+      "id": "DA_FutureFocused",
+      "name": "高瞻远瞩",
+      "en": "Future Focused",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "你失去玩家生命值，但在个玩家对战回合后，获得个4费弈子和金币。"
+    },
+    {
+      "id": "DA_AdvancedLoan",
+      "name": "高级贷款",
+      "en": "Advanced Loan",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。你的下一个强化符文阶位降低一级。"
+    },
+    {
+      "id": "DA_AdvancedLoanPlus",
+      "name": "高级贷款+",
+      "en": "Advanced Loan+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得金币。你的下一个强化符文阶位降低一阶。"
+    },
+    {
+      "id": "DA_MagicRoll",
+      "name": "魔法投掷",
+      "en": "Magic Roll",
+      "tier": "黄金",
+      "tags": [],
+      "desc": "投掷3个骰子，基于总点数获得奖励。  {Augment.Variant.MagicRoll.Reward}"
+    },
+    {
+      "id": "DA_GoldDestiny",
+      "name": "黄金命运",
+      "en": "Gold Destiny",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机黄金阶强化符文和金币。"
+    },
+    {
+      "id": "DA_GoldDestinyPlus",
+      "name": "黄金命运+",
+      "en": "Gold Destiny+",
+      "tier": "黄金",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机黄金阶强化符文和金币。"
+    },
+    {
+      "id": "DA_GoldenGamble",
+      "name": "黄金赌约",
+      "en": "Golden Gamble",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得个【成装锻造器】。"
+    },
+    {
+      "id": "DA_GoldenGamblePlus",
+      "name": "黄金赌约+",
+      "en": "Golden Gamble+",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得个【成装锻造器】。"
+    },
+    {
+      "id": "DA_GoldenGamblePlusPlus",
+      "name": "黄金赌约++",
+      "en": "Golden Gamble++",
+      "tier": "黄金",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得金币，并抛掷1枚硬币。如果硬币正面朝上，获得1个【光明版幸运装备宝箱】。如果硬币反面朝上，获得个【成装锻造器】。"
+    },
+    {
+      "id": "DA_Elise19_HeroAugment",
+      "name": "齿痕",
+      "en": "Bite Marks",
+      "tier": "黄金",
+      "tags": [
+        "combat"
+      ],
+      "desc": "获得1个【伊莉丝】。你最强大的那个【伊莉丝】成为一个魔法刺客，且可以噬咬敌人1次。她在获得击杀后，可以再次噬咬低生命值的敌人。"
+    },
+    {
+      "id": "DA_19_KDACrown",
+      "name": "K/DA之冕",
+      "en": "K/DA Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【K/DA纹章】、1个【无用大棒】和1个【妮蔻】。"
+    },
+    {
+      "id": "DA_19_KDACirclet",
+      "name": "K/DA之环",
+      "en": "K/DA Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【K/DA纹章】、1个【无用大棒】和1个【卡莎】。"
+    },
+    {
+      "id": "DA_InfinityProtection",
+      "name": "三相庇护",
+      "en": "Infinity Protection",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "立刻获得金币。在-回合，获得1个【三相之力】。【三相之力】为同一排的友军提供相当于生命值的护盾值。  2023【怪兽来袭】全球总决赛"
+    },
+    {
+      "id": "DA_19_PentakillCrown",
+      "name": "五杀乐队之冕",
+      "en": "Pentakill Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【五杀乐队纹章】、1个【反曲之弓】和1个【纳尔】。"
+    },
+    {
+      "id": "DA_19_PentakillCirclet",
+      "name": "五杀乐队之环",
+      "en": "Pentakill Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【五杀乐队纹章】、1个【负极斗篷】和1个【佛耶戈】。"
+    },
+    {
+      "id": "DA_TrueDamage19_PainIntoPassion",
+      "name": "化痛苦为激情",
+      "en": "Pain into Passion",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "处于A面时，你每收集【珠光贵气】，【真实伤害】弈子就会获得%攻击速度和生命值。处于B面时，输掉战斗后获得金币。  获得1个【凯南】、1个【奇亚娜】和1个【赛娜】。"
+    },
+    {
+      "id": "DA_19_VirtuososCrown",
+      "name": "古典乐之冕",
+      "en": "Classical Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【古典乐纹章】、1个【石像鬼石板甲】和1个【内瑟斯】。"
+    },
+    {
+      "id": "DA_19_VirtuososCirclet",
+      "name": "古典乐之环",
+      "en": "Classical Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【古典乐纹章】、1个【女神之泪】和1个2星【烈娜塔】。"
+    },
+    {
+      "id": "DA_IonicSpark19_ForeverBurningBrighter",
+      "name": "各绽异彩，光芒万丈",
+      "en": "Forever Burning Brighter",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的【离子火花】弈子获得%物理加成和法术加成，每收到粉丝们赠送的份【礼物】，该加成就会永久提升%。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。"
+    },
+    {
+      "id": "DA_18_FOURcing",
+      "name": "四之力",
+      "en": "FOURcing",
+      "tier": "白银",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "获得一个随机4费弈子。该弈子每携带1件装备，你的队伍获得生命值。"
+    },
+    {
+      "id": "DA_IonicSpark19_OurHeartsAligned",
+      "name": "声浪高涨，心跳合拍",
+      "en": "Our Hearts Aligned",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "【离子火花】弈子每合计消耗法力值，所有【离子火花】弈子就会获得持续秒的相当于最大生命值的护盾值。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。"
+    },
+    {
+      "id": "DA_IonicSpark19_LightUpTheSky",
+      "name": "夜空正被点亮",
+      "en": "Light up the Sky",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "每秒，生命值最高的个敌人会受到相当于最大生命值的魔法伤害。你每登场1个【离子火花】弈子，该伤害还会再提升。获得1个【伊莉丝】、1个【芸阿娜】和1个【安妮】。"
+    },
+    {
+      "id": "DA_19_IllBeatsCrown",
+      "name": "大触打击乐之冕",
+      "en": "Illbeats Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【大触打击乐纹章】、1个【朔极之矛】和1个【德莱文】。"
+    },
+    {
+      "id": "DA_19_IllBeatsCirclet",
+      "name": "大触打击乐之环",
+      "en": "Illbeats Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【大触打击乐纹章】、1个【女神之泪】和1个【德莱文】。"
+    },
+    {
+      "id": "DA_MakeshiftArmorI",
+      "name": "应急护甲",
+      "en": "Makeshift Armor",
+      "tier": "白银",
+      "tags": [
+        "item"
+      ],
+      "desc": "没有携带任何装备的弈子们获得护甲和魔法抗性。"
+    },
+    {
+      "id": "DA_19_HeartsteelCrown",
+      "name": "心之钢之冕",
+      "en": "Heartsteel Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【心之钢纹章】、1个【坚定之心】和1个【奎桑提】。"
+    },
+    {
+      "id": "DA_19_HeartsteelCirclet",
+      "name": "心之钢之环",
+      "en": "Heartsteel Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【心之钢纹章】、1个【拳套】和1个【奎桑提】。"
+    },
+    {
+      "id": "DA_19_AimHigh",
+      "name": "志存高远",
+      "en": "Aim High",
+      "tier": "白银",
+      "tags": [
+        "item"
+      ],
+      "desc": "你接下来次购买1个独特的可解锁5费弈子时，获得该弈子的1件推荐装备。"
+    },
+    {
+      "id": "DA_TonsOfStatsI",
+      "name": "成吨的属性",
+      "en": "Tons of Stats!",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得生命值、物理加成、法术加成、护甲、魔法抗性、攻击速度和法力值。"
+    },
+    {
+      "id": "DA_Heavenscale19_TheImmortalJourney",
+      "name": "我欲成仙",
+      "en": "The Immortal Journey",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个【霞】、1个【朔极之矛】和金币。"
+    },
+    {
+      "id": "DA_InvestedPlus",
+      "name": "投资+",
+      "en": "Invested+",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得26金币。在每个回合开始时，超过50金币后，每拥有10金币就会获得1次商店刷新(最多80金币)。"
+    },
+    {
+      "id": "DA_InvestedPlusPlus",
+      "name": "投资++",
+      "en": "Invested++",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得45金币。在每个回合开始时，超过50金币后，每拥有10金币就会获得1次商店刷新(最多80金币)。"
+    },
+    {
+      "id": "DA_InvestmentStrategyI",
+      "name": "投资策略",
+      "en": "Investment Strategy",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "你每获得1利息，你的弈子们获得永久最大生命值。立刻获得金币。"
+    },
+    {
+      "id": "DA_InvestmentStrategy",
+      "name": "投资策略 II",
+      "en": "Investment Strategy II",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "combat"
+      ],
+      "desc": "你每获得1利息，你的弈子们获得永久最大生命值。你的最大利息增加。立刻获得金币。"
+    },
+    {
+      "id": "DA_GroupHugI",
+      "name": "拥抱",
+      "en": "Group Hug",
+      "tier": "白银",
+      "tags": [],
+      "desc": "战斗开始时：友军为其他邻格友军提供护甲和魔法抗性。此效果可叠加。"
+    },
+    {
+      "id": "DA_19_DemonVisionCrown",
+      "name": "摇滚恶魔之冕",
+      "en": "Rock Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【摇滚恶魔纹章】、1个【正义之手】和1个【卡蜜尔】。"
+    },
+    {
+      "id": "DA_19_DemonVisionCirclet",
+      "name": "摇滚恶魔之环",
+      "en": "Rock Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【摇滚恶魔纹章】、1个【无用大棒】和1个【斯维因】。"
+    },
+    {
+      "id": "DA_CelestialBlessingI",
+      "name": "星界赐福",
+      "en": "Celestial Blessing",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得全能吸血。溢出的治疗量会转化为护盾，最高可达到护盾值。"
+    },
+    {
+      "id": "DA_ItsMeBaby",
+      "name": "是我，宝贝！",
+      "en": "It's Me, Baby",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "棋盘的右下角出现1个【冠军格】。在其中的弈子获得伤害增幅和攻击速度，并且其每参与次击杀就会掉落金币。  2026【英雄联盟传奇】全球总决赛"
+    },
+    {
+      "id": "DA_GoodForSomethingI",
+      "name": "有用之材",
+      "en": "Good For Something",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "未携带装备的弈子们在阵亡时有几率掉落金币。"
+    },
+    {
+      "id": "DA_HealingOrbsI",
+      "name": "治疗法球",
+      "en": "Healing Orbs",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "当1名敌人阵亡时，1名附近的友军治疗生命值。"
+    },
+    {
+      "id": "DA_19_ArcanistCrown",
+      "name": "法师之冕",
+      "en": "Arcanist Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【法师纹章】、1个【珠光护手】和1个【斯维因】。"
+    },
+    {
+      "id": "DA_19_ArcanistCirclet",
+      "name": "法师之环",
+      "en": "Arcanist Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【法师纹章】、1个【女神之泪】和1个【斯维因】。"
+    },
+    {
+      "id": "DA_19_OceanSongCrown",
+      "name": "海之歌之冕",
+      "en": "Beach Pop Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【海之歌纹章】、1个【蓝霸符】和1个【辛德拉】。"
+    },
+    {
+      "id": "DA_19_OceanSongCirclet",
+      "name": "海之歌之环",
+      "en": "Beach Pop Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【海之歌纹章】、1个【拳套】和1个【辛德拉】。"
+    },
+    {
+      "id": "DA_CyberneticImplants_Gold",
+      "name": "源计划植入",
+      "en": "Cybernetic Implants",
+      "tier": "白银",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "你的弈子们只要携带了1件装备，就会获得生命值和物理加成。获得1个【暴风大剑】。"
+    },
+    {
+      "id": "DA_PandorasItemsI",
+      "name": "潘朵拉的装备",
+      "en": "Pandora's Items",
+      "tier": "白银",
+      "tags": [
+        "item"
+      ],
+      "desc": "回合开始时：你备战席上的装备会随机变化。  获得件随机基础装备。"
+    },
+    {
+      "id": "DA_19_JazzCrown",
+      "name": "爵士乐之冕",
+      "en": "Jazz Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【爵士乐纹章】、1个【振奋盔甲】和1个【加里奥】。"
+    },
+    {
+      "id": "DA_19_JazzCirclet",
+      "name": "爵士乐之环",
+      "en": "Jazz Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【爵士乐纹章】、1个【反曲之弓】和1个【巴德】。"
+    },
+    {
+      "id": "DA_GlassCannon_Silver",
+      "name": "玻璃大炮",
+      "en": "Glass Cannon",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "在后排开始战斗的弈子，在战斗开始时的生命值为，但会获得伤害增幅。"
+    },
+    {
+      "id": "DA_JeweledLotus_I",
+      "name": "珠光莲花",
+      "en": "Jeweled Lotus",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的队伍获得%暴击几率和技能暴击。  【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。"
+    },
+    {
+      "id": "DA_ElectrochargeI",
+      "name": "电火花",
+      "en": "Electrocharge",
+      "tier": "白银",
+      "tags": [],
+      "desc": "友军每受到次攻击，会对附近的敌人造成-的(基于当前阶段)魔法伤害(秒冷却)。"
+    },
+    {
+      "id": "DA_SilverDestiny",
+      "name": "白银命运",
+      "en": "Silver Destiny",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机白银阶强化符文和金币。"
+    },
+    {
+      "id": "DA_SilverDestinyPlus",
+      "name": "白银命运+",
+      "en": "Silver Destiny+",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机白银阶强化符文和金币。"
+    },
+    {
+      "id": "DA_SilverDestinyPlusPlus",
+      "name": "白银命运++",
+      "en": "Silver Destiny++",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机白银阶强化符文和金币。"
+    },
+    {
+      "id": "DA_VIPAccess",
+      "name": "盲盒",
+      "en": "Blind Box",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得1个随机黄金阶强化符文，但会失去金币。"
+    },
+    {
+      "id": "DA_19_TrueDamageCrown",
+      "name": "真实伤害之冕",
+      "en": "True Damage Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【真实伤害纹章】、1个【无尽之刃】和1个【赛娜】。"
+    },
+    {
+      "id": "DA_19_TrueDamageCirclet",
+      "name": "真实伤害之环",
+      "en": "True Damage Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【真实伤害纹章】、1个【巨人腰带】和1个【艾克】。"
+    },
+    {
+      "id": "DA_ForgedInStrength",
+      "name": "神力天铸",
+      "en": "Forged In Strength",
+      "tier": "白银",
+      "tags": [
+        "item",
+        "combat"
+      ],
+      "desc": "获得件随机神器。当你降至生命值时，额外获得件随机神器、件随机成装，以及件随机基础装备。  2023【强音争霸】全球总决赛"
+    },
+    {
+      "id": "DA_19_IonicSparkCrown",
+      "name": "离子火花之冕",
+      "en": "Ionic Spark Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【离子火花纹章】、1个【负极斗篷】和1个【伊莉丝】。"
+    },
+    {
+      "id": "DA_19_IonicSparkCirclet",
+      "name": "离子火花之环",
+      "en": "Ionic Spark Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【离子火花纹章】、1个【无用大棒】和1个【贝蕾亚】。"
+    },
+    {
+      "id": "DA_19_RareCollection",
+      "name": "稀有珍藏",
+      "en": "Rare Collection",
+      "tier": "白银",
+      "tags": [
+        "combat"
+      ],
+      "desc": "你的棋盘上每有1个不同的可解锁弈子，你的队伍就会获得生命值和攻击速度。"
+    },
+    {
+      "id": "DA_18_WeightTheWorth",
+      "name": "等待得值",
+      "en": "Weight The Worth",
+      "tier": "白银",
+      "tags": [],
+      "desc": "你首次将1个弈子升至3星时，在剩余游戏时间内的每回合都会获得1个其1星复制体。将与该弈子相同的弈子再次升至3星时，还会提供更多的1星复制体。获得1个【次级英雄复制器】。"
+    },
+    {
+      "id": "DA_VerticalityI",
+      "name": "纵深",
+      "en": "Verticality",
+      "tier": "白银",
+      "tags": [
+        "emblem",
+        "combat"
+      ],
+      "desc": "每有1名拥有相同羁绊的友军，这些弈子们就会获得物理加成、法术加成、护甲和魔法抗性。"
+    },
+    {
+      "id": "DA_BronzeForLifeI",
+      "name": "终身黄铜",
+      "en": "Bronze For Life",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "每拥有1个黄铜级羁绊，你的队伍获得伤害增幅。"
+    },
+    {
+      "id": "DA_19_ChoreographerCrown",
+      "name": "编舞师之冕",
+      "en": "Choreographer Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【编舞师纹章】、1个【适应性头盔】和1个【辛德拉】。"
+    },
+    {
+      "id": "DA_19_ChoreographerCirclet",
+      "name": "编舞师之环",
+      "en": "Choreographer Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【编舞师纹章】、1个【巨人腰带】和1个【盖伦】。"
+    },
+    {
+      "id": "DA_PatienceIsAVirtue",
+      "name": "耐心是一种美德",
+      "en": "Patience Is A Virtue",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "立刻获得次刷新。每回合，如果你在上一回合未购买任何弈子，则会获得次免费刷新。"
+    },
+    {
+      "id": "DA_19_MosherCrown",
+      "name": "舞者之冕",
+      "en": "Slayer Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【舞者纹章】、1个【泰坦的坚决】和1个【卡蜜尔】。"
+    },
+    {
+      "id": "DA_19_MosherCirclet",
+      "name": "舞者之环",
+      "en": "Slayer Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【舞者纹章】、1个【锁子甲】和1个【贝蕾亚】。"
+    },
+    {
+      "id": "DA_ItemGrabBag",
+      "name": "装备百宝袋",
+      "en": "Item Grab Bag",
+      "tier": "白银",
+      "tags": [],
+      "desc": "提供1件随机成装。"
+    },
+    {
+      "id": "DA_CapitalGainsI",
+      "name": "资本利得",
+      "en": "Capital Gains",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "储存相当于你获得利息的金币。在-回合，获得相当于你已储存金币的金币。立刻获得金币。"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCrown",
+      "name": "迅击鼓手之冕",
+      "en": "Swiftstriker Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【迅击鼓手纹章】、1个【灭世者的死亡之帽】和1个【巴德】。"
+    },
+    {
+      "id": "DA_19_SwiftstrikerCirclet",
+      "name": "迅击鼓手之环",
+      "en": "Swiftstriker Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【迅击鼓手纹章】、1个【反曲之弓】和1个【巴德】。"
+    },
+    {
+      "id": "DA_ReunionShowI",
+      "name": "重聚演出",
+      "en": "Reunion Show",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "emblem"
+      ],
+      "desc": "获得总价值金币且拥有同一羁绊的弈子。"
+    },
+    {
+      "id": "DA_19_PyramidScheme",
+      "name": "金字塔骗局",
+      "en": "Pyramid Scheme",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "与尚未加入金字塔骗局的玩家战斗后，从他们身上偷取金币，并给予他们该强化符文的弱化版本。  回合开始时：每有1个加入金字塔骗局的玩家，就会获得金币；如果所有玩家都已加入金字塔骗局，则"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level2",
+      "name": "金字塔骗局，等级2",
+      "en": "Pyramid Scheme, Level 2",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level3",
+      "name": "金字塔骗局，等级3",
+      "en": "Pyramid Scheme, Level 3",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level4",
+      "name": "金字塔骗局，等级4",
+      "en": "Pyramid Scheme, Level 4",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level5",
+      "name": "金字塔骗局，等级5",
+      "en": "Pyramid Scheme, Level 5",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level6",
+      "name": "金字塔骗局，等级6",
+      "en": "Pyramid Scheme, Level 6",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level7",
+      "name": "金字塔骗局，等级7",
+      "en": "Pyramid Scheme, Level 7",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_19_PyramidScheme_Level8",
+      "name": "金字塔骗局，等级8",
+      "en": "Pyramid Scheme, Level 8",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "战斗开始时：如果你的对手尚未加入金字塔骗局，则从他们身上偷取金币，并给予他们该强化符文的弱化版本。"
+    },
+    {
+      "id": "DA_SilverSpoon",
+      "name": "银汤匙",
+      "en": "Silver Spoon",
+      "tier": "白银",
+      "tags": [
+        "econ"
+      ],
+      "desc": "获得经验值。"
+    },
+    {
+      "id": "DA_19_RenegadeCrown",
+      "name": "非主流之冕",
+      "en": "Renegade Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【非主流纹章】、1个【正义之手】和1个【奇亚娜】。"
+    },
+    {
+      "id": "DA_19_RenegadeCirclet",
+      "name": "非主流之环",
+      "en": "Renegade Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【非主流纹章】、1个【拳套】和1个2星【奇亚娜】。"
+    },
+    {
+      "id": "DA_19_HitmakerCrown",
+      "name": "音乐制作人之冕",
+      "en": "Hitmaker Crown",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【音乐制作人纹章】、1个【无尽之刃】和1个【赛娜】。"
+    },
+    {
+      "id": "DA_19_HitmakerCirclet",
+      "name": "音乐制作人之环",
+      "en": "Hitmaker Circlet",
+      "tier": "白银",
+      "tags": [
+        "emblem"
+      ],
+      "desc": "获得1个【音乐制作人纹章】、1个【暴风大剑】和1个【赛娜】。"
+    },
+    {
+      "id": "DA_IronAssets",
+      "name": "黑铁资产",
+      "en": "Iron Assets",
+      "tier": "白银",
+      "tags": [
+        "econ",
+        "item"
+      ],
+      "desc": "获得1个【基础装备锻造器】和金币。"
+    }
+  ]
+}

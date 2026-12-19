@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+build/
+dist/
+release/
+*.spec
+*.log
+comps.previous.json
+.reference/
+.evenstar/
+archive-ocr/

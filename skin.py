@@ -182,14 +182,14 @@ def install(g):
     for browser in w.findChildren(QTextBrowser)+mini.findChildren(QTextBrowser):
         browser.document().setDefaultFont(app.font())
         browser.document().setDefaultStyleSheet('body {font-family: "Microsoft YaHei UI";font-size:15px;} p {line-height:145%;} h2 {font-size:21px;} h4 {font-size:15px;}')
-    logo=label('');title.setText('TFTLab');title.setObjectName('brand');title.setStyleSheet('');brand=line(nav,logo);brandText=QVBoxLayout();brand.addLayout(brandText);brandText.addWidget(title);brandText.addWidget(label('云顶实验室','sub'));brand.addStretch();nav.addSpacing(30)
+    logo=label('');title.setText('TFTLab');title.setObjectName('brand');title.setStyleSheet('');brand=line(nav,logo);brandText=QVBoxLayout();brand.addLayout(brandText);brandText.addWidget(title);brandText.addWidget(label('云顶实验室','sub'));brand.addStretch();nav.addSpacing(12)
     body=Canvas();shell.addWidget(body,1);bodybox=QVBoxLayout(body);bodybox.setContentsMargins(24,18,18,16);bodybox.setSpacing(16);heading=label('控制中心','h1');pin.setObjectName('action');line(bodybox,heading,1,install_rewards(w,tabs),pin);bodybox.addWidget(stack,1)
-    labels=['阵容榜','纹章计算器','转阵指南','悬浮设置','数据与系统','主题设置','控制中心']
-    for i in [6,0,1,2,3,4,5]:
+    labels=['阵容榜','纹章计算器','转阵指南','悬浮设置','数据与系统','主题设置','控制中心','弈子大数据','装备大数据']
+    for i in [6,0,7,8,1,2,3,4,5]:
         b=group.button(i)
         if b is None:
             b=button('',lambda _,i=i:stack.setCurrentIndex(i));b.setCheckable(True);group.addButton(b,i)
-        if i==3:nav.addSpacing(18)
+        if i==3:nav.addSpacing(8)
         b.setText('   '+labels[i]);b.setIconSize(QSize(19,19));nav.addWidget(b)
     nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.2','sub'))
     def navigate(i):
@@ -226,6 +226,10 @@ def install(g):
     shop_filter.addWidget(button('清除选择',clear_picks))
     rank_card.currentIndexChanged.connect(refresh)
     opts.removeWidget(opacity);overlay=surface(3);system=surface();theme=surface();home=surface()
+    from rankstats import StatsPage, StatsStore
+    stats_store=StatsStore(w)
+    for heroes in (True, False):
+        stack.addWidget(StatsPage(stats_store,heroes,sys.modules[__name__]))
     def setting(parent,t,desc,control):
         v=card(parent);v.parentWidget().setMaximumWidth(890);parent.setAlignment(v.parentWidget(),Qt.AlignHCenter);v.parentWidget().setMinimumWidth(680);h=line(v);words=QVBoxLayout();h.addLayout(words,1);words.addWidget(label(t,'h2'));words.addWidget(label(desc,'sub'));h.addWidget(control)
     def choice(k,values):
@@ -394,7 +398,7 @@ def install(g):
         accent=derived if auto else themes.PRESETS[colors.currentIndex()]
         current=themes.Theme(accent)
         badge.cache_clear();logo.setPixmap(mark.pixmap(48,48));w.setWindowIcon(mark);tray.setIcon(w.windowIcon());tray.show()
-        for i in range(7):group.button(i).setIcon(QIcon(glyph(i+1)))
+        for i in range(9):group.button(i).setIcon(QIcon(glyph(i+1)))
         for l in w.findChildren(QLabel,'medal'):l.setPixmap(glyph(l.property('glyph'),25))
         css=QFile('client.qss');css.open(QIODevice.ReadOnly);app.setStyleSheet(current.render(bytes(css.readAll()).decode(),alpha.value()))
         if table.currentRow()>=0:select(table.currentRow())

@@ -431,6 +431,21 @@ table.currentCellChanged.connect(select);skin.install(globals());search.textChan
 if '--preview' in sys.argv:
  w.resize(1600,1000);app.processEvents();w.grab().save('dashboard.png');stack.setCurrentIndex(0);app.processEvents();w.grab().save('ranking.png');openMini();app.processEvents();mini.grab().save('overlay.png');sys.exit()
 if '--test' in sys.argv:
+ for idx,term in [(7,'kst'),(8,'石像鬼')]:
+  stack.setCurrentIndex(idx)
+  stats_page=stack.currentWidget()
+  assert stats_page.table.rowCount()>=70
+  stats_page.search.setText(term)
+  assert stats_page.rows and ('奎桑提' if idx==7 else term) in stats_page.rows[0][0]
+  stats_page.search.clear()
+  stats_page.toggle.click()
+  for category in range(stats_page.category.count()):
+   stats_page.category.setCurrentIndex(category)
+   stats_page.sort(2)
+   assert stats_page.rows and stats_page.bars[0][0].text()
+  stats_page.category.setCurrentIndex(0)
+  stats_page.toggle.click()
+ stack.setCurrentIndex(0)
  for c in comps:
   cells={(x['r'],x['c']) for x in c['boardLayout']}
   assert len(cells)==len(board(c))==len(c['boardLayout']) and set(c['carryItems'])<=set(board(c))<=units.keys()

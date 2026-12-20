@@ -1,6 +1,6 @@
 QWidget{background:transparent;color:#f5f1eb;font:15px "Microsoft YaHei UI";outline:none}
 #main{background:#171412} #rail,#status{background:#1d1816;border:1px solid #342d29}
-#rail QPushButton{text-align:left;padding:12px 14px;background:transparent;border:none;color:#b9ada0;font-size:14px}
+#rail QPushButton{text-align:left;padding:8px 14px;background:transparent;border:none;color:#b9ada0;font-size:14px}
 #rail QPushButton:hover,#row:hover,QPushButton:hover{background:#38302a;color:@accent}
 #rail QPushButton:checked{background:#1c@wash;border-left:3px solid @accent;color:@accent;padding-left:11px}
 #card,QTextBrowser,QTableWidget,#float{background:rgba(43,35,32,@alpha);border:1px solid rgba(226,201,174,32);border-radius:13px}

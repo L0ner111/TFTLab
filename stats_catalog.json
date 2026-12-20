@@ -1,0 +1,1364 @@
+{
+  "DA_19_Ahri": [
+    "阿狸",
+    "s19/ahri",
+    "4 费",
+    " K/DA 编舞师 Ahri ali al"
+  ],
+  "DA_AkaliKDA19": [
+    "阿卡丽 · K/DA",
+    "s19/da_akalikda19",
+    "5 费",
+    " K/DA Akali akali · K/DA akl "
+  ],
+  "DA_Akali_TrueDamage19": [
+    "阿卡丽 · 真实伤害",
+    "s19/da_akali_truedamage19",
+    "5 费",
+    " 真实伤害 Akali akali · zhenshishanghai akl zssh"
+  ],
+  "DA_Alistar19": [
+    "阿利斯塔",
+    "s19/alistar",
+    "4 费",
+    "牛头 乡村音乐 Alistar alisita alst"
+  ],
+  "DA_Alune19": [
+    "拉露恩",
+    "s19/alune",
+    "4 费",
+    " 心之钢 经纪人 天才 Alune laluen lle"
+  ],
+  "DA_Amumu19": [
+    "阿木木",
+    "s19/amumu",
+    "3 费",
+    "木木 EMO Amumu amumu amm"
+  ],
+  "DA_Annie19": [
+    "安妮",
+    "s19/annie",
+    "2 费",
+    " 离子火花 法师 主宰 Annie anni an"
+  ],
+  "DA_Aphelios19": [
+    "厄斐琉斯",
+    "s19/aphelios",
+    "5 费",
+    " 心之钢 Aphelios efeiliusi efls"
+  ],
+  "DA_Ashe19": [
+    "艾希",
+    "s19/ashe",
+    "2 费",
+    " 海之歌 迅击鼓手 Ashe aixi ax"
+  ],
+  "DA_Aurora19": [
+    "阿萝拉",
+    "s19/aurora",
+    "4 费",
+    " 离子火花 非主流 Aurora aluola all"
+  ],
+  "DA_Bard19": [
+    "巴德",
+    "s19/bard",
+    "3 费",
+    " 爵士乐 迅击鼓手 Bard bade bd"
+  ],
+  "DA_BaronNashor19": [
+    "纳什男爵",
+    "s19/baron",
+    "7 费",
+    "大龙 一只怪乐团 Baron Nashor nashennanjue nsnj"
+  ],
+  "DA_Braum19": [
+    "布隆",
+    "s19/braum",
+    "3 费",
+    " 大触打击乐 主宰 Braum bulong bl"
+  ],
+  "DA_Briar19": [
+    "贝蕾亚",
+    "s19/briar",
+    "3 费",
+    " 离子火花 舞者 Briar beileiya bly"
+  ],
+  "DA_Camille19": [
+    "卡蜜尔",
+    "s19/camille",
+    "2 费",
+    " 摇滚恶魔 舞者 Camille kamier kme"
+  ],
+  "DA_DrMundo19": [
+    "蒙多医生",
+    "s19/drmundo",
+    "5 费",
+    "蒙多 唱片大亨 经纪人 Dr. Mundo mengduoyisheng mdys"
+  ],
+  "DA_Draven19": [
+    "德莱文",
+    "s19/draven",
+    "3 费",
+    " 大触打击乐 花式射手 Draven delaiwen dlw"
+  ],
+  "DA_Ekko19": [
+    "艾克",
+    "s19/ekko",
+    "3 费",
+    " 真实伤害 主宰 天才 Ekko aike ak"
+  ],
+  "DA_Elise19": [
+    "伊莉丝",
+    "s19/elise",
+    "1 费",
+    "蜘蛛 离子火花 主唱 Elise yilisi yls"
+  ],
+  "DA_Evelynn19": [
+    "伊芙琳",
+    "s19/evelynn",
+    "3 费",
+    " K/DA 非主流 Evelynn yifulin yfl"
+  ],
+  "DA_Ezreal19": [
+    "伊泽瑞尔",
+    "s19/ezreal",
+    "2 费",
+    "ez 心之钢 安可 Ezreal yizeruier yzre"
+  ],
+  "DA_Galio19": [
+    "加里奥",
+    "s19/galio",
+    "3 费",
+    " 爵士乐 主唱 Galio jialiao jla"
+  ],
+  "DA_Garen19": [
+    "盖伦",
+    "s19/garen",
+    "4 费",
+    " 合成器浪潮 编舞师 Garen gailun gl"
+  ],
+  "DA_Gnar19": [
+    "纳尔",
+    "s19/gnar",
+    "1 费",
+    " 五杀乐队 花式射手 Gnar naer ne"
+  ],
+  "DA_Gragas19": [
+    "古拉加斯",
+    "s19/gragas",
+    "2 费",
+    "酒桶 K/DA 主宰 Gragas gulajiasi gljs"
+  ],
+  "DA_Graves19": [
+    "格雷福斯",
+    "s19/graves",
+    "4 费",
+    "男枪 海之歌 非主流 Graves geleifusi glfs"
+  ],
+  "DA_Gwen19": [
+    "格温",
+    "s19/gwen",
+    "5 费",
+    " 离子火花 灵罗吉他 Gwen gewen gw"
+  ],
+  "DA_Illaoi19": [
+    "俄洛伊",
+    "s19/illaoi",
+    "2 费",
+    " 大触打击乐 主唱 Illaoi eluoyi ely"
+  ],
+  "DA_Janna19": [
+    "迦娜",
+    "s19/janna",
+    "5 费",
+    "风女 乐风仙子 国风 天才 Janna jiana jn"
+  ],
+  "DA_Jax19": [
+    "贾克斯",
+    "s19/jax",
+    "2 费",
+    " 电子舞曲 护卫 迅击鼓手 Jax jiakesi jks"
+  ],
+  "DA_Jhin19": [
+    "烬",
+    "s19/jhin",
+    "4 费",
+    " 古典乐 安可 Jhin jin j"
+  ],
+  "DA_Jinx19": [
+    "金克丝",
+    "s19/jinx",
+    "4 费",
+    " 离子火花 音乐制作人 Jinx jinkesi jks"
+  ],
+  "DA_KSante19": [
+    "奎桑提",
+    "s19/ksante",
+    "3 费",
+    " 心之钢 护卫 K'Sante kuisangti kst"
+  ],
+  "DA_KaiSa19": [
+    "卡莎",
+    "s19/kaisa",
+    "3 费",
+    " K/DA 花式射手 Kai'Sa kasha ks"
+  ],
+  "DA_Karthus19": [
+    "卡尔萨斯",
+    "s19/karthus",
+    "2 费",
+    "死歌 五杀乐队 法师 Karthus kaersasi kess"
+  ],
+  "DA_Katarina19": [
+    "卡特琳娜",
+    "s19/katarina",
+    "1 费",
+    " 古典乐 舞者 Katarina katelinna ktln"
+  ],
+  "DA_Kayle19": [
+    "凯尔",
+    "s19/kayle",
+    "4 费",
+    " 五杀乐队 迅击鼓手 Kayle kaier ke"
+  ],
+  "DA_Kayn19": [
+    "凯隐",
+    "s19/kayn",
+    "1 费",
+    " 心之钢 舞者 Kayn kaiyin ky"
+  ],
+  "DA_Kennen19": [
+    "凯南",
+    "s19/kennen",
+    "1 费",
+    " 真实伤害 护卫 Kennen kainan kn"
+  ],
+  "DA_Kobuko19": [
+    "可酷伯",
+    "s19/kobuko",
+    "1 费",
+    " 高能流行 主唱 Kobuko kekubo kkb"
+  ],
+  "DA_LeeSin19": [
+    "李青",
+    "s19/leesin",
+    "5 费",
+    "盲僧 国风 Lee Sin liqing lq"
+  ],
+  "DA_Leona19": [
+    "蕾欧娜",
+    "s19/leona",
+    "4 费",
+    "日女 K/DA 护卫 经纪人 Leona leiouna lon"
+  ],
+  "DA_Lillia19": [
+    "莉莉娅",
+    "s19/lillia",
+    "1 费",
+    " K/DA 护卫 Lillia liliya lly"
+  ],
+  "DA_Locke19": [
+    "洛克",
+    "s19/locke",
+    "4 费",
+    " 摇滚恶魔 迅击鼓手 Locke luoke lk"
+  ],
+  "DA_Lucian19": [
+    "卢锡安",
+    "s19/lucian",
+    "2 费",
+    " 爵士乐 音乐制作人 安可 Lucian luxian lxa"
+  ],
+  "DA_Lulu19": [
+    "璐璐",
+    "s19/lulu",
+    "2 费",
+    " 高能流行 编舞师 Lulu lulu ll"
+  ],
+  "DA_Lux19": [
+    "拉克丝",
+    "s19/lux",
+    "2 费",
+    "光辉 离子火花 天才 Lux lakesi lks"
+  ],
+  "DA_Malzahar19": [
+    "玛尔扎哈",
+    "s19/malzahar",
+    "3 费",
+    " 作曲家 天才 Malzahar maerzhaha mezh"
+  ],
+  "DA_Mel19": [
+    "梅尔",
+    "s19/mel",
+    "4 费",
+    " R&B 法师 Mel meier me"
+  ],
+  "DA_MissFortune19": [
+    "厄运小姐",
+    "s19/missfortune",
+    "5 费",
+    "女枪 8比特音乐 音乐制作人 Miss Fortune eyunxiaojie eyxj"
+  ],
+  "DA_Mordekaiser19": [
+    "莫德凯撒",
+    "s19/mordekaiser",
+    "5 费",
+    "铁男 五杀乐队 Mordekaiser modekaisa mdks"
+  ],
+  "DA_Nasus19": [
+    "内瑟斯",
+    "s19/nasus",
+    "2 费",
+    "狗头 古典乐 护卫 Nasus neisesi nss"
+  ],
+  "DA_Neeko19": [
+    "妮蔻",
+    "s19/neeko",
+    "1 费",
+    " K/DA 安可 天才 Neeko nikou nk"
+  ],
+  "DA_Nidalee19": [
+    "奈德丽",
+    "s19/nidalee",
+    "5 费",
+    "豹女 马里亚奇 编舞师 Nidalee naideli ndl"
+  ],
+  "DA_Nunu19": [
+    "努努和威朗普",
+    "s19/nunu",
+    "5 费",
+    "努努 迪斯科 主唱 Nunu & Willump nunuheweilangpu nnhwlp"
+  ],
+  "DA_Olaf19": [
+    "奥拉夫",
+    "s19/olaf",
+    "1 费",
+    " 五杀乐队 摇滚恶魔 主宰 Olaf aolafu alf"
+  ],
+  "DA_Pyke19": [
+    "派克",
+    "s19/pyke",
+    "5 费",
+    " 摇滚恶魔 非主流 Pyke paike pk"
+  ],
+  "DA_Qiyana19": [
+    "奇亚娜",
+    "s19/qiyana",
+    "2 费",
+    " 真实伤害 非主流 Qiyana qiyana qyn"
+  ],
+  "DA_Rakan19": [
+    "洛",
+    "s19/rakan",
+    "7 费",
+    " 幻翎BOYS 编舞师 Rakan luo l"
+  ],
+  "DA_Rell19": [
+    "芮尔",
+    "s19/rell",
+    "5 费",
+    " R&B 节奏大师 Rell ruier re"
+  ],
+  "DA_RenataGlasc19": [
+    "烈娜塔·戈拉斯克",
+    "s19/renata",
+    "2 费",
+    " 古典乐 编舞师 Renata Glasc lienata·gelasike lnt·glsk"
+  ],
+  "DA_Renekton19": [
+    "雷克顿",
+    "s19/renekton",
+    "2 费",
+    "鳄鱼 海之歌 主唱 Renekton leikedun lkd"
+  ],
+  "DA_Samira19": [
+    "莎弥拉",
+    "s19/samira",
+    "2 费",
+    " 古典乐 非主流 花式射手 Samira shamila sml"
+  ],
+  "DA_Senna19": [
+    "赛娜",
+    "s19/senna",
+    "3 费",
+    " 真实伤害 音乐制作人 Senna saina sn"
+  ],
+  "DA_Seraphine19_Indie": [
+    "萨勒芬妮",
+    "s19/seraphine",
+    "2 费",
+    " 独立音乐人 Seraphine saleifenni slfn"
+  ],
+  "DA_Sett19": [
+    "瑟提",
+    "s19/sett",
+    "1 费",
+    "腕豪 心之钢 主唱 Sett seti st"
+  ],
+  "DA_Shyvana19": [
+    "希瓦娜",
+    "s19/shyvana",
+    "4 费",
+    "龙女 离子火花 主唱 Shyvana xiwana xwn"
+  ],
+  "DA_Smeech19": [
+    "史密奇",
+    "s19/smeech",
+    "7 费",
+    " 爵士乐 舞者 Smeech shimiqi smq"
+  ],
+  "DA_Sona19": [
+    "娑娜",
+    "s19/sona",
+    "7 费",
+    "琴女 音乐总监 合奏 Sona suona sn"
+  ],
+  "DA_Swain19": [
+    "斯维因",
+    "s19/swain",
+    "3 费",
+    " 摇滚恶魔 法师 主唱 Swain siweiyin swy"
+  ],
+  "DA_Syndra19": [
+    "辛德拉",
+    "s19/syndra",
+    "3 费",
+    " 海之歌 编舞师 Syndra xindela xdl"
+  ],
+  "DA_Taliyah19": [
+    "塔莉垭",
+    "s19/taliyah",
+    "5 费",
+    "岩雀 海之歌 安可 Taliyah taliya tly"
+  ],
+  "DA_Taric19": [
+    "塔里克",
+    "s19/taric",
+    "1 费",
+    " 海之歌 主宰 Taric talike tlk"
+  ],
+  "DA_Teemo19": [
+    "提莫",
+    "s19/teemo",
+    "5 费",
+    " 高能流行 气氛大王 Teemo timo tm"
+  ],
+  "DA_Thresh19": [
+    "锤石",
+    "s19/thresh",
+    "4 费",
+    " 古典乐 主唱 Thresh chuishi cs"
+  ],
+  "DA_Tibbers19": [
+    "提伯斯",
+    "s19/tibbers",
+    "3 费",
+    " 离子火花 护卫 Tibbers tibosi tbs"
+  ],
+  "DA_Tristana19": [
+    "崔丝塔娜",
+    "s19/tristana",
+    "2 费",
+    "小炮 高能流行 音乐制作人 Tristana cuisitana cstn"
+  ],
+  "DA_TwistedFate19": [
+    "崔斯特",
+    "s19/twistedfate",
+    "5 费",
+    "卡牌 探戈 花式射手 Twisted Fate cuisite cst"
+  ],
+  "DA_Varus19": [
+    "韦鲁斯",
+    "s19/varus",
+    "1 费",
+    " 摇滚恶魔 安可 Varus weilusi wls"
+  ],
+  "DA_Vayne19": [
+    "薇恩",
+    "s19/vayne",
+    "4 费",
+    " 摇滚恶魔 花式射手 Vayne weien we"
+  ],
+  "DA_Vi19": [
+    "蔚",
+    "s19/vi",
+    "5 费",
+    " 电子舞曲 主宰 Vi wei w"
+  ],
+  "DA_Viego19": [
+    "佛耶戈",
+    "s19/viego",
+    "3 费",
+    " 五杀乐队 编舞师 舞者 Viego fuyege fyg"
+  ],
+  "DA_Vladimir19": [
+    "弗拉基米尔",
+    "s19/vladimir",
+    "5 费",
+    "吸血鬼 古典乐 法师 Vladimir fulajimier fljme"
+  ],
+  "DA_Wukong19": [
+    "孙悟空",
+    "s19/wukong",
+    "4 费",
+    "猴子 悟空 国风 Wukong sunwukong swk"
+  ],
+  "DA_Xayah19": [
+    "霞",
+    "s19/xayah",
+    "4 费",
+    " 国风 音乐制作人 Xayah xia x"
+  ],
+  "DA_Yasuo19": [
+    "亚索",
+    "s19/yasuo",
+    "4 费",
+    " 真实伤害 舞者 Yasuo yasuo ys"
+  ],
+  "DA_Yone19": [
+    "永恩",
+    "s19/yone",
+    "4 费",
+    " 心之钢 舞者 Yone yongen ye"
+  ],
+  "DA_Yorick19": [
+    "约里克",
+    "s19/yorick",
+    "4 费",
+    " 五杀乐队 主宰 Yorick yuelike ylk"
+  ],
+  "DA_Yunara19": [
+    "芸阿娜",
+    "s19/yunara",
+    "1 费",
+    " 离子火花 迅击鼓手 Yunara yunana yan"
+  ],
+  "DA_Yuumi19": [
+    "悠米",
+    "s19/yuumi",
+    "4 费",
+    " 大触打击乐 安可 Yuumi youmi ym"
+  ],
+  "DA_Zac19": [
+    "扎克",
+    "s19/zac",
+    "4 费",
+    " 海之歌 主宰 Zac zhake zk"
+  ],
+  "DA_Zeri19": [
+    "泽丽",
+    "s19/zeri",
+    "5 费",
+    " 哥特 迅击鼓手 Zeri zeli zl"
+  ],
+  "DA_Ziggs19": [
+    "吉格斯",
+    "s19/ziggs",
+    "1 费",
+    "炸弹人 高能流行 法师 迅击鼓手 Ziggs jigesi jgs"
+  ],
+  "DA_Zoe19": [
+    "佐伊",
+    "s19/zoe",
+    "1 费",
+    " 海之歌 法师 Zoe zuoyi zy"
+  ],
+  "DA_AdaptiveHelm": [
+    "适应性头盔",
+    "adaptive_helm",
+    "普通装备",
+    "头盔 shiyingxingtoukui syxtk"
+  ],
+  "DA_AdaptiveHelm_Radiant": [
+    "光明版适应性头盔",
+    "da_adaptivehelm_radiant",
+    "光明装备",
+    " guangmingbanshiyingxingtoukui gmbsyxtk"
+  ],
+  "DA_Arcanist19_Emblem": [
+    "法师纹章",
+    "da_arcanist19_emblem",
+    "转职纹章",
+    " fashiwenzhang fswz"
+  ],
+  "DA_ArchangelsStaff": [
+    "大天使之杖",
+    "archangel",
+    "普通装备",
+    "大天使 datianshizhizhang dtszz"
+  ],
+  "DA_ArchangelsStaffRadiant": [
+    "光明版大天使之杖",
+    "da_archangelsstaffradiant",
+    "光明装备",
+    " guangmingbandatianshizhizhang gmbdtszz"
+  ],
+  "DA_Artifact_AegisOfDawn": [
+    "黎明圣盾",
+    "da_artifact_aegisofdawn",
+    "奥恩神器",
+    " limingshengdun lmsd"
+  ],
+  "DA_Artifact_AegisOfDusk": [
+    "黄昏圣盾",
+    "da_artifact_aegisofdusk",
+    "奥恩神器",
+    " huanghunshengdun hhsd"
+  ],
+  "DA_Artifact_BlightingJewel": [
+    "枯萎珠宝",
+    "da_artifact_blightingjewel",
+    "奥恩神器",
+    " kuweizhubao kwzb"
+  ],
+  "DA_Artifact_CappaJuice": [
+    "帽子饮品",
+    "da_artifact_cappajuice",
+    "奥恩神器",
+    " maoziyinpin mzyp"
+  ],
+  "DA_Artifact_Dawncore": [
+    "黎明核心",
+    "da_artifact_dawncore",
+    "奥恩神器",
+    " liminghexin lmhx"
+  ],
+  "DA_Artifact_DeathsDefiance": [
+    "死亡蔑视",
+    "da_artifact_deathsdefiance",
+    "奥恩神器",
+    " siwangmieshi swms"
+  ],
+  "DA_Artifact_EternalPact": [
+    "永恒契约",
+    "da_artifact_eternalpact",
+    "奥恩神器",
+    " yonghengqiyue yhqy"
+  ],
+  "DA_Artifact_Fishbones": [
+    "鱼骨头",
+    "da_artifact_fishbones",
+    "奥恩神器",
+    " yugutou ygt"
+  ],
+  "DA_Artifact_ForbiddenIdol": [
+    "禁忌雕像",
+    "da_artifact_forbiddenidol",
+    "奥恩神器",
+    " jinjidiaoxiang jjdx"
+  ],
+  "DA_Artifact_GamblersBlade": [
+    "投机者之刃",
+    "da_artifact_gamblersblade",
+    "奥恩神器",
+    " toujizhezhiren tjzzr"
+  ],
+  "DA_Artifact_GoldCollector": [
+    "金币收集者",
+    "da_artifact_goldcollector",
+    "奥恩神器",
+    " jinbishoujizhe jbsjz"
+  ],
+  "DA_Artifact_HellfireHatchet": [
+    "恶火小斧",
+    "da_artifact_hellfirehatchet",
+    "奥恩神器",
+    " ehuoxiaofu ehxf"
+  ],
+  "DA_Artifact_HorizonFocus": [
+    "视界专注",
+    "da_artifact_horizonfocus",
+    "奥恩神器",
+    " shijiezhuanzhu sjzz"
+  ],
+  "DA_Artifact_Hullcrusher": [
+    "碎舰者",
+    "da_artifact_hullcrusher",
+    "奥恩神器",
+    " suijianzhe sjz"
+  ],
+  "DA_Artifact_InfinityForce": [
+    "三相之力",
+    "da_artifact_infinityforce",
+    "奥恩神器",
+    " sanxiangzhili sxzl"
+  ],
+  "DA_Artifact_LichBane": [
+    "巫妖之祸",
+    "da_artifact_lichbane",
+    "奥恩神器",
+    " wuyaozhihuo wyzh"
+  ],
+  "DA_Artifact_LightshieldCrest": [
+    "光盾徽章",
+    "da_artifact_lightshieldcrest",
+    "奥恩神器",
+    " guangdunhuizhang gdhz"
+  ],
+  "DA_Artifact_LudensTempest": [
+    "卢登的激荡",
+    "da_artifact_ludenstempest",
+    "奥恩神器",
+    " ludengdejidang lddjd"
+  ],
+  "DA_Artifact_Manazane": [
+    "魔蕴",
+    "da_artifact_manazane",
+    "奥恩神器",
+    " moyun my"
+  ],
+  "DA_Artifact_Mittens": [
+    "连指手套",
+    "da_artifact_mittens",
+    "奥恩神器",
+    " lianzhishoutao lzst"
+  ],
+  "DA_Artifact_MogulsMail": [
+    "大亨之铠",
+    "da_artifact_mogulsmail",
+    "奥恩神器",
+    " dahengzhikai dhzk"
+  ],
+  "DA_Artifact_NavoriFlickerblade": [
+    "纳沃利烁刃",
+    "da_artifact_navoriflickerblade",
+    "奥恩神器",
+    " nawolishuoren nwlsr"
+  ],
+  "DA_Artifact_RapidFireCannon": [
+    "疾射火炮",
+    "da_artifact_rapidfirecannon",
+    "奥恩神器",
+    " jishehuopao jshp"
+  ],
+  "DA_Artifact_SeekersArmguard": [
+    "探索者的护臂",
+    "da_artifact_seekersarmguard",
+    "奥恩神器",
+    " tansuozhedehubi tszdhb"
+  ],
+  "DA_Artifact_SilvermereDawn": [
+    "密银黎明",
+    "da_artifact_silvermeredawn",
+    "奥恩神器",
+    " miyinliming mylm"
+  ],
+  "DA_Artifact_StatikkShiv": [
+    "斯塔缇克电刃",
+    "da_artifact_statikkshiv",
+    "奥恩神器",
+    " sitatikedianren sttkdr"
+  ],
+  "DA_Artifact_TheIndomitable": [
+    "顽强不屈",
+    "da_artifact_theindomitable",
+    "奥恩神器",
+    " wanqiangbuqu wqbq"
+  ],
+  "DA_Artifact_TitanicHydra": [
+    "巨型九头蛇",
+    "da_artifact_titanichydra",
+    "奥恩神器",
+    " juxingjiutoushe jxjts"
+  ],
+  "DA_Artifact_VoidGauntlet": [
+    "虚空护手",
+    "da_artifact_voidgauntlet",
+    "奥恩神器",
+    " xukonghushou xkhs"
+  ],
+  "DA_Artifact_WitsEnd": [
+    "智慧末刃",
+    "da_artifact_witsend",
+    "奥恩神器",
+    " zhihuimoren zhmr"
+  ],
+  "DA_Artifact_ZhonyasParadox": [
+    "中娅悖论",
+    "da_artifact_zhonyasparadox",
+    "奥恩神器",
+    " zhongyabeilun zybl"
+  ],
+  "DA_Bard19_UniqueItem": [
+    "巴德的旅者号角",
+    "da_bard19_uniqueitem",
+    "其他装备",
+    " badedelvzhehaojiao bddlzhj"
+  ],
+  "DA_Bloodthirster": [
+    "饮血剑",
+    "bloodthirster",
+    "普通装备",
+    "饮血 yinxuejian yxj"
+  ],
+  "DA_BloodthirsterRadiant": [
+    "光明版饮血剑",
+    "da_bloodthirsterradiant",
+    "光明装备",
+    " guangmingbanyinxuejian gmbyxj"
+  ],
+  "DA_BlueBuff": [
+    "蓝霸符",
+    "blue_buff",
+    "普通装备",
+    "蓝buff lanbafu lbf"
+  ],
+  "DA_BlueBuffRadiant": [
+    "光明版蓝霸符",
+    "da_bluebuffradiant",
+    "光明装备",
+    " guangmingbanlanbafu gmblbf"
+  ],
+  "DA_Bodyguard19_Emblem": [
+    "护卫纹章",
+    "da_bodyguard19_emblem",
+    "转职纹章",
+    " huweiwenzhang hwwz"
+  ],
+  "DA_BrambleVest": [
+    "棘刺背心",
+    "bramble_vest",
+    "普通装备",
+    "反甲 jicibeixin jcbx"
+  ],
+  "DA_BrambleVestRadiant": [
+    "光明版棘刺背心",
+    "da_bramblevestradiant",
+    "光明装备",
+    " guangmingbanjicibeixin gmbjcbx"
+  ],
+  "DA_Choreographer19_Emblem": [
+    "编舞师纹章",
+    "da_choreographer19_emblem",
+    "转职纹章",
+    " bianwushiwenzhang bwswz"
+  ],
+  "DA_Crownguard": [
+    "冕卫",
+    "crownguard",
+    "普通装备",
+    " mianwei mw"
+  ],
+  "DA_CrownguardRadiant": [
+    "光明版冕卫",
+    "da_crownguardradiant",
+    "光明装备",
+    " guangmingbanmianwei gmbmw"
+  ],
+  "DA_Deathblade": [
+    "死亡之刃",
+    "deathblade",
+    "普通装备",
+    "杀人剑 siwangzhiren swzr"
+  ],
+  "DA_DeathbladeRadiant": [
+    "光明版死亡之刃",
+    "da_deathbladeradiant",
+    "光明装备",
+    " guangmingbansiwangzhiren gmbswzr"
+  ],
+  "DA_DemonVision19_Emblem": [
+    "摇滚恶魔纹章",
+    "da_demonvision19_emblem",
+    "转职纹章",
+    " yaogunemowenzhang ygemwz"
+  ],
+  "DA_DragonsClaw": [
+    "巨龙之爪",
+    "dragons_claw",
+    "普通装备",
+    "龙牙 julongzhizhao jlzz"
+  ],
+  "DA_DragonsClawRadiant": [
+    "光明版巨龙之爪",
+    "da_dragonsclawradiant",
+    "光明装备",
+    " guangmingbanjulongzhizhao gmbjlzz"
+  ],
+  "DA_EdgeOfNight": [
+    "夜之锋刃",
+    "edge_of_night",
+    "普通装备",
+    "夜刃 yezhifengren yzfr"
+  ],
+  "DA_EdgeOfNightRadiant": [
+    "光明版夜之锋刃",
+    "da_edgeofnightradiant",
+    "光明装备",
+    " guangmingbanyezhifengren gmbyzfr"
+  ],
+  "DA_Evenshroud": [
+    "薄暮法袍",
+    "evenshroud",
+    "普通装备",
+    "薄暮 bomufapao bmfp"
+  ],
+  "DA_EvenshroudRadiant": [
+    "光明版薄暮法袍",
+    "da_evenshroudradiant",
+    "光明装备",
+    " guangmingbanbomufapao gmbbmfp"
+  ],
+  "DA_Frontman19_Emblem": [
+    "主唱纹章",
+    "da_frontman19_emblem",
+    "转职纹章",
+    " zhuchangwenzhang zcwz"
+  ],
+  "DA_GargoyleStoneplate": [
+    "石像鬼石板甲",
+    "gargoyle",
+    "普通装备",
+    "板甲 石像鬼 shixiangguishibanjia sxgsbj"
+  ],
+  "DA_GargoyleStoneplate_Radiant": [
+    "光明版石像鬼石板甲",
+    "da_gargoylestoneplate_radiant",
+    "光明装备",
+    " guangmingbanshixiangguishibanjia gmbsxgsbj"
+  ],
+  "DA_GiantSlayer": [
+    "巨人杀手",
+    "giant_slayer",
+    "普通装备",
+    "巨杀 jurenshashou jrss"
+  ],
+  "DA_GiantSlayer_Radiant": [
+    "光明版巨人杀手",
+    "da_giantslayer_radiant",
+    "光明装备",
+    " guangmingbanjurenshashou gmbjrss"
+  ],
+  "DA_GlitterBomb19_Emblem": [
+    "高能流行纹章",
+    "s19/emblems/emblem-hyperpop",
+    "转职纹章",
+    " gaonengliuxingwenzhang gnlxwz"
+  ],
+  "DA_GuinsoosRageblade": [
+    "鬼索的狂暴之刃",
+    "guinsoo",
+    "普通装备",
+    "羊刀 guisuodekuangbaozhiren gsdkbzr"
+  ],
+  "DA_GuinsoosRagebladeRadiant": [
+    "光明版鬼索的狂暴之刃",
+    "da_guinsoosragebladeradiant",
+    "光明装备",
+    " guangmingbanguisuodekuangbaozhiren gmbgsdkbzr"
+  ],
+  "DA_HandOfJustice": [
+    "正义之手",
+    "hand_of_justice",
+    "普通装备",
+    "正义 zhengyizhishou zyzs"
+  ],
+  "DA_HandOfJusticeRadiant": [
+    "光明版正义之手",
+    "da_handofjusticeradiant",
+    "光明装备",
+    " guangmingbanzhengyizhishou gmbzyzs"
+  ],
+  "DA_Heartsteel19_Emblem": [
+    "心之钢纹章",
+    "da_heartsteel19_emblem",
+    "转职纹章",
+    " xinzhigangwenzhang xzgwz"
+  ],
+  "DA_Heavenscale19_DangerousItem": [
+    "异兽绘卷",
+    "da_heavenscale19_dangerousitem",
+    "其他装备",
+    " yishouhuijuan yshj"
+  ],
+  "DA_Heavenscale19_HeavenlyPrayer": [
+    "天祈绘卷",
+    "da_heavenscale19_heavenlyprayer",
+    "其他装备",
+    " tianqihuijuan tqhj"
+  ],
+  "DA_HextechGunblade": [
+    "海克斯科技枪刃",
+    "hextech_gunblade",
+    "普通装备",
+    "科技枪 haikesikejiqiangren hkskjqr"
+  ],
+  "DA_HextechGunbladeRadiant": [
+    "光明版海克斯科技枪刃",
+    "da_hextechgunbladeradiant",
+    "光明装备",
+    " guangmingbanhaikesikejiqiangren gmbhkskjqr"
+  ],
+  "DA_Hitmaker19_Emblem": [
+    "音乐制作人纹章",
+    "da_hitmaker19_emblem",
+    "转职纹章",
+    " yinyuezhizuorenwenzhang yyzzrwz"
+  ],
+  "DA_IllBeats19_Emblem": [
+    "大触打击乐纹章",
+    "da_illbeats19_emblem",
+    "转职纹章",
+    " dachudajiyuewenzhang dcdjywz"
+  ],
+  "DA_InfinityEdge": [
+    "无尽之刃",
+    "infinity_edge",
+    "普通装备",
+    "无尽 wujinzhiren wjzr"
+  ],
+  "DA_InfinityEdgeRadiant": [
+    "光明版无尽之刃",
+    "da_infinityedgeradiant",
+    "光明装备",
+    " guangmingbanwujinzhiren gmbwjzr"
+  ],
+  "DA_IonicSpark": [
+    "离子火花",
+    "ionic_spark",
+    "普通装备",
+    " lizihuohua lzhh"
+  ],
+  "DA_IonicSpark19_Emblem": [
+    "离子火花纹章",
+    "da_ionicspark19_emblem",
+    "转职纹章",
+    " lizihuohuawenzhang lzhhwz"
+  ],
+  "DA_IonicSparkRadiant": [
+    "光明版离子火花",
+    "da_ionicsparkradiant",
+    "光明装备",
+    " guangmingbanlizihuohua gmblzhh"
+  ],
+  "DA_Item_Artifact_TalismanOfAscension": [
+    "飞升护符",
+    "da_item_artifact_talismanofascension",
+    "奥恩神器",
+    " feishenghufu fshf"
+  ],
+  "DA_Jazz19_Emblem": [
+    "爵士乐纹章",
+    "da_jazz19_emblem",
+    "转职纹章",
+    " jueshiyuewenzhang jsywz"
+  ],
+  "DA_JeweledGauntlet": [
+    "珠光护手",
+    "jeweled_gauntlet",
+    "普通装备",
+    "法爆 zhuguanghushou zghs"
+  ],
+  "DA_JeweledGauntletRadiant": [
+    "光明版珠光护手",
+    "da_jeweledgauntletradiant",
+    "光明装备",
+    " guangmingbanzhuguanghushou gmbzghs"
+  ],
+  "DA_Juggernaut19_Emblem": [
+    "主宰纹章",
+    "da_juggernaut19_emblem",
+    "转职纹章",
+    " zhuzaiwenzhang zzwz"
+  ],
+  "DA_KDA19_Emblem": [
+    "K/DA纹章",
+    "da_kda19_emblem",
+    "转职纹章",
+    " K/DAwenzhang Kwz"
+  ],
+  "DA_KrakensFury": [
+    "海妖之怒",
+    "krakens_fury",
+    "普通装备",
+    "海妖 haiyaozhinu hyzn"
+  ],
+  "DA_KrakensFury_Radiant": [
+    "光明版海妖之怒",
+    "da_krakensfury_radiant",
+    "光明装备",
+    " guangmingbanhaiyaozhinu gmbhyzn"
+  ],
+  "DA_LastWhisper": [
+    "最后的轻语",
+    "last_whisper",
+    "普通装备",
+    "轻语 zuihoudeqingyu zhdqy"
+  ],
+  "DA_LastWhisperRadiant": [
+    "光明版最后的轻语",
+    "da_lastwhisperradiant",
+    "光明装备",
+    " guangmingbanzuihoudeqingyu gmbzhdqy"
+  ],
+  "DA_Manager19_Emblem": [
+    "经纪人纹章",
+    "da_manager19_emblem",
+    "转职纹章",
+    " jingjirenwenzhang jjrwz"
+  ],
+  "DA_Morellonomicon": [
+    "莫雷洛秘典",
+    "morello",
+    "普通装备",
+    "鬼书 moleiluomidian mllmd"
+  ],
+  "DA_MorellonomiconRadiant": [
+    "光明版莫雷洛秘典",
+    "da_morellonomiconradiant",
+    "光明装备",
+    " guangmingbanmoleiluomidian gmbmllmd"
+  ],
+  "DA_Mosher19_Emblem": [
+    "舞者纹章",
+    "da_mosher19_emblem",
+    "转职纹章",
+    " wuzhewenzhang wzwz"
+  ],
+  "DA_NashorsTooth": [
+    "纳什之牙",
+    "nashor",
+    "普通装备",
+    "纳什 nashenzhiya nszy"
+  ],
+  "DA_NashorsToothRadiant": [
+    "光明版纳什之牙",
+    "da_nashorstoothradiant",
+    "光明装备",
+    " guangmingbannashenzhiya gmbnszy"
+  ],
+  "DA_Oceansong19_Emblem": [
+    "海之歌纹章",
+    "sea_shanty_emblem",
+    "转职纹章",
+    " haizhigewenzhang hzgwz"
+  ],
+  "DA_Pentakill19_Emblem": [
+    "五杀乐队纹章",
+    "da_pentakill19_emblem",
+    "转职纹章",
+    " wushayueduiwenzhang wsydwz"
+  ],
+  "DA_ProtectorsVow": [
+    "圣盾使的誓约",
+    "protectors_vow",
+    "普通装备",
+    "冰甲 誓约 shengdunshideshiyue sdsdsy"
+  ],
+  "DA_ProtectorsVowRadiant": [
+    "光明版圣盾使的誓约",
+    "da_protectorsvowradiant",
+    "光明装备",
+    " guangmingbanshengdunshideshiyue gmbsdsdsy"
+  ],
+  "DA_Quicksilver": [
+    "水银",
+    "quicksilver",
+    "普通装备",
+    " shuiyin sy"
+  ],
+  "DA_QuicksilverRadiant": [
+    "光明版水银",
+    "da_quicksilverradiant",
+    "光明装备",
+    " guangmingbanshuiyin gmbsy"
+  ],
+  "DA_RabadonsDeathcap": [
+    "灭世者的死亡之帽",
+    "rabadon",
+    "普通装备",
+    "帽子 大帽 mieshizhedesiwangzhimao mszdswzm"
+  ],
+  "DA_RabadonsDeathcap_Radiant": [
+    "光明版灭世者的死亡之帽",
+    "da_rabadonsdeathcap_radiant",
+    "光明装备",
+    " guangmingbanmieshizhedesiwangzhimao gmbmszdswzm"
+  ],
+  "DA_RedBuff": [
+    "红霸符",
+    "red_buff",
+    "普通装备",
+    " hongbafu hbf"
+  ],
+  "DA_RedBuffRadiant": [
+    "光明版红霸符",
+    "da_redbuffradiant",
+    "光明装备",
+    " guangmingbanhongbafu gmbhbf"
+  ],
+  "DA_Renegade19_Emblem": [
+    "非主流纹章",
+    "da_renegade19_emblem",
+    "转职纹章",
+    " feizhuliuwenzhang fzlwz"
+  ],
+  "DA_SpearOfShojin": [
+    "朔极之矛",
+    "shojin",
+    "普通装备",
+    "青龙刀 shuojizhimao sjzm"
+  ],
+  "DA_SpearOfShojinRadiant": [
+    "光明版朔极之矛",
+    "da_spearofshojinradiant",
+    "光明装备",
+    " guangmingbanshuojizhimao gmbsjzm"
+  ],
+  "DA_SpiritVisage": [
+    "振奋盔甲",
+    "spirit_visage",
+    "普通装备",
+    "振奋 zhenfenkuijia zfkj"
+  ],
+  "DA_SpiritVisage_Radiant": [
+    "光明版振奋盔甲",
+    "da_spiritvisage_radiant",
+    "光明装备",
+    " guangmingbanzhenfenkuijia gmbzfkj"
+  ],
+  "DA_SteadfastHeart": [
+    "坚定之心",
+    "steadfast_heart",
+    "普通装备",
+    " jiandingzhixin jdzx"
+  ],
+  "DA_SteadfastHeartRadiant": [
+    "光明版坚定之心",
+    "da_steadfastheartradiant",
+    "光明装备",
+    " guangmingbanjiandingzhixin gmbjdzx"
+  ],
+  "DA_SteraksGage": [
+    "斯特拉克的挑战护手",
+    "steraks",
+    "普通装备",
+    "血手 sitelakedetiaozhanhushou stlkdtzhs"
+  ],
+  "DA_SteraksGageRadiant": [
+    "光明版斯特拉克的挑战护手",
+    "da_steraksgageradiant",
+    "光明装备",
+    " guangmingbansitelakedetiaozhanhushou gmbstlkdtzhs"
+  ],
+  "DA_StrikersFlail": [
+    "强袭者的链枷",
+    "strikers_flail",
+    "普通装备",
+    "破防者 强袭者 qiangxizhedelianjia qxzdlj"
+  ],
+  "DA_StrikersFlailRadiant": [
+    "光明版强袭者的链枷",
+    "da_strikersflailradiant",
+    "光明装备",
+    " guangmingbanqiangxizhedelianjia gmbqxzdlj"
+  ],
+  "DA_SunfireCape": [
+    "日炎斗篷",
+    "sunfire",
+    "普通装备",
+    "日炎 riyandoupeng rydp"
+  ],
+  "DA_SunfireCape_Radiant": [
+    "光明版日炎斗篷",
+    "da_sunfirecape_radiant",
+    "光明装备",
+    " guangmingbanriyandoupeng gmbrydp"
+  ],
+  "DA_Swiftstriker19_Emblem": [
+    "迅击鼓手纹章",
+    "da_swiftstriker19_emblem",
+    "转职纹章",
+    " xunjigushouwenzhang xjgswz"
+  ],
+  "DA_TacticiansCape": [
+    "金锅铲冠冕",
+    "da_tacticianscape",
+    "其他装备",
+    " jinguochanguanmian jgcgm"
+  ],
+  "DA_TacticiansCrown": [
+    "金铲铲冠冕",
+    "da_tacticianscrown",
+    "其他装备",
+    " jinchanchanguanmian jccgm"
+  ],
+  "DA_TacticiansShield": [
+    "金锅锅冠冕",
+    "da_tacticiansshield",
+    "其他装备",
+    " jinguoguoguanmian jgggm"
+  ],
+  "DA_ThiefsGloves": [
+    "窃贼手套",
+    "thiefs_gloves",
+    "普通装备",
+    "偷偷 qiezeishoutao qzst"
+  ],
+  "DA_ThiefsGlovesRadiant": [
+    "光明版窃贼手套",
+    "da_thiefsglovesradiant",
+    "光明装备",
+    " guangmingbanqiezeishoutao gmbqzst"
+  ],
+  "DA_TitansResolve": [
+    "泰坦的坚决",
+    "titans_resolve",
+    "普通装备",
+    "泰坦 taitandejianjue ttdjj"
+  ],
+  "DA_TitansResolve_Radiant": [
+    "光明版泰坦的坚决",
+    "da_titansresolve_radiant",
+    "光明装备",
+    " guangmingbantaitandejianjue gmbttdjj"
+  ],
+  "DA_TrueDamage19_Emblem": [
+    "真实伤害纹章",
+    "da_truedamage19_emblem",
+    "转职纹章",
+    " zhenshishanghaiwenzhang zsshwz"
+  ],
+  "DA_Virtuosos19_Emblem": [
+    "古典乐纹章",
+    "da_virtuosos19_emblem",
+    "转职纹章",
+    " gudianlewenzhang gdlwz"
+  ],
+  "DA_VoidStaff": [
+    "虚空之杖",
+    "void_staff",
+    "普通装备",
+    "法穿棒 虚空杖 xukongzhizhang xkzz"
+  ],
+  "DA_VoidStaffRadiant": [
+    "光明版虚空之杖",
+    "da_voidstaffradiant",
+    "光明装备",
+    " guangmingbanxukongzhizhang gmbxkzz"
+  ],
+  "DA_WarmogsArmor": [
+    "狂徒铠甲",
+    "warmog",
+    "普通装备",
+    "狂徒 kuangtukaijia ktkj"
+  ],
+  "DA_WarmogsArmorRadiant": [
+    "光明版狂徒铠甲",
+    "da_warmogsarmorradiant",
+    "光明装备",
+    " guangmingbankuangtukaijia gmbktkj"
+  ],
+  "DA_ZZRotPortal": [
+    "兹若特传送门",
+    "da_zzrotportal",
+    "其他装备",
+    " ziruotechuansongmen zrtcsm"
+  ],
+  "TFT_Emblem_CHANGEME": [
+    "天才纹章",
+    "tft_emblem_changeme",
+    "转职纹章",
+    " tiancaiwenzhang tcwz"
+  ]
+}

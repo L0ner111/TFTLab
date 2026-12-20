@@ -25,6 +25,7 @@ Source: "dist\TFTLab\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs c
 Name: "{userdesktop}\TFTLab"; Filename: "{app}\TFTLab.exe"; WorkingDir: "{app}"
 Name: "{userprograms}\TFTLab"; Filename: "{app}\TFTLab.exe"; WorkingDir: "{app}"
 [UninstallDelete]
+Type: files; Name: "{app}\rank_stats_cache.json"
 Type: files; Name: "{app}\comps.previous.json"
 [Registry]
 Root: HKCU; Subkey: "Software\TFTLab\Desk"; Flags: dontcreatekey uninsdeletekey

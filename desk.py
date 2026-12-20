@@ -338,7 +338,7 @@ def fill(q=''):
  global shown
  shown=skin.ranked(comps,q,board,join);table.setRowCount(0);table.setRowCount(len(shown));idx=0
  for i,c in enumerate(shown):
-  if c['id']==settings.value('comp'):idx=i
+  if not skin.rank_card.currentIndex() and c['id']==settings.value('comp'):idx=i
   pass
   for j,v in enumerate(['T'+str('SAB'.index(c['tier'])),c['name'],c['winRate'],c['top4Rate'],c['avgPlace']]):
    cell=QTableWidgetItem(str(v));cell.setToolTip(c['name']);table.setItem(i,j,cell)

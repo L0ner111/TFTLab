@@ -95,19 +95,22 @@ def ranked(data,q,team,fmt):
     champion=hero_names.get(focus)
     if champion:
         data=[c for c in data if champion in team(c)]
+        dedicated=[c for c in data if augment.currentText() in c['name'] or augment.currentText() in (c.get('warning') or '')]
+        if dedicated:
+            data=dedicated
     elif focus:
-        data=[c for c in data if traits(team(c))[focus]>=min(thresholds[focus])]
+        data=[c for c in data if c['counts'][focus]>=min(thresholds[focus])]
     hero=rank_card.currentData()
     if hero:
         data=[c for c in data if hero in team(c)]
-    rows=[c for c in data if q.strip().lower() in (c['name']+fmt(team(c))+fmt(traits(team(c)))).lower() and (not tier.currentIndex() or grade(c)==tier.currentText()) and (not trait.currentIndex() or trait.currentText() in traits(team(c)))]
+    rows=[c for c in data if q.strip().lower() in (c['name']+fmt(team(c))+fmt(c['counts'])).lower() and (not tier.currentIndex() or grade(c)==tier.currentText()) and (not trait.currentIndex() or c['counts'][trait.currentText()]>=min(thresholds.get(trait.currentText(),[1])))]
     rows.sort(key=lambda c:[('SAB'.index(c['tier']),c['avgPlace']),-c['winRate'],-c['top4Rate'],-len(c['sourceRanks'])][sorter.currentIndex()])
     if champion and sorter.currentIndex()==0:
         rows.sort(key=lambda c:(augment.currentText() in c['name'],champion in c['carryItems']),reverse=True)
     elif augment.currentText().startswith('棱彩巡演：') and sorter.currentIndex()==0:
-        rows.sort(key=lambda c:traits(team(c))[focus],reverse=True)
+        rows.sort(key=lambda c:c['counts'][focus],reverse=True)
     elif focus and sorter.currentIndex()==0:
-        rows.sort(key=lambda c:stages(traits(team(c)))[focus],reverse=True)
+        rows.sort(key=lambda c:stages(c['counts'])[focus],reverse=True)
     if fav.isChecked():rows=[c for c in rows if settings.value('fav/'+c['id'],False,type=bool)]
     match_count.setText(f'匹配 {len(rows)} 套' if hero or focus else '')
     pages=max(1,(len(rows)+9)//10);page.setMaximum(pages);page.setSuffix(f' / {pages}')
@@ -328,8 +331,9 @@ def install(g):
         rankInfo.setText('S19  ·  '+stamp+'   /   共 '+str(len(comps))+' 套')
     describe(snapshot);message.setText(stampLabel.text())
     def applyData(data):
-        changed=comps!=data['endgameComps']
-        comps[:]=data['endgameComps'];describe(data)
+        prepared=prepare_comps(data)
+        changed=comps!=prepared
+        comps[:]=prepared;describe(data)
         if not changed:return
         compCount.setText(str(len(comps)));rebuildPopular();recommend();refresh(reset=False)
         if not state['shown']:

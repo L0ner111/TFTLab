@@ -14,7 +14,7 @@ from html import escape
 read=lambda p:json.load(open(p+'.json',encoding='utf8'))
 trait_reference=read('trait-reference')
 emblem_icons={v['emblem']['name'].removesuffix('纹章'): Path('icons/s19/emblems') / (Path(v['emblem']['image']).stem+'.png') for v in trait_reference.values() if v.get('emblem')}
-d=read('suyangwww'); snapshot=read('comps'); comps=snapshot['endgameComps']; units={x['id']:x for x in d['champions']}; names={x['id']:x['name'] for x in d['champions']+d['items']}; ids={v:k for k,v in names.items()};tiers={v['emblem']['name'].removesuffix('纹章'):[int(t['min']) for t in v['tiers']] for v in trait_reference.values() if v.get('emblem')}
+d=read('suyangwww'); snapshot=read('comps'); units={x['id']:x for x in d['champions']}; names={x['id']:x['name'] for x in d['champions']+d['items']}; ids={v:k for k,v in names.items()};tiers={v['emblem']['name'].removesuffix('纹章'):[int(t['min']) for t in v['tiers']] for v in trait_reference.values() if v.get('emblem')}
 name=lambda k:names.get(k,k)
 join=lambda a:' · '.join(map(name,a)) or '—'
 board=lambda c:list(dict.fromkeys(x['id'] for x in c['boardLayout']))
@@ -22,6 +22,7 @@ cost=lambda a:sum(units.get(x,{}).get('cost',0) for x in a)
 traits=lambda a:Counter(t for x in a for t in units.get(x,{}).get('traits',[]))
 def section(t,v):return f'<h4 style="margin-top:22px;margin-bottom:10px;color:{skin.accent}">{t}</h4>{v or "暂缺"}'
 import skin
+from lineup import ranked_comp, trait_counts, trait_labels, beach_variant
 from skin import badge
 def layout(c):
  cells={(x['r'],x['c']):x for x in c['boardLayout']};rows=[]
@@ -36,12 +37,25 @@ hero_names={name(k):k for k in units if name(k)}
 hero_pattern=re.compile('|'.join(map(re.escape,sorted(hero_names,key=len,reverse=True))))
 def prose(text):
  return hero_pattern.sub(lambda m:colored(hero_names[m.group()]),escape(text or ''))
+emblems={item['id']:item['name'].removesuffix('纹章') for item in d['items'] if item.get('kind')=='emblem'}
+
+def prepare_comps(data):
+ rows=[]
+ for original in data['endgameComps']:
+  c=ranked_comp(original,names)
+  counts,holders,unknown=trait_counts(c,units,emblems)
+  c['counts']=counts
+  c['labels']=trait_labels(counts,holders,unknown,thresholds,c['keyTraits'])
+  c['variant']=beach_variant(c,counts,units)
+  rows.append(c)
+ return rows
+
 def guide(c):
  roles={x['id']:x.get('role') for x in c['boardLayout']}; lines=[];seen=Counter()
  for k,it in c['carryItems'].items():
   tank=roles.get(k)=='tank' or (roles.get(k)!='carry' and units.get(k,{}).get('role')=='tank');r='坦' if tank else 'C';seen[r]+=1;lines.append(('主' if seen[r]==1 else '副')+r+'　<b>'+colored(k)+'</b>　'+skin.gear(it))
  tags=dict(econ='经济',item='装备',combat='战力',reroll='刷新',emblem='纹章')
- return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+' '.join(badge(f"{t} {traits(board(c))[t]}") for t in c['keyTraits'])+section('01　站位  ·  上方为前排',layout(c)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
+ return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+'　'.join(badge(label) for label in c['labels'])+('<p>'+c['variant']+'</p>' if c['variant'] else '')+section('01　站位  ·  上方为前排',layout(c)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
 def routes(c):
  a=set(board(c));eq=lambda z:{i for v in z['carryItems'].values() for i in v};out='';seen=set()
  for b in sorted(comps,key=lambda z:-len(a&set(board(z)))*3-len(eq(c)&eq(z))):
@@ -54,9 +68,11 @@ def routes(c):
 thresholds=dict(tiers)
 for key,title in [('edm','电子舞曲'),('gu-feng','国风'),('r-b','R&B'),('collab','合奏'),('encore','安可'),('trickshot','花式射手')]:
  thresholds[title]=[int(level['min']) for level in trait_reference[key]['tiers']]
+comps=prepare_comps(snapshot)
 team_buffs={'心之钢','大触打击乐','爵士乐','R&B','法师','护卫','编舞师','主唱','天才','迅击鼓手'}
 
 hero_augments={
+ '救生员值班中':('雷克顿','转为物理战士，友军遇险时跳入战场'),
  '他是电 他是光':('凯南','转为魔法刺客，击杀永久提升技能伤害'),
  '我又蹦又唱':('莉莉娅','转为魔法战士，造成叠加持续伤害'),
  '爆梗重拳':('瑟提','转为物理战士，获得处决能力'),
@@ -98,14 +114,15 @@ def augment_tip(c):
  if title not in special_augments:return ''
  focus,effect=special_augments[title]
  if title in hero_augments:
-  return section(title,f'2-1　{colored(hero_names[focus])}　{effect}')
+  stage='' if title=='救生员值班中' else '2-1　'
+  return section(title,f'{stage}{colored(hero_names[focus])}　{effect}')
  members=[k for k in board(c) if focus in units.get(k,{}).get('traits',[])]
- level=stages(traits(members))[focus]
+ level=stages(c['counts'])[focus]
  tip=f'{effect}<br>{level} {focus}　'+join(members)
  if title.startswith('棱彩巡演：'):
   goal=tours[focus][0]
   tip+=f'<br>参考阵容有 {len(members)} 名原生成员'
-  if goal:tip+=f'，距离目标还差 {max(0,goal-len(members))} 个羁绊计数'
+  if goal:tip+=f'，距离目标还差 {max(0,goal-c['counts'][focus])} 个羁绊计数'
   else:tip+='，请按场上实际星级核对进度'
  if title=='寄灭绝于偶像':
   tip+='<br>开局用强化赠送的韦鲁斯、奥拉夫和卡蜜尔开 3 摇滚恶魔，尽早让地狱偶像和摇滚恶魔参与击杀，永久提升偶像的生命值、物理和法术加成。'
@@ -414,13 +431,25 @@ table.currentCellChanged.connect(select);skin.install(globals());search.textChan
 if '--preview' in sys.argv:
  w.resize(1600,1000);app.processEvents();w.grab().save('dashboard.png');stack.setCurrentIndex(0);app.processEvents();w.grab().save('ranking.png');openMini();app.processEvents();mini.grab().save('overlay.png');sys.exit()
 if '--test' in sys.argv:
+ for c in comps:
+  cells={(x['r'],x['c']) for x in c['boardLayout']}
+  assert len(cells)==len(board(c))==len(c['boardLayout']) and set(c['carryItems'])<=set(board(c))<=units.keys()
+  if c['id']=='imp_renekton_765d37':
+   search.setText('救生员值班中');app.processEvents()
+   for view in (detail,views[0]):
+    text=view.toPlainText()
+    assert '海之歌 3（4人）' in text and '电子舞曲 1' not in text and '塔里克换蔚' in text
+    assert '雷克顿 第 1 排' in text and '17,817' not in text
+   assert c['avgPlace']==c['sourceRanks']['opgg']['avgPlace']
+   search.clear()
+  if c['name']=='海之歌 塔莉垭/格雷福斯':assert '海之歌 7（6人+1纹章）' in c['labels']
  for index in range(1,skin.augment.count()):
   skin.augment.setCurrentIndex(index)
   focus=skin.augment.currentData()
   assert shown and skin.augment.currentText() in views[0].toPlainText(),focus
   if focus in hero_names:
    assert all(hero_names[focus] in board(c) for c in shown)
-  else:assert all(traits(board(c))[focus]>=min(thresholds[focus]) for c in shown),focus
+  else:assert all(c['counts'][focus]>=min(thresholds[focus]) for c in shown),focus
   if skin.augment.currentText()=='寄灭绝于偶像':
    assert traits(board(shown[0]))[focus]==7 and '地狱偶像' in views[0].toPlainText()
   print(focus,len(shown))

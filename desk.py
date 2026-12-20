@@ -56,6 +56,31 @@ for key,title in [('edm','电子舞曲'),('gu-feng','国风'),('r-b','R&B'),('co
  thresholds[title]=[int(level['min']) for level in trait_reference[key]['tiers']]
 team_buffs={'心之钢','大触打击乐','爵士乐','R&B','法师','护卫','编舞师','主唱','天才','迅击鼓手'}
 
+special_augments={
+ '寄灭绝于偶像':'摇滚恶魔',
+ '一枝独秀':'心之钢',
+ '丶掷骰犭王人灬':'非主流',
+ '刷新.exe':'高能流行',
+ '千刀万剐':'迅击鼓手',
+ '叫嚣着狂乱的极致':'K/DA',
+ '化痛苦为激情':'真实伤害',
+ '各绽异彩，光芒万丈':'离子火花',
+ '声浪高涨，心跳合拍':'离子火花',
+ '夜空正被点亮':'离子火花',
+}
+
+def augment_tip(c):
+ focus=skin.augment.currentData()
+ if not focus:return ''
+ title=skin.augment.currentText()
+ members=[k for k in board(c) if focus in units.get(k,{}).get('traits',[])]
+ level=stages(traits(members))[focus]
+ tip=f'{level} {focus}　'+join(members)
+ if title=='寄灭绝于偶像':
+  tip+='<br>开局用强化赠送的韦鲁斯、奥拉夫和卡蜜尔开 3 摇滚恶魔，尽早让地狱偶像和摇滚恶魔参与击杀，永久提升偶像的生命值、物理和法术加成。'
+  if level>=7:tip+='<br>中期补斯维因开 4，再补薇恩或洛克开 5，后期集齐七名成员开 7。'
+ return section(title,tip)
+
 def stages(counts):
  return {t:max((v for v in levels if counts[t]>=v),default=0) for t,levels in thresholds.items()}
 
@@ -340,22 +365,32 @@ def closeMini(event):
 mini.closeEvent=closeMini;notice.clicked.connect(mini.close);pin.clicked.connect(openMini)
 def select(i,*_):
  if i<0:return
- c=shown[i];settings.setValue('comp',c['id']);s=guide(c);r=routes(c);detail.setHtml(s);transfer.setHtml(r);views[0].setHtml(s.replace('width="56" height="42"','width="43" height="33"'));views[1].setHtml(r.replace('width="56" height="42"','width="43" height="33"'));mini.setWindowTitle('TFTLab · '+c['name'])
+ c=shown[i];settings.setValue('comp',c['id']);s=augment_tip(c)+guide(c);r=routes(c);detail.setHtml(s);transfer.setHtml(r);views[0].setHtml(s.replace('width="56" height="42"','width="43" height="33"'));views[1].setHtml(r.replace('width="56" height="42"','width="43" height="33"'));mini.setWindowTitle('TFTLab · '+c['name'])
 def fill(q=''):
  global shown
  shown=skin.ranked(comps,q,board,join);table.setRowCount(0);table.setRowCount(len(shown));idx=0
  for i,c in enumerate(shown):
-  if not skin.rank_card.currentIndex() and c['id']==settings.value('comp'):idx=i
+  if not skin.augment.currentIndex() and not skin.rank_card.currentIndex() and c['id']==settings.value('comp'):idx=i
   pass
   for j,v in enumerate(['T'+str('SAB'.index(c['tier'])),c['name'],c['winRate'],c['top4Rate'],c['avgPlace']]):
    cell=QTableWidgetItem(str(v));cell.setToolTip(c['name']);table.setItem(i,j,cell)
    if not j:cell.setForeground(Qt.GlobalColor.cyan if v=='T0' else Qt.GlobalColor.lightGray)
  if shown:table.setCurrentCell(idx,1)
- else:detail.setPlainText('没有匹配阵容')
+ else:
+  detail.setPlainText('没有匹配阵容，请放宽筛选条件')
+  for browser in (transfer,*views):browser.clear()
 table.currentCellChanged.connect(select);skin.install(globals());search.textChanged.connect(lambda:skin.refresh());skin.refresh();w.show()
 if '--preview' in sys.argv:
  w.resize(1600,1000);app.processEvents();w.grab().save('dashboard.png');stack.setCurrentIndex(0);app.processEvents();w.grab().save('ranking.png');openMini();app.processEvents();mini.grab().save('overlay.png');sys.exit()
 if '--test' in sys.argv:
+ for index in range(1,skin.augment.count()):
+  skin.augment.setCurrentIndex(index)
+  focus=skin.augment.currentData()
+  assert shown and all(traits(board(c))[focus]>=min(thresholds[focus]) for c in shown),focus
+  if skin.augment.currentText()=='寄灭绝于偶像':
+   assert traits(board(shown[0]))[focus]==7 and '地狱偶像' in views[0].toPlainText()
+  print(focus,len(shown))
+ skin.augment.setCurrentIndex(0)
  for c in comps:
   page=guide(c);routes(c)
   for k in board(c)+list(c['carryItems']):

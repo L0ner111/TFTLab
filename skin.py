@@ -90,13 +90,18 @@ def gear(items):
 def grade(c):return 'T'+str('SAB'.index(c['tier']))
 def stats(c):return f"{grade(c)}　胜率 {c['winRate']}%　前四 {c['top4Rate']}%　均排 {c['avgPlace']}"
 def ranked(data,q,team,fmt):
+    focus=augment.currentData()
+    if focus:
+        data=[c for c in data if traits(team(c))[focus]>=min(thresholds[focus])]
     hero=rank_card.currentData()
     if hero:
         data=[c for c in data if hero in team(c)]
     rows=[c for c in data if q.strip().lower() in (c['name']+fmt(team(c))+fmt(traits(team(c)))).lower() and (not tier.currentIndex() or grade(c)==tier.currentText()) and (not trait.currentIndex() or trait.currentText() in traits(team(c)))]
     rows.sort(key=lambda c:[('SAB'.index(c['tier']),c['avgPlace']),-c['winRate'],-c['top4Rate'],-len(c['sourceRanks'])][sorter.currentIndex()])
+    if focus and sorter.currentIndex()==0:
+        rows.sort(key=lambda c:stages(traits(team(c)))[focus],reverse=True)
     if fav.isChecked():rows=[c for c in rows if settings.value('fav/'+c['id'],False,type=bool)]
-    match_count.setText(f'匹配 {len(rows)} 套' if hero else '')
+    match_count.setText(f'匹配 {len(rows)} 套' if hero or focus else '')
     pages=max(1,(len(rows)+9)//10);page.setMaximum(pages);page.setSuffix(f' / {pages}')
     return rows[10*(page.value()-1):10*page.value()]
 def refresh(*_,reset=True):
@@ -150,7 +155,7 @@ def glyph(i,size=20):
     svg=QSvgRenderer(f'<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="{paths[i]}" stroke="{accent}" fill="none" stroke-width="1.65" stroke-linejoin="round"/></svg>'.encode());pic=QPixmap(size*2,size*2);pic.fill(Qt.transparent);p=QPainter(pic);svg.render(p);p.end();pic.setDevicePixelRatio(2);return pic
 
 def install(g):
-    global rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync
+    global augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
     root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.2');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
@@ -192,8 +197,21 @@ def install(g):
     col.insertLayout(2,shop_filter)
     shop_filter.addWidget(QLabel('商店来牌'))
     shop_filter.addWidget(rank_card,1)
+    augment=combo(['特殊强化'])
+    augment.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+    augment.setMinimumContentsLength(6)
+    for augment_name,focus in special_augments.items():
+        augment.addItem(augment_name,focus)
+    augment.view().setMinimumWidth(240)
+    augment.currentIndexChanged.connect(refresh)
+    shop_filter.addWidget(augment,2)
     shop_filter.addWidget(match_count)
-    shop_filter.addWidget(button('清除来牌',lambda:rank_card.setCurrentIndex(0)))
+    def clear_picks():
+        with QSignalBlocker(rank_card),QSignalBlocker(augment):
+            rank_card.setCurrentIndex(0)
+            augment.setCurrentIndex(0)
+        refresh()
+    shop_filter.addWidget(button('清除选择',clear_picks))
     rank_card.currentIndexChanged.connect(refresh)
     opts.removeWidget(opacity);overlay=surface(3);system=surface();theme=surface();home=surface()
     def setting(parent,t,desc,control):
@@ -248,7 +266,8 @@ def install(g):
         if i==7:compCount=metric
     query=card(home,'阵容快速查询');q=QLineEdit();q.setPlaceholderText('搜索阵容、英雄或羁绊');q.setClearButtonEnabled(True);qtier=combo([tier.itemText(i) for i in range(tier.count())]);qtrait=combo([trait.itemText(i) for i in range(trait.count())])
     def browse(*_,target=None):
-        with QSignalBlocker(search),QSignalBlocker(tier),QSignalBlocker(trait),QSignalBlocker(rank_card):
+        with QSignalBlocker(search),QSignalBlocker(tier),QSignalBlocker(trait),QSignalBlocker(rank_card),QSignalBlocker(augment):
+            augment.setCurrentIndex(0)
             rank_card.setCurrentIndex(0)
             search.setText(target['name'] if target else q.text());tier.setCurrentIndex(0 if target else qtier.currentIndex());trait.setCurrentIndex(0 if target else qtrait.currentIndex());fav.setChecked(False)
         refresh();stack.setCurrentIndex(0)

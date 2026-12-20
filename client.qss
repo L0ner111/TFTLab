@@ -43,4 +43,7 @@ QComboBox QAbstractItemView{background:#28211e;border:1px solid #665443;border-r
 QComboBox QAbstractItemView::item{min-height:34px;padding:3px 10px;border-radius:5px}
 QComboBox QAbstractItemView::item:hover{background:#40352c}
 QComboBox QAbstractItemView::item:selected{background:#534436;color:#fffaf3}
-#statsDetail{background:#191513}
+#statsDetail{background:transparent}
+#statsPanel{background:#191513;border:1px solid #675643;border-radius:16px}
+#detailClose{background:transparent;color:#c6b9a8;border:none;border-radius:8px;padding:0;font:21px "Segoe UI"}
+#detailClose:hover{background:#b64040;color:white}

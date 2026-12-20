@@ -11,7 +11,7 @@ from PySide6.QtCore import QObject, Qt, Signal, Slot
 from PySide6.QtGui import QColor, QPainter
 from PySide6.QtWidgets import (QAbstractItemView, QButtonGroup, QDialog, QGridLayout,
     QHBoxLayout, QHeaderView, QLabel, QLineEdit, QTableWidget,
-    QTableWidgetItem, QTabBar, QVBoxLayout, QWidget)
+    QFrame, QSizeGrip, QTableWidgetItem, QTabBar, QVBoxLayout, QWidget)
 
 from rankstats import CATALOG, icon
 from updates import save
@@ -165,20 +165,29 @@ class DetailDialog(QDialog):
         self.record = None
         self.setWindowTitle(CATALOG[key][0] + ' · 数据详情')
         self.setObjectName('statsDetail')
+        self.setWindowFlag(Qt.FramelessWindowHint)
+        self.setAttribute(Qt.WA_TranslucentBackground)
         size = self.screen().availableGeometry().size()
         self.resize(min(1200, size.width() - 70), min(860, size.height() - 70))
         self.setMinimumSize(850, 600)
-        box = QVBoxLayout(self)
-        box.setContentsMargins(22, 18, 22, 18)
+        shell = QVBoxLayout(self)
+        shell.setContentsMargins(0, 0, 0, 0)
+        panel = QFrame()
+        panel.setObjectName('statsPanel')
+        shell.addWidget(panel)
+        box = QVBoxLayout(panel)
+        box.setContentsMargins(22, 16, 22, 12)
         box.setSpacing(14)
-        title = self.ui.label(CATALOG[key][0], 'h2')
+        title = self.ui.Drag(CATALOG[key][0])
+        title.setObjectName('h2')
         image = QLabel()
         image.setPixmap(icon(key).pixmap(40, 40))
         self.refresh_button = self.ui.button('更新详情', lambda: self.load(True))
         self.refresh_button.setAutoDefault(False)
         back = self.ui.button('‹ 返回', self.accept)
         back.setAutoDefault(False)
-        heading = self.ui.line(box, back, image, title, 1)
+        heading = self.ui.line(box, back, image, title)
+        heading.setStretch(2, 1)
         self.status = self.ui.label('', 'sub')
         box.addWidget(self.status)
         if self.hero:
@@ -193,6 +202,12 @@ class DetailDialog(QDialog):
                 stars.addWidget(button)
             group.idClicked.connect(self.change_star)
         heading.addWidget(self.refresh_button)
+        close = self.ui.button('×', self.reject, 'detailClose')
+        close.setAutoDefault(False)
+        close.setAccessibleName('关闭详情')
+        close.setToolTip('关闭详情 (Esc)')
+        close.setFixedSize(36, 36)
+        heading.addWidget(close)
         summary = QHBoxLayout()
         box.addLayout(summary)
         stats = QVBoxLayout()
@@ -213,6 +228,7 @@ class DetailDialog(QDialog):
         self.distribution = Distribution()
         dist.addWidget(self.distribution)
         self.tabs = QTabBar()
+        self.tabs.setDrawBase(False)
         self.groups = ['itemTrios', 'items', 'units', 'traits'] if self.hero else ['units', 'items', 'traits']
         for text in (['三神装', '装备', '弈子', '羁绊'] if self.hero else ['弈子', '装备', '羁绊']):
             self.tabs.addTab(text)
@@ -235,7 +251,7 @@ class DetailDialog(QDialog):
         self.table.horizontalHeader().sectionClicked.connect(self.sort)
         box.addWidget(self.table, 1)
         self.empty = self.ui.label('', 'sub')
-        box.addWidget(self.empty)
+        self.ui.line(box, self.empty, 1, QSizeGrip(self))
         self.sort_column, self.descending = 1, True
         self.tabs.currentChanged.connect(self.change_tab)
         self.search.textChanged.connect(self.populate)

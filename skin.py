@@ -126,12 +126,12 @@ def glyph(i,size=20):
 def install(g):
     global state,tier,trait,sorter,page,fav,light,sync
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.1');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.2');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.1.1');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.1.2');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',w.close)]:
@@ -146,7 +146,7 @@ def install(g):
             b=button('',lambda _,i=i:stack.setCurrentIndex(i));b.setCheckable(True);group.addButton(b,i)
         if i==3:nav.addSpacing(18)
         b.setText('   '+labels[i]);b.setIconSize(QSize(19,19));nav.addWidget(b)
-    nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.1','sub'))
+    nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.2','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)
@@ -178,9 +178,16 @@ def install(g):
     custom=button('选择图片…',None,'action')
     setting(theme,'本地背景','支持 PNG、JPG、WebP，保留原文件路径',custom)
     theme.addStretch()
-    mini.setAttribute(Qt.WA_TranslucentBackground);ml.removeWidget(fold);ml.removeWidget(tabs);ml.setContentsMargins(0,0,0,0);frame=QFrame();frame.setObjectName('float');ml.addWidget(frame);mv=QVBoxLayout(frame);drag=Drag('  TFTLab   /   随身攻略');drag.setObjectName('gold');line(mv,drag,fold,button('×',mini.close));mv.addWidget(tabs);tabs.tabBar().setExpanding(True);tabs.setTabText(0,'阵容攻略');tabs.setTabText(1,'转阵指南');run.setObjectName('action');run.setStyleSheet('')
+    mini.setAttribute(Qt.WA_TranslucentBackground);ml.removeWidget(fold);ml.removeWidget(tabs);ml.setContentsMargins(0,0,0,0);frame=QFrame();frame.setObjectName('float');ml.addWidget(frame);mv=QVBoxLayout(frame);drag=Drag('  TFTLab   /   随身攻略');drag.setObjectName('gold');header=line(mv,drag,fold,button('×',mini.close));mv.addWidget(tabs);tabs.tabBar().setExpanding(True);tabs.setTabText(0,'阵容攻略');tabs.setTabText(1,'转阵指南');run.setObjectName('action');run.setStyleSheet('')
     def resizeMini(*_):
-        mini.setFixedSize(*((238,56) if tabs.isHidden() else [(390,490),(450,580),(520,660)][size.currentIndex()]))
+        if tabs.isHidden():
+            frame.ensurePolished()
+            header.invalidate()
+            margins=mv.contentsMargins()+frame.contentsMargins()
+            hint=header.sizeHint()
+            mini.setFixedSize(hint.width()+margins.left()+margins.right(), hint.height()+margins.top()+margins.bottom())
+        else:
+            mini.setFixedSize(*[(390,490),(450,580),(520,660)][size.currentIndex()])
         rect=app.primaryScreen().availableGeometry()
         if position.currentIndex():mini.move(rect.right()-mini.width()-20 if position.currentIndex()==1 else 20,20)
     def flags(*_):
@@ -189,7 +196,7 @@ def install(g):
         if through.isChecked():f|=Qt.WindowTransparentForInput
         mini.setWindowFlags(f)
         if visible:mini.show()
-    flags();top.currentIndexChanged.connect(flags);through.toggled.connect(flags);size.currentIndexChanged.connect(resizeMini);position.currentIndexChanged.connect(resizeMini);fold.clicked.connect(resizeMini);resizeMini()
+    flags();top.currentIndexChanged.connect(flags);through.toggled.connect(flags);size.currentIndexChanged.connect(resizeMini);position.currentIndexChanged.connect(resizeMini);g['resizeMini']=resizeMini;resizeMini()
     shortcut=QShortcut(QKeySequence(hot.currentText()),w);shortcut.setContext(Qt.ApplicationShortcut);shortcut.activated.connect(lambda:mini.close() if mini.isVisible() else openMini());hot.currentTextChanged.connect(lambda t:shortcut.setKey(QKeySequence(t)))
     overview=line(home)
     for i,t,n in [(8,'当前赛季','S19'),(7,'收录阵容',len(comps)),(9,'英雄数量',len(units)),(2,'纹章数量',len(tiers))]:
@@ -272,7 +279,7 @@ def install(g):
     autoUpdate.toggled.connect(schedule)
     if autoUpdate.isChecked() and not {'--preview','--test'}.intersection(sys.argv):QTimer.singleShot(900,lambda:schedule(True) if autoUpdate.isChecked() else None)
     def statusUpdate():
-        on=mini.isVisible();show.setChecked(on);indicator.setText('     ●  悬浮窗运行中' if on else '     ○  悬浮窗待机');pin.setText('查看悬浮窗  ↗' if on else '打开悬浮窗  ↗');resizeMini() if on and mini.height()==56 and not tabs.isHidden() else None
+        on=mini.isVisible();show.setChecked(on);indicator.setText('     ●  悬浮窗运行中' if on else '     ○  悬浮窗待机');pin.setText('查看悬浮窗  ↗' if on else '打开悬浮窗  ↗')
     timer=QTimer(w);timer.timeout.connect(statusUpdate);timer.start(350);statusUpdate()
     source=QImage()
     derived=None

@@ -195,7 +195,10 @@ run.clicked.connect(calculate)
 transfer=QTextBrowser();stack.addWidget(transfer);config=QWidget();stack.addWidget(config);opts=QFormLayout(config);opacity=QSpinBox();opacity.setRange(55,100);opacity.setValue(int(settings.value('opacity',96)));opts.addRow('悬浮窗不透明度 %',opacity);opts.addRow(QLabel('手动进入置顶资料窗，拖动标题栏移动。手动模拟，不读取游戏。'))
 mini=QWidget(None,Qt.Window|Qt.WindowStaysOnTopHint);mini.setWindowTitle('TFTLab · 随身攻略');ml=QVBoxLayout(mini);fold=QPushButton('收起');ml.addWidget(fold);tabs=QTabWidget();ml.addWidget(tabs);views=[QTextBrowser(),QTextBrowser()];tabs.addTab(views[0],'阵容');tabs.addTab(views[1],'转阵');mini.resize(480,610)
 def toggle():
- hide=tabs.isVisible();tabs.setVisible(not hide);fold.setText('展开攻略' if hide else '收起');ml.activate();None
+ collapse=not tabs.isHidden()
+ tabs.setVisible(not collapse)
+ fold.setText('展开攻略' if collapse else '收起')
+ resizeMini()
 fold.clicked.connect(toggle);pin=QPushButton('置顶攻略 ↗');bar.addWidget(pin);opacity.valueChanged.connect(lambda v:(settings.setValue('opacity',v),mini.setWindowOpacity(v/100)));mini.setWindowOpacity(opacity.value()/100)
 floating=QWidget();small=QVBoxLayout(floating);small.setContentsMargins(0,0,0,0);tabs.addTab(floating,'纹章计算器');pin.setText('打开悬浮窗 ↗')
 notice=QPushButton('计算器在悬浮窗中 · 点击移回');host.addWidget(notice);notice.hide()

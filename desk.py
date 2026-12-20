@@ -56,26 +56,57 @@ for key,title in [('edm','电子舞曲'),('gu-feng','国风'),('r-b','R&B'),('co
  thresholds[title]=[int(level['min']) for level in trait_reference[key]['tiers']]
 team_buffs={'心之钢','大触打击乐','爵士乐','R&B','法师','护卫','编舞师','主唱','天才','迅击鼓手'}
 
-special_augments={
- '寄灭绝于偶像':'摇滚恶魔',
- '一枝独秀':'心之钢',
- '丶掷骰犭王人灬':'非主流',
- '刷新.exe':'高能流行',
- '千刀万剐':'迅击鼓手',
- '叫嚣着狂乱的极致':'K/DA',
- '化痛苦为激情':'真实伤害',
- '各绽异彩，光芒万丈':'离子火花',
- '声浪高涨，心跳合拍':'离子火花',
- '夜空正被点亮':'离子火花',
+hero_augments={
+ '他是电 他是光':('凯南','转为魔法刺客，击杀永久提升技能伤害'),
+ '我又蹦又唱':('莉莉娅','转为魔法战士，造成叠加持续伤害'),
+ '爆梗重拳':('瑟提','转为物理战士，获得处决能力'),
+ '狂斧渐强音':('奥拉夫','转为远程射手，技能随施放次数成长'),
+ '齿痕':('伊莉丝','转为魔法刺客，击杀后可再次啃咬'),
+ '举高点，提伯斯！我看不到舞台':('安妮','骑上提伯斯，转为魔法术师'),
 }
+trait_augments={
+ '一枝独秀':('心之钢','提高本命弈子的羁绊收益'),
+ '叫嚣着狂乱的极致':('K/DA','为成员提供临时装备和生命值'),
+ '各绽异彩，光芒万丈':('离子火花','收集粉丝礼物，永久提高攻击力和法强'),
+ '声浪高涨，心跳合拍':('离子火花','成员消耗法力后获得护盾'),
+ '夜空正被点亮':('离子火花','周期性造成百分比生命值伤害'),
+ '风暴聚集':('五杀乐队','处决敌人后永久增加生命值'),
+ '化痛苦为激情':('真实伤害','A 面叠加属性，B 面提供经济'),
+ '在剧院中永生':('古典乐','阵亡弈子变成雕像'),
+ '刷新.exe':('高能流行','根据热度获得免费刷新'),
+ '寄灭绝于偶像':('摇滚恶魔','强化地狱偶像的成长能力'),
+ '赶海':('海之歌','通过乐器强化获取战利品'),
+ '丶掷骰犭王人灬':('非主流','击杀有机会掉落战利品'),
+ '洗耳恭听':('爵士乐','提升羁绊属性收益'),
+ '千刀万剐':('迅击鼓手','累计攻击次数获得奖励'),
+ '股东大会':('经纪人','增加经纪人格及收益'),
+ '生涯规划':('经纪人','获得额外经济和蒙多'),
+ '生涯规划+':('经纪人','后期获得额外经济和蒙多'),
+}
+tours={
+ '心之钢':(7,'激活 7 心之钢，完成伤害、承伤和治疗任务'),
+ '离子火花':(10,'收集 10 个不同签名，登场 10 离子火花'),
+ 'K/DA':(None,'登场的 K/DA 弈子合计达到 21 星'),
+ '五杀乐队':(7,'激活 7 五杀乐队，完成五杀及 55 次击杀任务，升至 10 级'),
+ '真实伤害':(5,'激活 5 真实伤害，按指定胜负顺序完成对局'),
+}
+special_augments={**hero_augments,**trait_augments,
+ **{'棱彩巡演：'+t:(t,task) for t,(_,task) in tours.items()}}
 
 def augment_tip(c):
- focus=skin.augment.currentData()
- if not focus:return ''
  title=skin.augment.currentText()
+ if title not in special_augments:return ''
+ focus,effect=special_augments[title]
+ if title in hero_augments:
+  return section(title,f'2-1　{colored(hero_names[focus])}　{effect}')
  members=[k for k in board(c) if focus in units.get(k,{}).get('traits',[])]
  level=stages(traits(members))[focus]
- tip=f'{level} {focus}　'+join(members)
+ tip=f'{effect}<br>{level} {focus}　'+join(members)
+ if title.startswith('棱彩巡演：'):
+  goal=tours[focus][0]
+  tip+=f'<br>参考阵容有 {len(members)} 名原生成员'
+  if goal:tip+=f'，距离目标还差 {max(0,goal-len(members))} 个羁绊计数'
+  else:tip+='，请按场上实际星级核对进度'
  if title=='寄灭绝于偶像':
   tip+='<br>开局用强化赠送的韦鲁斯、奥拉夫和卡蜜尔开 3 摇滚恶魔，尽早让地狱偶像和摇滚恶魔参与击杀，永久提升偶像的生命值、物理和法术加成。'
   if level>=7:tip+='<br>中期补斯维因开 4，再补薇恩或洛克开 5，后期集齐七名成员开 7。'
@@ -386,7 +417,10 @@ if '--test' in sys.argv:
  for index in range(1,skin.augment.count()):
   skin.augment.setCurrentIndex(index)
   focus=skin.augment.currentData()
-  assert shown and all(traits(board(c))[focus]>=min(thresholds[focus]) for c in shown),focus
+  assert shown and skin.augment.currentText() in views[0].toPlainText(),focus
+  if focus in hero_names:
+   assert all(hero_names[focus] in board(c) for c in shown)
+  else:assert all(traits(board(c))[focus]>=min(thresholds[focus]) for c in shown),focus
   if skin.augment.currentText()=='寄灭绝于偶像':
    assert traits(board(shown[0]))[focus]==7 and '地狱偶像' in views[0].toPlainText()
   print(focus,len(shown))

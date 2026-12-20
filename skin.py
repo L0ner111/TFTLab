@@ -91,14 +91,21 @@ def grade(c):return 'T'+str('SAB'.index(c['tier']))
 def stats(c):return f"{grade(c)}　胜率 {c['winRate']}%　前四 {c['top4Rate']}%　均排 {c['avgPlace']}"
 def ranked(data,q,team,fmt):
     focus=augment.currentData()
-    if focus:
+    champion=hero_names.get(focus)
+    if champion:
+        data=[c for c in data if champion in team(c)]
+    elif focus:
         data=[c for c in data if traits(team(c))[focus]>=min(thresholds[focus])]
     hero=rank_card.currentData()
     if hero:
         data=[c for c in data if hero in team(c)]
     rows=[c for c in data if q.strip().lower() in (c['name']+fmt(team(c))+fmt(traits(team(c)))).lower() and (not tier.currentIndex() or grade(c)==tier.currentText()) and (not trait.currentIndex() or trait.currentText() in traits(team(c)))]
     rows.sort(key=lambda c:[('SAB'.index(c['tier']),c['avgPlace']),-c['winRate'],-c['top4Rate'],-len(c['sourceRanks'])][sorter.currentIndex()])
-    if focus and sorter.currentIndex()==0:
+    if champion and sorter.currentIndex()==0:
+        rows.sort(key=lambda c:(augment.currentText() in c['name'],champion in c['carryItems']),reverse=True)
+    elif augment.currentText().startswith('棱彩巡演：') and sorter.currentIndex()==0:
+        rows.sort(key=lambda c:traits(team(c))[focus],reverse=True)
+    elif focus and sorter.currentIndex()==0:
         rows.sort(key=lambda c:stages(traits(team(c)))[focus],reverse=True)
     if fav.isChecked():rows=[c for c in rows if settings.value('fav/'+c['id'],False,type=bool)]
     match_count.setText(f'匹配 {len(rows)} 套' if hero or focus else '')
@@ -200,9 +207,10 @@ def install(g):
     augment=combo(['特殊强化'])
     augment.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
     augment.setMinimumContentsLength(6)
-    for augment_name,focus in special_augments.items():
+    for augment_name,(focus,effect) in special_augments.items():
         augment.addItem(augment_name,focus)
-    augment.view().setMinimumWidth(240)
+        augment.setItemData(augment.count()-1,focus+' · '+effect,Qt.ToolTipRole)
+    augment.view().setMinimumWidth(320)
     augment.currentIndexChanged.connect(refresh)
     shop_filter.addWidget(augment,2)
     shop_filter.addWidget(match_count)

@@ -437,6 +437,20 @@ if '--test' in sys.argv:
   assert stats_page.table.rowCount()>=70
   stats_page.search.setText(term)
   assert stats_page.rows and ('奎桑提' if idx==7 else term) in stats_page.rows[0][0]
+  dialog=stats_page.open_detail(0)
+  assert dialog.record and sum(dialog.distribution.values)==dialog.record['data']['base']['count']
+  dialog.minimum.setCurrentIndex(4)
+  for tab in range(dialog.tabs.count()):
+   dialog.tabs.setCurrentIndex(tab)
+   assert dialog.table.rowCount()>0
+   dialog.sort(3)
+   assert float(dialog.table.item(0,3).text())<=float(dialog.table.item(dialog.table.rowCount()-1,3).text())
+  if idx==7:
+   for star in (1,2,3,0):
+    dialog.change_star(star)
+    assert dialog.record and dialog.record['star']==star
+  dialog.accept()
+  assert stats_page.search.text()==term
   stats_page.search.clear()
   stats_page.toggle.click()
   for category in range(stats_page.category.count()):

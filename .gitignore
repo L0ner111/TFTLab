@@ -7,6 +7,7 @@ release/
 *.log
 comps.previous.json
 rank_stats_cache.json
+rank_details_cache.json
 .reference/
 .evenstar/
 archive-ocr/

@@ -125,6 +125,7 @@ def display(column, value):
 class StatsPage(QWidget):
     def __init__(self, store, heroes, ui):
         super().__init__()
+        self.ui = ui
         self.store = store
         self.heroes = heroes
         self.column = 1
@@ -188,6 +189,9 @@ class StatsPage(QWidget):
         header.setSectionsClickable(True)
         header.setSortIndicatorShown(True)
         header.sectionClicked.connect(self.sort)
+        table.setCursor(Qt.PointingHandCursor)
+        table.cellClicked.connect(self.open_detail)
+        table.cellActivated.connect(self.open_detail)
         table.horizontalHeaderItem(1).setToolTip('每 8 名玩家平均出现次数')
         if heroes:
             table.horizontalHeaderItem(5).setToolTip('三星样本数 ÷ 该弈子出场样本数')
@@ -197,6 +201,17 @@ class StatsPage(QWidget):
         self.metric_box.currentIndexChanged.connect(self.draw_chart)
         store.changed.connect(self.sync)
         self.sync()
+
+    def open_detail(self, row, column=0):
+        from statdetails import DetailDialog, DetailStore
+        if not hasattr(self.store, 'details'):
+            self.store.details = DetailStore(self.store)
+        if not 0 <= row < len(self.rows):
+            return
+        dialog = DetailDialog(self, self.rows[row][-1])
+        dialog.setAttribute(Qt.WA_DeleteOnClose)
+        dialog.open()
+        return dialog
 
     def sync(self):
         self.update_button.setEnabled(not self.store.busy)

@@ -43,3 +43,4 @@ QComboBox QAbstractItemView{background:#28211e;border:1px solid #665443;border-r
 QComboBox QAbstractItemView::item{min-height:34px;padding:3px 10px;border-radius:5px}
 QComboBox QAbstractItemView::item:hover{background:#40352c}
 QComboBox QAbstractItemView::item:selected{background:#534436;color:#fffaf3}
+#statsDetail{background:#191513}

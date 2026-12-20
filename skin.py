@@ -179,6 +179,7 @@ def install(g):
     setting(theme,'本地背景','支持 PNG、JPG、WebP，保留原文件路径',custom)
     theme.addStretch()
     mini.setAttribute(Qt.WA_TranslucentBackground);ml.removeWidget(fold);ml.removeWidget(tabs);ml.setContentsMargins(0,0,0,0);frame=QFrame();frame.setObjectName('float');ml.addWidget(frame);mv=QVBoxLayout(frame);drag=Drag('  TFTLab   /   随身攻略');drag.setObjectName('gold');header=line(mv,drag,fold,button('×',mini.close));mv.addWidget(tabs);tabs.tabBar().setExpanding(True);tabs.setTabText(0,'阵容攻略');tabs.setTabText(1,'转阵指南');run.setObjectName('action');run.setStyleSheet('')
+    ml.setSizeConstraint(QLayout.SetNoConstraint)
     def resizeMini(*_):
         if tabs.isHidden():
             frame.ensurePolished()
@@ -186,7 +187,9 @@ def install(g):
             margins=mv.contentsMargins()+frame.contentsMargins()
             hint=header.sizeHint()
             mini.setFixedSize(hint.width()+margins.left()+margins.right(), hint.height()+margins.top()+margins.bottom())
+            mini.setMask(QRegion(mini.rect()))
         else:
+            mini.clearMask()
             mini.setFixedSize(*[(390,490),(450,580),(520,660)][size.currentIndex()])
         rect=app.primaryScreen().availableGeometry()
         if position.currentIndex():mini.move(rect.right()-mini.width()-20 if position.currentIndex()==1 else 20,20)

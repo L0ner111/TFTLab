@@ -84,6 +84,9 @@ def solve(text,n,locks,bans,equip,five):
  carries=[k for k in eligible if units[k]['role'] in ('back','fighter')]
  tanks=[k for k in eligible if units[k]['role']=='tank']
  pairs=[(c,t) for c in carries for t in tanks if len(keep|{c,t})<=n]
+ if n==8 and pairs:
+  best_cost=max(map(cost,pairs))
+  pairs=[pair for pair in pairs if cost(pair)==best_cost]
  if n==10:
   cheap={k for k in pool if units[k]['cost']<=2}
   if len(cheap&keep)>2 or len(pool-cheap)<8:raise ValueError('10 人口一、二费合计最多两名，请调整保留或禁用')
@@ -106,24 +109,36 @@ def solve(text,n,locks,bans,equip,five):
   if n==10:
    a.update(max(viable[carry,tank],key=lambda pair:(sum(fit(k) for k in pair),pair)))
   if n==9 and fives and not a&fives and len(a)<n:a.add(max(fives,key=lambda k:(fit(k),k)))
+  core_traits=set(units[carry]['traits']).intersection(thresholds)
   while len(a)<n:
    counts=traits(a)+em
    def gain(k):return (6*(k in template)+sum(1+(t in em)*2+(counts[t]+1 in tiers.get(t,[]))*3 for t in units[k]['traits'])+min(pref[k],3)-units[k]['cost']*.25,k)
    def priority(k):
     bonus=sum(7 if t in units[carry]['traits'] else 3 for t in units[k]['traits'] if t in thresholds and counts[t]+1==min(thresholds[t]) and (t in units[carry]['traits'] or t in units[tank]['traits']))
+    if n==8:
+     for trait in core_traits.intersection(units[k]['traits']):
+      levels=thresholds[trait]
+      if counts[trait]<min(levels):bonus+=14
+      elif len(core_traits)<3 and counts[trait]<max(levels):
+       bonus+=6+5*(counts[trait]+1 in levels)
     return gain(k)[0]+bonus,k
    candidates=pool-a
    if n==10 and len(a&cheap)>=2:candidates-=cheap
    a.add(max(candidates,key=priority))
   counts=traits(a);slots=Counter();notes=[]
   for t,q in em.items():
-   choices=sorted((k for k in a if t not in units[k]['traits'] and slots[k]<3),key=lambda k:(k in (carry,tank),pref[k],slots[k],k));old=counts[t];goal=max([old]+[v for v in tiers[t] if old<v<=old+min(q,len(choices))]);take=choices[:goal-old];slots.update(take);counts[t]=goal;notes.append(f'{t} {old} → {goal}　'+join(take)+(f'　留存 {q-len(take)}（无法再跨档）' if q>len(take) else ''))
+   choices=sorted((k for k in a if t not in units[k]['traits'] and slots[k]<3),key=lambda k:(k in (carry,tank),pref[k],slots[k],k));old=counts[t];goal=max([old]+[v for v in tiers[t] if old<v<=old+min(q,len(choices))]);take=choices[:goal-old];slots.update(take);counts[t]=goal;notes.append((take,f'{t} {old} → {goal}　'+join(take)+(f'　留存 {q-len(take)}（无法再跨档）' if q>len(take) else '')))
   power=sum(sum(v<=counts[t] for v in vs) for t,vs in tiers.items());score=power*3+0.18*len(a&template)+4*sum(min(q,max(0,max([0]+[v for v in tiers[t] if v<=counts[t]])-traits(a)[t])) for t,q in em.items())+sum(min(pref[k],3) for k in a)-cost(a)*.16
   score+=9*min(2,len(active(carry,counts)))+4*min(2,len(active(tank,counts)))+2*sum(t in em for t in active(carry,counts))
+  if n==8:
+   covered=active(carry,counts)
+   score-=18*len(core_traits.difference(covered))
+   if len(core_traits)<3:
+    score+=8*sum(counts[t]>=level for t in covered for level in thresholds[t] if level>min(thresholds[t]))
   res.append((score,power,-cost(a),a,notes,base,carry,tank))
  out=''
  for label,i in [('综合候选',0),('羁绊优先',1),('低费优先',2)]:
-  _,_,_,a,notes,b,carry,tank=max(res,key=lambda x:(x[i],x[0]));out+=section(label+'　'+str(cost(a))+' 金 · '+(b['name'] if b else '自由构筑'),join(sorted(a))+'<p>'+'<br>'.join(notes)+'</p>')
+  _,_,_,a,notes,b,carry,tank=max(res,key=lambda x:(x[i],x[0]));out+=section(label+'　'+str(cost(a))+' 金 · '+(b['name'] if b else '自由构筑'),join(sorted(a))+'<p>'+'<br>'.join(note for _,note in notes)+'</p>')
  return out,res
 app=QApplication([]);settings=QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
 app.setStyleSheet('QWidget{background:#101722;color:#e3ecfa;font:14px Microsoft YaHei} QPushButton,QLineEdit,QComboBox,QSpinBox{background:#223248;padding:8px;border:1px solid #32455b;border-radius:7px} QPushButton:hover,QPushButton:checked{background:#205451;color:#91f6dd} QTextBrowser,QTableWidget{background:#151f2e;border:1px solid #263749;border-radius:10px;padding:8px;selection-background-color:#255453} QHeaderView::section{background:#192738;color:#99aec7;border:none;padding:7px} QSplitter::handle{width:12px} QScrollBar:vertical{width:9px;background:#151f2e} QScrollBar::handle:vertical{background:#405570;border-radius:4px}')
@@ -166,6 +181,19 @@ palette={1:'#98999c',2:'#52d98c',3:'#63acff',4:'#cd8aff',5:'#ffd05a'}
 def colored(k):
  if k not in units or units[k]["cost"] not in palette:return escape(name(k))
  return badge(name(k),palette[units[k]["cost"]])
+def recommended_items(hero,base,team):
+ options=[c for c in comps if c['carryItems'].get(hero)]
+ if options:
+  match=max(options,key=lambda c:(c is base,len(team.intersection(board(c))),len(c['carryItems'][hero])))
+  return match['carryItems'][hero]
+ unit=units[hero]
+ if unit['role']=='tank':return ['gargoyle','warmog','spirit_visage']
+ desc=unit.get('ability',{}).get('desc','')
+ if desc.count('scaleAP')>desc.count('scaleAD'):
+  return ['shojin','jeweled_gauntlet','rabadon'] if unit['range']>1 else ['hand_of_justice','jeweled_gauntlet','titans_resolve']
+ if unit['role']=='fighter':return ['bloodthirster','steraks','titans_resolve']
+ return ['infinity_edge','last_whisper','giant_slayer']
+
 def calculate():
  g,k,b=[e.text() for e in edits];n=pop.value();text=','.join(f'{t}×{q}' for t,q in selected.items() if q)
  try:
@@ -173,21 +201,37 @@ def calculate():
   for _,_,_,a,notes,base,carry,tank in sorted(options,key=lambda x:-x[0]):
    if carry in seen or a in teams:continue
    seen.add(carry);teams.append(a);final=traits(a)
-   for note in notes:
+   for _,note in notes:
     t,_,_,num,*rest=note.split();final[t]=int(num)
    def why(k):
     on=active(k,final);missing=[t for t in units[k]['traits'] if t in thresholds and t not in on]
     return colored(k)+'：'+join(f'{final[t]} {t}' for t in on)+''.join(f'　{t} 差 {min(thresholds[t])-final[t]} 名' for t in missing)
    pretty=[]
-   for note in notes:
+   for _,note in notes:
     icon_url=emblem_icons[note.split()[0]].resolve().as_uri()
     for k in sorted(a,key=lambda k:-len(name(k))):note=note.replace(name(k),colored(k))
     pretty.append(f'<img src="{icon_url}" width="22" height="22"> {note}')
-   other=a-{carry,tank};sub=''
+   roles=[('主C',carry),('主坦',tank)]
+   others=a-{carry,tank}
    if n==10:
-    x,y=secondary(a,carry,tank);other-={x,y}
-    sub=f"<br>副C　{colored(x)} · {units[x]['cost']}费　 副坦　{colored(y)} · {units[y]['cost']}费"
-   pages.append(f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位',f"<b style='color:#e3ecfa'>主C　{colored(carry)} · {units[carry]['cost']}费</b>　 <b style='color:#e3ecfa'>主坦　{colored(tank)} · {units[tank]['cost']}费</b>"+sub)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
+    x,y=secondary(a,carry,tank)
+    roles.extend([('副C',x),('副坦',y)])
+   else:
+    for title,is_tank in [('副C',False),('副坦',True)]:
+     candidates=[k for k in others if (units[k]['role']=='tank')==is_tank]
+     if candidates:
+      hero=max(candidates,key=lambda k:(units[k]['cost'],len(active(k,final)),k))
+      roles.append((title,hero))
+   other=a-{hero for _,hero in roles}
+   equipped=Counter(hero for holders,_ in notes for hero in holders)
+   rows=[]
+   for title,hero in roles:
+    free=3-equipped[hero]
+    kit=recommended_items(hero,base,a)[:free]
+    if equipped[hero]:kit=[item for item in kit if item!='thiefs_gloves']
+    equipment=skin.gear(kit) if kit else '装备位已由纹章占用' if not free else '保留剩余装备位'
+    rows.append(f"<b>{title}　{colored(hero)} · {units[hero]['cost']}费</b><br>{equipment}")
+   pages.append(f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位与推荐装备','<br>'.join(rows))+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
    if len(pages)==3:break
   skin.show_report('<hr>'.join('<h3>'+('首选' if not i else f'备选 {i}')+'</h3>'+v for i,v in enumerate(pages)));report.verticalScrollBar().setValue(0);panel.setCurrentIndex(1)
  except (ValueError,AttributeError) as e:summary.setText(str(e))
@@ -195,10 +239,14 @@ run.clicked.connect(calculate)
 transfer=QTextBrowser();stack.addWidget(transfer);config=QWidget();stack.addWidget(config);opts=QFormLayout(config);opacity=QSpinBox();opacity.setRange(55,100);opacity.setValue(int(settings.value('opacity',96)));opts.addRow('悬浮窗不透明度 %',opacity);opts.addRow(QLabel('手动进入置顶资料窗，拖动标题栏移动。手动模拟，不读取游戏。'))
 mini=QWidget(None,Qt.Window|Qt.WindowStaysOnTopHint);mini.setWindowTitle('TFTLab · 随身攻略');ml=QVBoxLayout(mini);fold=QPushButton('收起');ml.addWidget(fold);tabs=QTabWidget();ml.addWidget(tabs);views=[QTextBrowser(),QTextBrowser()];tabs.addTab(views[0],'阵容');tabs.addTab(views[1],'转阵');mini.resize(480,610)
 def toggle():
+ visible=mini.isVisible()
+ if visible:mini.hide()
  collapse=not tabs.isHidden()
  tabs.setVisible(not collapse)
  fold.setText('展开攻略' if collapse else '收起')
  resizeMini()
+ ml.activate()
+ if visible:mini.show()
 fold.clicked.connect(toggle);pin=QPushButton('置顶攻略 ↗');bar.addWidget(pin);opacity.valueChanged.connect(lambda v:(settings.setValue('opacity',v),mini.setWindowOpacity(v/100)));mini.setWindowOpacity(opacity.value()/100)
 floating=QWidget();small=QVBoxLayout(floating);small.setContentsMargins(0,0,0,0);tabs.addTab(floating,'纹章计算器');pin.setText('打开悬浮窗 ↗')
 notice=QPushButton('计算器在悬浮窗中 · 点击移回');host.addWidget(notice);notice.hide()
@@ -233,7 +281,7 @@ if '--test' in sys.argv:
   page=guide(c);routes(c)
   for k in board(c)+list(c['carryItems']):
    if k in units:assert colored(k) in page,k
- for level,lo,hi,allow in [(6,2,3,True),(7,2,3,True),(8,3,4,True),(9,4,5,True),(9,4,4,False),(10,5,5,True)]:
+ for level,lo,hi,allow in [(6,2,3,True),(7,2,3,True),(8,4,4,True),(9,4,5,True),(9,4,4,False),(10,5,5,True)]:
   for emblem in tiers:
    for _,_,_,team,_,_,carry,tank in solve(emblem,level,'','','',allow)[1]:
     if level==10:
@@ -244,7 +292,7 @@ if '--test' in sys.argv:
     assert all(lo<=units[k]['cost']<=hi for k in (carry,tank))
     assert any(units[k]['cost']==5 for k in team)==(level>=9 and allow)
  print('population checks passed');pop.setValue(7);adjust('主宰',1);adjust('摇滚恶魔',1);adjust('海之歌',1);calculate();pop.setValue(10);calculate();assert '副坦' in report.toPlainText();print(report.toPlainText()[:190]);adjust();back.click()
- stack.setCurrentIndex(1);openMini();app.processEvents();adjust(next(iter(tiers)),2);run.click();assert panel.currentIndex()==1;toggle();toggle();mini.close();assert panel.parent()==calc;print(len(tiers),len(comps));solve(next(iter(tiers)),8,'','','',True);print('OK')
+ stack.setCurrentIndex(1);openMini();app.processEvents();adjust(next(iter(tiers)),2);run.click();assert panel.currentIndex()==1;toggle();assert mini.height()<120 and mini.mask().boundingRect()==mini.rect();toggle();mini.close();assert panel.parent()==calc;print(len(tiers),len(comps));solve(next(iter(tiers)),8,'','','',True);print('OK')
 else:sys.exit(app.exec())
 
 

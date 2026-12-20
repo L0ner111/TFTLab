@@ -1,4 +1,5 @@
 import themes
+from rewards import install_rewards
 current=themes.Theme(themes.PRESETS[0])
 from PySide6.QtWidgets import *
 from PySide6.QtGui import *
@@ -179,7 +180,7 @@ def install(g):
         browser.document().setDefaultFont(app.font())
         browser.document().setDefaultStyleSheet('body {font-family: "Microsoft YaHei UI";font-size:15px;} p {line-height:145%;} h2 {font-size:21px;} h4 {font-size:15px;}')
     logo=label('');title.setText('TFTLab');title.setObjectName('brand');title.setStyleSheet('');brand=line(nav,logo);brandText=QVBoxLayout();brand.addLayout(brandText);brandText.addWidget(title);brandText.addWidget(label('云顶实验室','sub'));brand.addStretch();nav.addSpacing(30)
-    body=Canvas();shell.addWidget(body,1);bodybox=QVBoxLayout(body);bodybox.setContentsMargins(24,18,18,16);bodybox.setSpacing(16);heading=label('控制中心','h1');pin.setObjectName('action');line(bodybox,heading,1,pin);bodybox.addWidget(stack,1)
+    body=Canvas();shell.addWidget(body,1);bodybox=QVBoxLayout(body);bodybox.setContentsMargins(24,18,18,16);bodybox.setSpacing(16);heading=label('控制中心','h1');pin.setObjectName('action');line(bodybox,heading,1,install_rewards(w,tabs),pin);bodybox.addWidget(stack,1)
     labels=['阵容榜','纹章计算器','转阵指南','悬浮设置','数据与系统','主题设置','控制中心']
     for i in [6,0,1,2,3,4,5]:
         b=group.button(i)

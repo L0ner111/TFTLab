@@ -51,7 +51,24 @@ def routes(c):
   if len(seen)==3:break
  return '从 '+prose(c['name'])+' 转型 · 按共用棋子与装备推算，按一星购买，不抵卖卡。'+out
 
-thresholds={**tiers,'非主流':[2],'花式射手':[2],'迅击鼓手':[2],'编舞师':[2]}
+thresholds=dict(tiers)
+for key,title in [('edm','电子舞曲'),('gu-feng','国风'),('r-b','R&B'),('collab','合奏'),('encore','安可'),('trickshot','花式射手')]:
+ thresholds[title]=[int(level['min']) for level in trait_reference[key]['tiers']]
+team_buffs={'心之钢','大触打击乐','爵士乐','R&B','法师','护卫','编舞师','主唱','天才','迅击鼓手'}
+
+def stages(counts):
+ return {t:max((v for v in levels if counts[t]>=v),default=0) for t,levels in thresholds.items()}
+
+def synergy_score(counts,cores):
+ # 全队收益按首次激活计分，核心成员额外收益按实际跨档计分。
+ total=0
+ for trait in team_buffs | cores:
+  depth=sum(counts[trait]>=v for v in thresholds[trait])
+  if not depth:continue
+  if trait in team_buffs:total+=5
+  if trait in cores and trait!='爵士乐':total+=6*(depth-1)
+ return total
+
 def active(k,c):return [t for t in units[k]['traits'] if t in thresholds and c[t]>=min(thresholds[t])]
 def deputies(pool,c,t):
  high=[k for k in pool-{c,t} if units[k]['cost'] in (4,5)]
@@ -61,7 +78,7 @@ def secondary(team,c,t):
  counts=traits(team)
  return max(deputies(team,c,t),key=lambda pair:(sum(len(active(k,counts))*3+units[k]['cost'] for k in pair),pair))
 
-def solve(text,n,locks,bans,equip,five):
+def solve(text,n,locks,bans,equip,five,shop=None,previous=frozenset()):
  split=lambda t:[x for x in re.split('[，、, ]+',t.strip()) if x];em=Counter()
  for x in split(text):
   k,qty=re.fullmatch(r'([^×*\d]+)(?:[×*]?(\d+))?',x).groups();k=k.removesuffix('纹章');q=int(qty or 1)
@@ -73,8 +90,22 @@ def solve(text,n,locks,bans,equip,five):
   if any(ids.get(x) not in valid for x in split(t)):raise ValueError('名称不在资料库：'+t)
   return {ids[x] for x in split(t)}
  keep=parse(locks,units);pool-=parse(bans,units);gear=parse(equip,{i['id'] for i in d['items']})
- if n==6 and any(units[k]["cost"]>=4 for k in keep):raise ValueError("6 人口不能锁定四费或五费卡")
- if n in (7,8) and any(units[k]['cost']==5 for k in keep):raise ValueError('7、8 人口不能锁定五费卡，请移除或升至 9 人口')
+ if shop:
+  if shop not in units or units[shop]['cost'] not in (4,5):raise ValueError('请选择四费或五费英雄')
+  if shop in parse(bans,units):raise ValueError('商店英雄已禁用，请先修改禁用条件')
+  pool.add(shop)
+  keep.add(shop)
+ ones={k for k in pool if units[k]['cost']==1}
+ twos={k for k in pool if units[k]['cost']==2}
+ cheap=ones|twos
+ if n>=8:
+  limit=3 if n==8 else 2
+  if len(keep&ones)>1 or len(keep&twos)>2 or len(keep&cheap)>limit:
+   raise ValueError(f'{n} 人口保留超限，一费最多 1 张，二费最多 2 张，合计最多 {limit} 张')
+  if len(pool-cheap)+min(limit,min(1,len(ones))+min(2,len(twos)))<n:
+   raise ValueError('低费名额受限，请减少三费及以上英雄的禁用')
+ if n==6 and any(units[k]["cost"]>=4 for k in keep-{shop}):raise ValueError("6 人口不能锁定四费或五费卡")
+ if n in (7,8) and any(units[k]['cost']==5 for k in keep-{shop}):raise ValueError('7、8 人口不能锁定五费卡，请移除或升至 9 人口')
  if len(pool)<n:raise ValueError('可用英雄不足，请减少禁用')
  if n==10 and not five:raise ValueError('10 人口需要五费主C和主坦，请勾选允许五费卡')
  if not keep<=pool or len(keep)>n:raise ValueError('锁定与费用、禁用或人口冲突')
@@ -88,8 +119,6 @@ def solve(text,n,locks,bans,equip,five):
   best_cost=max(map(cost,pairs))
   pairs=[pair for pair in pairs if cost(pair)==best_cost]
  if n==10:
-  cheap={k for k in pool if units[k]['cost']<=2}
-  if len(cheap&keep)>2 or len(pool-cheap)<8:raise ValueError('10 人口一、二费合计最多两名，请调整保留或禁用')
   viable={(c,t):[(x,y) for x,y in deputies(pool,c,t) if len(keep|{c,t,x,y})<=10] for c,t in pairs}
   pairs=[pair for pair in pairs if viable[pair]]
   if not pairs:raise ValueError('无法同时安排五费主C、主坦及四至五费副C、副坦，请放宽保留或禁用')
@@ -99,7 +128,7 @@ def solve(text,n,locks,bans,equip,five):
  for base,forced in [(b,None) for b in [None]+comps]+[(None,k) for k in sorted(carries) if any(t in em for t in units[k]['traits']) and any(c==k for c,t in pairs)]:
   template=set(board(base)) if base else set();a=set(keep)
   def fit(k):
-   return (3*(k in template)+min(pref[k],3)+min(usage[k],5)*.4+units[k]['cost']*.5
+   return (4*(k in previous)+3*(k in template)+min(pref[k],3)+min(usage[k],5)*.4+units[k]['cost']*.5
            +2*sum(t in em for t in units[k]['traits'])+2*(k in keep))
   weights={k:fit(k) for k in eligible}
   def pair_score(pair):
@@ -110,6 +139,7 @@ def solve(text,n,locks,bans,equip,five):
    a.update(max(viable[carry,tank],key=lambda pair:(sum(fit(k) for k in pair),pair)))
   if n==9 and fives and not a&fives and len(a)<n:a.add(max(fives,key=lambda k:(fit(k),k)))
   core_traits=set(units[carry]['traits']).intersection(thresholds)
+  cores=core_traits.union(set(units[tank]['traits']).intersection(thresholds))
   while len(a)<n:
    counts=traits(a)+em
    def gain(k):return (6*(k in template)+sum(1+(t in em)*2+(counts[t]+1 in tiers.get(t,[]))*3 for t in units[k]['traits'])+min(pref[k],3)-units[k]['cost']*.25,k)
@@ -121,9 +151,18 @@ def solve(text,n,locks,bans,equip,five):
       if counts[trait]<min(levels):bonus+=14
       elif len(core_traits)<3 and counts[trait]<max(levels):
        bonus+=6+5*(counts[trait]+1 in levels)
-    return gain(k)[0]+bonus,k
+    for trait in units[k]['traits']:
+     levels=thresholds.get(trait,[])
+     if not levels:continue
+     if trait in team_buffs and counts[trait]+1==min(levels):bonus+=5
+     if trait in cores and trait!='爵士乐' and min(levels)<=counts[trait]<max(levels):
+      bonus+=2+5*(counts[trait]+1 in levels)
+    return gain(k)[0]+bonus+6*(k in previous),k
    candidates=pool-a
-   if n==10 and len(a&cheap)>=2:candidates-=cheap
+   if n>=8:
+    if a&ones:candidates-=ones
+    if len(a&twos)>=2:candidates-=twos
+    if len(a&cheap)>=limit:candidates-=cheap
    a.add(max(candidates,key=priority))
   counts=traits(a);slots=Counter();notes=[]
   for t,q in em.items():
@@ -135,6 +174,7 @@ def solve(text,n,locks,bans,equip,five):
    score-=18*len(core_traits.difference(covered))
    if len(core_traits)<3:
     score+=8*sum(counts[t]>=level for t in covered for level in thresholds[t] if level>min(thresholds[t]))
+  score+=synergy_score(counts,cores)+7*len(previous&a)
   res.append((score,power,-cost(a),a,notes,base,carry,tank))
  out=''
  for label,i in [('综合候选',0),('羁绊优先',1),('低费优先',2)]:
@@ -194,10 +234,23 @@ def recommended_items(hero,base,team):
  if unit['role']=='fighter':return ['bloodthirster','steraks','titans_resolve']
  return ['infinity_edge','last_whisper','giant_slayer']
 
-def calculate():
+shop_row=QHBoxLayout()
+rv.insertLayout(1,shop_row)
+shop_card=QComboBox()
+shop_card.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+shop_card.setMinimumContentsLength(6)
+shop_row.addWidget(shop_card,1)
+preview=QPushButton('试换')
+restore=QPushButton('原阵容')
+shop_row.addWidget(preview)
+shop_row.addWidget(restore)
+original_team=set()
+original_stages={}
+
+def calculate(shop=None):
  g,k,b=[e.text() for e in edits];n=pop.value();text=','.join(f'{t}×{q}' for t,q in selected.items() if q)
  try:
-  _,options=solve(text,n,k,b,g,five.isChecked());pages=[];seen=set();teams=[]
+  _,options=solve(text,n,k,b,g,five.isChecked(),shop,original_team if shop else set());pages=[];seen=set();teams=[]
   for _,_,_,a,notes,base,carry,tank in sorted(options,key=lambda x:-x[0]):
    if carry in seen or a in teams:continue
    seen.add(carry);teams.append(a);final=traits(a)
@@ -231,11 +284,30 @@ def calculate():
     if equipped[hero]:kit=[item for item in kit if item!='thiefs_gloves']
     equipment=skin.gear(kit) if kit else '装备位已由纹章占用' if not free else '保留剩余装备位'
     rows.append(f"<b>{title}　{colored(hero)} · {units[hero]['cost']}费</b><br>{equipment}")
-   pages.append(f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位与推荐装备','<br>'.join(rows))+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
+   current=stages(final)
+   buffs=join(sorted(t for t in team_buffs if current[t]))
+   changes=''
+   if shop:
+    delta=' · '.join(f'{t} {original_stages[t]}→{v}' for t,v in current.items() if v!=original_stages[t])
+    changes=section('对比原首选','换上 '+join(sorted(a-original_team))+'<br>换下 '+join(sorted(original_team-a))+'<br>羁绊档位 '+(delta or '无变化'))
+   elif not pages:
+    original_team.clear()
+    original_team.update(a)
+    original_stages.update(current)
+    shop_card.clear()
+    for hero in sorted(units,key=lambda h:(-units[h]['cost'],name(h))):
+     if units[hero]['cost'] in (4,5) and hero not in a:
+      shop_card.addItem(f"{units[hero]['cost']}费 {name(hero)}",hero)
+   pages.append(changes+f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位与推荐装备','<br>'.join(rows))+section('全队增益',buffs)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
    if len(pages)==3:break
   skin.show_report('<hr>'.join('<h3>'+('首选' if not i else f'备选 {i}')+'</h3>'+v for i,v in enumerate(pages)));report.verticalScrollBar().setValue(0);panel.setCurrentIndex(1)
- except (ValueError,AttributeError) as e:summary.setText(str(e))
-run.clicked.connect(calculate)
+  restore.setEnabled(bool(shop))
+ except (ValueError,AttributeError) as e:
+  if shop:QMessageBox.information(result,'无法试换',str(e))
+  else:summary.setText(str(e))
+run.clicked.connect(lambda:calculate())
+preview.clicked.connect(lambda:calculate(shop_card.currentData()))
+restore.clicked.connect(lambda:calculate())
 transfer=QTextBrowser();stack.addWidget(transfer);config=QWidget();stack.addWidget(config);opts=QFormLayout(config);opacity=QSpinBox();opacity.setRange(55,100);opacity.setValue(int(settings.value('opacity',96)));opts.addRow('悬浮窗不透明度 %',opacity);opts.addRow(QLabel('手动进入置顶资料窗，拖动标题栏移动。手动模拟，不读取游戏。'))
 mini=QWidget(None,Qt.Window|Qt.WindowStaysOnTopHint);mini.setWindowTitle('TFTLab · 随身攻略');ml=QVBoxLayout(mini);fold=QPushButton('收起');ml.addWidget(fold);tabs=QTabWidget();ml.addWidget(tabs);views=[QTextBrowser(),QTextBrowser()];tabs.addTab(views[0],'阵容');tabs.addTab(views[1],'转阵');mini.resize(480,610)
 def toggle():
@@ -284,6 +356,9 @@ if '--test' in sys.argv:
  for level,lo,hi,allow in [(6,2,3,True),(7,2,3,True),(8,4,4,True),(9,4,5,True),(9,4,4,False),(10,5,5,True)]:
   for emblem in tiers:
    for _,_,_,team,_,_,carry,tank in solve(emblem,level,'','','',allow)[1]:
+    if level>=8:
+     costs=Counter(units[k]['cost'] for k in team)
+     assert costs[1]<=1 and costs[2]<=2 and costs[1]+costs[2]<=(3 if level==8 else 2)
     if level==10:
      x,y=secondary(team,carry,tank)
      assert len({x,y,carry,tank})==4 and sum(units[k]['cost']<=2 for k in team)<=2

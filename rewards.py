@@ -1,3 +1,7 @@
+from functools import lru_cache
+from PySide6.QtCore import Qt, QRectF, QUrl
+from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen, QTextDocument
+
 from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QPushButton,
                                QSpinBox, QTextBrowser, QVBoxLayout, QWidget)
 
@@ -27,6 +31,90 @@ REWARDS = {
     1000: ['100 金 + 英雄复制器 ×8 + 光明装备 ×3 + 随机战略家装备',
            '同一五费卡 ×9 + 随机战略家装备 + 光明蓝霸符'],
 }
+
+
+PORTRAITS = dict(zip(('奇亚娜','艾克','亚索','永恩','真伤阿卡丽','努努和威朗普','蔚'),
+                     ('qiyana','ekko','yasuo','yone','akali','nunu','vi')))
+ART = {name: f'icons/s19/{key}.png' for name,key in PORTRAITS.items()}
+ART.update({
+    '真实伤害纹章':'icons/s19/emblems/emblem-true-damage.png',
+    '正义之手':'icons/hand_of_justice.png', '水银':'icons/quicksilver.png',
+    '斯特拉克的挑战护手':'icons/steraks.png', '无尽之刃':'icons/infinity_edge.png',
+    '夜之锋刃':'icons/edge_of_night.png', '蓝霸符':'icons/blue_buff.png',
+})
+SYMBOLS = {
+    '金':'$', '二费卡':'2', '三费卡':'3', '四费卡':'4', '五费卡':'5', '同一五费卡':'5★',
+    '装备重铸器':'↻', '重铸器':'↻',
+    '次级英雄复制器':'♙+', '英雄复制器':'♟+', '散件':'◆', '纹章':'✧', '成装':'⚔',
+    '金铲铲':'铲', '金锅锅':'锅', '金铲铲冠冕':'♛',
+    '神器锻造器':'锻', '成装锻造器':'锻', '装备':'⚔', '战略家装备':'♜',
+    '连指手套':'套', '飞升护符':'符',
+}
+
+@lru_cache(maxsize=100)
+def reward_icon(part):
+    name, _, amount = part.partition(' ×')
+    if name.endswith(' 金'):
+        amount, name = name.split()
+    key = name.removeprefix('随机').removeprefix('光明')
+    gold = name.startswith(('光明','金')) or '五费' in key
+    color = '#ffd670' if gold else {'二费卡':'#59daa0','三费卡':'#73baff',
+            '四费卡':'#cf94ff','神器锻造器':'#ff9662'}.get(key,'#abcced')
+    image = QImage(120,120,QImage.Format_ARGB32_Premultiplied)
+    image.fill(Qt.transparent)
+    with QPainter(image) as painter:
+        painter.scale(3,3)
+        painter.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+        painter.setBrush(QColor('#483821' if gold else '#243145'))
+        painter.setPen(QPen(QColor(color),2))
+        painter.drawRoundedRect(QRectF(2,2,34,34),6,6)
+        font = QFont('Microsoft YaHei UI')
+        font.setBold(True)
+        if key in ART:
+            painter.drawImage(QRectF(4,4,30,30),QImage(ART[key]))
+        elif key == '幸运装备宝箱':
+            painter.setBrush(QColor('#965116' if gold else '#37589b'))
+            painter.drawRoundedRect(QRectF(7,9,24,20),3,3)
+            painter.drawLine(7,17,31,17)
+            painter.drawLine(12,10,12,28)
+            painter.drawLine(26,10,26,28)
+            painter.setBrush(QColor(color))
+            painter.drawRoundedRect(QRectF(17,16,4,5),1,1)
+        elif key.endswith('拆卸器'):
+            painter.setPen(QPen(QColor(color),5,Qt.SolidLine,Qt.RoundCap))
+            painter.drawLine(11,10,11,20)
+            painter.drawLine(27,10,27,20)
+            painter.drawArc(QRectF(11,12,16,16),180*16,180*16)
+            painter.setPen(QPen(QColor('#ff7868'),5))
+            painter.drawLine(11,8,11,14)
+            painter.drawLine(27,8,27,14)
+        else:
+            symbol = SYMBOLS[key]
+            font.setPixelSize(17 if len(symbol)>1 else 21)
+            painter.setFont(font)
+            if key == '金':
+                painter.setBrush(QColor('#91621d'))
+                painter.drawEllipse(QRectF(6,5,25,25))
+            painter.drawText(QRectF(2,1,34,32),Qt.AlignCenter,symbol)
+        if amount:
+            painter.setPen(Qt.NoPen)
+            painter.setBrush(QColor('#100f15'))
+            painter.drawRoundedRect(QRectF(12,24,28,16),4,4)
+            painter.setPen(QColor('#fff3ce'))
+            font.setPixelSize(12)
+            painter.setFont(font)
+            painter.drawText(QRectF(12,23,28,16),Qt.AlignCenter,amount if key=='金' else '×'+amount)
+    return image
+
+
+def reward_row(document, option):
+    icons = []
+    for part in option.split(' + '):
+        url = QUrl('reward:' + part)
+        document.addResource(QTextDocument.ImageResource,url,reward_icon(part))
+        icons.append(f'<img src="{url.toString()}" title="{part}" width="38" height="38" valign="middle">')
+    strip = ' '.join(icons)
+    return f'<p style="margin:12px 0">{strip}<br><span style="font-size:13px">{option}</span></p>'
 
 
 class RewardPanel(QWidget):
@@ -67,7 +155,7 @@ class RewardPanel(QWidget):
             probability = format(100 / len(options), '.3g')
             mark = ' · 当前' if tier == current else ''
             html.append(f'<h3>{tier} 分{mark}　每组 {probability}%</h3>')
-            html.extend(f'<p>•　{option}</p>' for option in options)
+            html.extend(reward_row(self.details.document(), option) for option in options)
         html.append('<hr>每 4 回合可兑换一组奖励或继续累积。<br>S19 · 2026-12-16 · LoLCHESS / OP.GG')
         self.details.setHtml(''.join(html))
         self.details.verticalScrollBar().setValue(0)

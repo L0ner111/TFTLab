@@ -9,9 +9,12 @@ import json,sys,re
 from collections import Counter
 from PySide6.QtWidgets import *
 from PySide6.QtCore import Qt,QSettings
+from PySide6.QtGui import QPixmap
 from html import escape
 read=lambda p:json.load(open(p+'.json',encoding='utf8'))
-d=read('suyangwww'); snapshot=read('comps'); comps=snapshot['endgameComps']; units={x['id']:x for x in d['champions']}; names={x['id']:x['name'] for x in d['champions']+d['items']}; ids={v:k for k,v in names.items()};tiers={v['emblem']['name'].removesuffix('纹章'):[int(t['min']) for t in v['tiers']] for v in read('trait-reference').values() if v.get('emblem')}
+trait_reference=read('trait-reference')
+emblem_icons={v['emblem']['name'].removesuffix('纹章'): Path('icons/s19/emblems') / (Path(v['emblem']['image']).stem+'.png') for v in trait_reference.values() if v.get('emblem')}
+d=read('suyangwww'); snapshot=read('comps'); comps=snapshot['endgameComps']; units={x['id']:x for x in d['champions']}; names={x['id']:x['name'] for x in d['champions']+d['items']}; ids={v:k for k,v in names.items()};tiers={v['emblem']['name'].removesuffix('纹章'):[int(t['min']) for t in v['tiers']] for v in trait_reference.values() if v.get('emblem')}
 name=lambda k:names.get(k,k)
 join=lambda a:' · '.join(map(name,a)) or '—'
 board=lambda c:list(dict.fromkeys(x['id'] for x in c['boardLayout']))
@@ -150,7 +153,11 @@ def adjust(t=None,delta=0):
   n=selected[k];label.setText(str(n));minus.setEnabled(n>0);plus.setEnabled(n<30);tile.setProperty('chosen',bool(n));tile.style().unpolish(tile);tile.style().polish(tile);tile.update()
  summary.setText('已选 '+str(sum(selected.values()))+' 枚\u3000'+ '  '.join(f'{k}×{v}' for k,v in selected.items() if v));run.setEnabled(any(selected.values()));skin.sync()
 for i,t in enumerate(sorted(tiers)):
- tile=QFrame();tile.setObjectName('tile');v=QVBoxLayout(tile);v.setContentsMargins(6,6,6,6);v.addWidget(QLabel(t,alignment=Qt.AlignCenter));line=QHBoxLayout();v.addLayout(line);minus=QPushButton('−');plus=QPushButton('+');number=QLabel('0',alignment=Qt.AlignCenter)
+ tile=QFrame();tile.setObjectName('tile');v=QVBoxLayout(tile);v.setContentsMargins(6,6,6,6)
+ icon=QLabel(alignment=Qt.AlignCenter)
+ icon.setPixmap(QPixmap(str(emblem_icons[t])).scaled(40,40,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+ v.addWidget(icon)
+ v.addWidget(QLabel(t,alignment=Qt.AlignCenter));line=QHBoxLayout();v.addLayout(line);minus=QPushButton('−');plus=QPushButton('+');number=QLabel('0',alignment=Qt.AlignCenter)
  for button,direction in [(minus,-1),(plus,1)]:
   button.setFixedSize(30,28);button.clicked.connect(lambda _,t=t,d=direction:adjust(t,d))
  line.addWidget(minus);line.addWidget(number);line.addWidget(plus);tiles[t]=(tile,number,minus,plus);grid.addWidget(tile,i//6,i%6)
@@ -173,8 +180,9 @@ def calculate():
     return colored(k)+'：'+join(f'{final[t]} {t}' for t in on)+''.join(f'　{t} 差 {min(thresholds[t])-final[t]} 名' for t in missing)
    pretty=[]
    for note in notes:
+    icon_url=emblem_icons[note.split()[0]].resolve().as_uri()
     for k in sorted(a,key=lambda k:-len(name(k))):note=note.replace(name(k),colored(k))
-    pretty.append(note)
+    pretty.append(f'<img src="{icon_url}" width="22" height="22"> {note}')
    other=a-{carry,tank};sub=''
    if n==10:
     x,y=secondary(a,carry,tank);other-={x,y}

@@ -126,12 +126,12 @@ def glyph(i,size=20):
 def install(g):
     global state,tier,trait,sorter,page,fav,light,sync
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.0');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.1');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.1.0');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.1.1');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',w.close)]:
@@ -146,7 +146,7 @@ def install(g):
             b=button('',lambda _,i=i:stack.setCurrentIndex(i));b.setCheckable(True);group.addButton(b,i)
         if i==3:nav.addSpacing(18)
         b.setText('   '+labels[i]);b.setIconSize(QSize(19,19));nav.addWidget(b)
-    nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.0','sub'))
+    nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.1','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)
@@ -216,7 +216,7 @@ def install(g):
     rebuildPopular()
     em=card(tools);line(em,label('纹章计算器','h2'),1,button('全部纹章  ›',lambda:stack.setCurrentIndex(1),'star'));chips=line(em);quick=[]
     for t in list(tiers)[:5]:
-        b=button(t,lambda _,t=t:adjust(t,-1 if selected[t] else 1));b.setCheckable(True);quick.append((t,b));chips.addWidget(b)
+        b=button(t,lambda _,t=t:adjust(t,-1 if selected[t] else 1));b.setIcon(QIcon(str(emblem_icons[t])));b.setCheckable(True);quick.append((t,b));chips.addWidget(b)
     summaryHome=label('','sub');summaryHome.setWordWrap(True)
     def compute():
         if mini.isVisible():mini.close()

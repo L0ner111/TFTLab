@@ -9,7 +9,7 @@ import json,sys,re
 from collections import Counter
 from PySide6.QtWidgets import *
 from PySide6.QtCore import Qt,QSettings
-from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QPixmap,QFont
 from html import escape
 read=lambda p:json.load(open(p+'.json',encoding='utf8'))
 trait_reference=read('trait-reference')
@@ -180,7 +180,14 @@ def solve(text,n,locks,bans,equip,five,shop=None,previous=frozenset()):
  for label,i in [('综合候选',0),('羁绊优先',1),('低费优先',2)]:
   _,_,_,a,notes,b,carry,tank=max(res,key=lambda x:(x[i],x[0]));out+=section(label+'　'+str(cost(a))+' 金 · '+(b['name'] if b else '自由构筑'),join(sorted(a))+'<p>'+'<br>'.join(note for _,note in notes)+'</p>')
  return out,res
-app=QApplication([]);settings=QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
+app=QApplication([])
+app.setStyle('Fusion')
+ui_font=QFont('Microsoft YaHei UI')
+ui_font.setPixelSize(15)
+ui_font.setStyleStrategy(QFont.PreferAntialias | QFont.NoSubpixelAntialias)
+ui_font.setHintingPreference(QFont.PreferNoHinting)
+app.setFont(ui_font)
+settings=QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
 app.setStyleSheet('QWidget{background:#101722;color:#e3ecfa;font:14px Microsoft YaHei} QPushButton,QLineEdit,QComboBox,QSpinBox{background:#223248;padding:8px;border:1px solid #32455b;border-radius:7px} QPushButton:hover,QPushButton:checked{background:#205451;color:#91f6dd} QTextBrowser,QTableWidget{background:#151f2e;border:1px solid #263749;border-radius:10px;padding:8px;selection-background-color:#255453} QHeaderView::section{background:#192738;color:#99aec7;border:none;padding:7px} QSplitter::handle{width:12px} QScrollBar:vertical{width:9px;background:#151f2e} QScrollBar::handle:vertical{background:#405570;border-radius:4px}')
 stack=QStackedWidget();group=QButtonGroup(w)
 for i,t in enumerate(['阵容榜','纹章计算器','转阵指南','设置']):
@@ -236,7 +243,7 @@ def recommended_items(hero,base,team):
 
 shop_row=QHBoxLayout()
 rv.insertLayout(1,shop_row)
-shop_card=QComboBox()
+shop_card=skin.ModernComboBox()
 shop_card.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
 shop_card.setMinimumContentsLength(6)
 shop_row.addWidget(shop_card,1)

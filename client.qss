@@ -1,4 +1,4 @@
-QWidget{background:transparent;color:#f5f1eb;font:13px "Microsoft YaHei UI";outline:none}
+QWidget{background:transparent;color:#f5f1eb;font:15px "Microsoft YaHei UI";outline:none}
 #main{background:#171412} #rail,#status{background:#1d1816;border:1px solid #342d29}
 #rail QPushButton{text-align:left;padding:12px 14px;background:transparent;border:none;color:#b9ada0;font-size:14px}
 #rail QPushButton:hover,#row:hover,QPushButton:hover{background:#38302a;color:@accent}
@@ -16,12 +16,12 @@ QHeaderView::section{background:#302824;color:#b9ada0;border:0;padding:9px 2px;f
 QComboBox QAbstractItemView,QListView,QToolTip{background:#28211d;selection-background-color:#534436;color:#f5f1eb}
 QScrollBar:vertical{width:6px;background:transparent} QScrollBar::handle:vertical{background:#574b42;border-radius:3px;min-height:24px} QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0}
 QProgressBar,QSlider::groove:horizontal{background:#54473d;border:none;height:4px} QProgressBar::chunk,QSlider::sub-page:horizontal{background:@accent} QSlider::handle:horizontal{width:14px;margin:-5px 0;background:@accent;border-radius:7px}
-QTabWidget::pane{border:none} #float QWidget{font-size:12px} #float QPushButton,#float QSpinBox,#float QTabBar::tab{padding:5px 8px} #float QTextBrowser{padding:4px;border:0}
+QTabWidget::pane{border:none} #float QWidget{font-size:14px} #float QPushButton,#float QSpinBox,#float QTabBar::tab{padding:5px 8px} #float QTextBrowser{padding:4px;border:0}
 #chrome{background:#1d1816;border-bottom:1px solid #392f29} #caption{color:#c6b9a8;font-size:12px}
 #chrome QPushButton{border:none;border-radius:0;background:transparent;font:16px "Segoe UI";padding:0;color:#e7ded2}
 #chrome QPushButton:hover{background:#40372e} #chrome #closeWin:hover{background:#b64040;color:white}
-#row #compName{font:14px "Microsoft YaHei UI";color:#fffaf3} #row #rate{font:13px "Microsoft YaHei UI";color:#e0d6ca}
-QTextBrowser,#float QTextBrowser{font:14px "Microsoft YaHei UI";color:#fffaf3;background:#28211e}
+#row #compName{font:14px "Microsoft YaHei UI";color:#fffaf3} #row #rate{font:15px "Microsoft YaHei UI";color:#e0d6ca}
+QTextBrowser,#float QTextBrowser{font:15px "Microsoft YaHei UI";color:#fffaf3;background:#28211e}
 QTableWidget{selection-color:#fffaf3;padding:4px;font-size:14px} QTableWidget::item:selected{color:#fffaf3;background:#493c30}
 QHeaderView::section{padding:12px 2px} QSplitter::handle:horizontal{width:18px;background:transparent}
 #star{font-size:14px} QTableWidget #star{font:20px "Segoe UI Symbol"}
@@ -33,3 +33,13 @@ QScrollBar::handle:vertical:hover{background:@accent}
 QScrollBar::add-page:vertical,QScrollBar::sub-page:vertical,QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{background:transparent;border:none;height:0}
 #tile{border-radius:9px;border:1px solid #493e35;background:#29221e} #tile[chosen="true"]{border-color:@accent;background:#25@wash}
 #tile QPushButton{padding:2px;font-size:18px} #tile QPushButton:disabled{color:#857b73}
+
+QComboBox{padding:8px 34px 8px 12px;border-radius:9px;min-height:20px}
+QComboBox:hover{border-color:#8b7965;background:#302923}
+QComboBox:on,QComboBox:focus{border-color:@accent}
+QComboBox::drop-down{border:0;width:30px;background:transparent}
+QComboBox::down-arrow{image:none;width:0;height:0}
+QComboBox QAbstractItemView{background:#28211e;border:1px solid #665443;border-radius:9px;padding:6px;outline:0;selection-background-color:#534436;selection-color:#fffaf3}
+QComboBox QAbstractItemView::item{min-height:34px;padding:3px 10px;border-radius:5px}
+QComboBox QAbstractItemView::item:hover{background:#40352c}
+QComboBox QAbstractItemView::item:selected{background:#534436;color:#fffaf3}

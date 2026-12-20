@@ -5,12 +5,34 @@ from PySide6.QtGui import *
 from PySide6.QtCore import *
 from functools import lru_cache
 
+class ModernComboBox(QComboBox):
+    def __init__(self,parent=None):
+        super().__init__(parent)
+        self.setView(QListView())
+        self.setMaxVisibleItems(10)
+        self.setMinimumHeight(38)
+        self.view().setVerticalScrollMode(QAbstractItemView.ScrollPerPixel)
+        self.view().setTextElideMode(Qt.ElideRight)
+
+    def paintEvent(self,event):
+        super().paintEvent(event)
+        painter=QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(QPen(self.palette().color(QPalette.Text),1.6,Qt.SolidLine,Qt.RoundCap,Qt.RoundJoin))
+        x=self.width()-18
+        y=self.height()/2
+        path=QPainterPath()
+        path.moveTo(x-4,y-2)
+        path.lineTo(x,y+2)
+        path.lineTo(x+4,y-2)
+        painter.drawPath(path)
+
 @lru_cache(900)
 def badge(text,color=None,role='',width=0):
     if not width:
         from html import escape
         return f'<span style="color:{color or accent};font-weight:600">{escape(text)}</span>'
-    f=QFont('Microsoft YaHei UI');f.setPixelSize(12);fm=QFontMetrics(f)
+    f=QFont('Microsoft YaHei UI');f.setPixelSize(13);fm=QFontMetrics(f)
     w=width or fm.horizontalAdvance(text)+18;h=42 if width else 25
     im=QImage(w*2,h*2,QImage.Format_ARGB32_Premultiplied);im.fill(Qt.transparent)
     p=QPainter(im);p.scale(2,2);p.setRenderHint(QPainter.SmoothPixmapTransform);p.setRenderHint(QPainter.Antialiasing);p.setFont(f)
@@ -31,7 +53,7 @@ def badge(text,color=None,role='',width=0):
     data=QByteArray();buf=QBuffer(data);buf.open(QIODevice.WriteOnly);im.save(buf,'PNG')
     return f'<img valign="middle" width="{w}" height="{h}" src="data:image/png;base64,{bytes(data.toBase64()).decode()}"/>'
 def fm_font():
-    f=QFont('Microsoft YaHei UI');f.setPixelSize(12);return f
+    f=QFont('Microsoft YaHei UI');f.setPixelSize(13);return f
 class Scores(QStyledItemDelegate):
     def paint(self,p,o,i):
         if i.column()==5:return
@@ -97,7 +119,7 @@ def button(t,fn=None,kind=''):
     if fn:b.clicked.connect(fn)
     return b
 def combo(values):
-    b=QComboBox();b.addItems(values);return b
+    b=ModernComboBox();b.addItems(values);return b
 def line(parent,*items):
     h=QHBoxLayout();parent.addLayout(h);h.setSpacing(10)
     for x in items:
@@ -141,6 +163,9 @@ def install(g):
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',w.close)]:
         control=button(text,fn,'closeWin' if text=='×' else 'win');control.setFixedSize(46,34);strip.addWidget(control)
     shell=line(root);shell.setSpacing(0);side=QFrame();side.setObjectName('rail');side.setFixedWidth(214);shell.addWidget(side);nav=QVBoxLayout(side);nav.setContentsMargins(13,26,13,18);nav.setSpacing(6)
+    for browser in w.findChildren(QTextBrowser)+mini.findChildren(QTextBrowser):
+        browser.document().setDefaultFont(app.font())
+        browser.document().setDefaultStyleSheet('body {font-family: "Microsoft YaHei UI";font-size:15px;} p {line-height:145%;} h2 {font-size:21px;} h4 {font-size:15px;}')
     logo=label('');title.setText('TFTLab');title.setObjectName('brand');title.setStyleSheet('');brand=line(nav,logo);brandText=QVBoxLayout();brand.addLayout(brandText);brandText.addWidget(title);brandText.addWidget(label('云顶实验室','sub'));brand.addStretch();nav.addSpacing(30)
     body=Canvas();shell.addWidget(body,1);bodybox=QVBoxLayout(body);bodybox.setContentsMargins(24,18,18,16);bodybox.setSpacing(16);heading=label('控制中心','h1');pin.setObjectName('action');line(bodybox,heading,1,pin);bodybox.addWidget(stack,1)
     labels=['阵容榜','纹章计算器','转阵指南','悬浮设置','数据与系统','主题设置','控制中心']

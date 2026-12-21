@@ -220,12 +220,12 @@ def glyph(i,size=20):
 def install(g):
     global augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.3');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.4.1');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.1.3');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.1.4.1');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',None)]:
@@ -283,7 +283,7 @@ def install(g):
     close_button.clicked.connect(confirm_close)
     hide=button('隐藏到托盘',w.hide)
     hide.setEnabled(tray.isSystemTrayAvailable())
-    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.3','sub'))
+    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.4.1','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)
@@ -331,7 +331,7 @@ def install(g):
     size=choice('floatSize',['紧凑   390 × 490','标准   450 × 580','宽松   520 × 660']);position=choice('anchor',['记住位置','右上角','左上角']);top=choice('topMode',['始终置顶','普通窗口']);through=QCheckBox('启用穿透');opacity.setSuffix(' %');preview=button('打开预览',openMini,'action');setting(overlay,'实时预览','拖动标题移动，关闭后计算器回到主窗口',preview);setting(overlay,'悬浮窗不透明度','实时调整窗口整体透明度',opacity);setting(overlay,'窗口尺寸','选择适合游戏分辨率的尺寸',size);setting(overlay,'窗口位置','选择停靠位置或自由拖动',position);setting(overlay,'窗口层级','控制是否覆盖其他窗口',top);setting(overlay,'鼠标穿透','穿透时请回到此处关闭穿透',through)
     hot=choice('hotKey',['F8','F9','F10']);setting(overlay,'悬浮窗快捷键','客户端获得焦点时切换显示',hot);overlay.addStretch()
     import ready
-    ready.install(w,settings,tray,system,setting,button,ready_status)
+    ready.install(w,settings,tray,system,setting,ready_status)
     import updates
     updateBtn=button('立即更新',None,'action');rankBtn=button('更新数据');filters.addWidget(rankBtn)
     message=label('','sub');setting(system,'阵容数据更新','同步排行榜、站位、装备推荐及运营攻略',updateBtn)

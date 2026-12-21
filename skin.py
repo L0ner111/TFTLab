@@ -15,6 +15,26 @@ class ModernComboBox(QComboBox):
         self.view().setVerticalScrollMode(QAbstractItemView.ScrollPerPixel)
         self.view().setTextElideMode(Qt.ElideRight)
 
+    def showPopup(self):
+        # Qt hosts the list in a separate rectangular popup window.
+        popup=self.view().window()
+        if popup.windowType()==Qt.Popup:
+            popup.setAttribute(Qt.WA_TranslucentBackground)
+            popup.setWindowFlag(Qt.NoDropShadowWindowHint,True)
+            popup.setFrameShape(QFrame.NoFrame)
+            popup.installEventFilter(self)
+        super().showPopup()
+
+    def eventFilter(self,obj,event):
+        # Suppress the native menu panel behind the rounded list.
+        if event.type()==QEvent.Paint and obj is self.view().window() and obj.windowType()==Qt.Popup:
+            painter=QPainter(obj)
+            painter.setCompositionMode(QPainter.CompositionMode_Clear)
+            painter.fillRect(event.rect(),Qt.transparent)
+            painter.end()
+            return True
+        return super().eventFilter(obj,event)
+
     def paintEvent(self,event):
         super().paintEvent(event)
         painter=QPainter(self)
@@ -29,28 +49,60 @@ class ModernComboBox(QComboBox):
         painter.drawPath(path)
 
 @lru_cache(900)
-def badge(text,color=None,role='',width=0):
-    if not width:
-        from html import escape
-        return f'<span style="color:{color or accent};font-weight:600">{escape(text)}</span>'
-    f=QFont('Microsoft YaHei UI');f.setPixelSize(13);fm=QFontMetrics(f)
-    w=width or fm.horizontalAdvance(text)+18;h=42 if width else 25
-    im=QImage(w*2,h*2,QImage.Format_ARGB32_Premultiplied);im.fill(Qt.transparent)
-    p=QPainter(im);p.scale(2,2);p.setRenderHint(QPainter.SmoothPixmapTransform);p.setRenderHint(QPainter.Antialiasing);p.setFont(f)
-    color=color or accent
-    if width:
-        path=QPainterPath();path.addPolygon(QPolygonF([QPointF(x,y) for x,y in [(7,11),(28,1),(49,11),(49,31),(28,41),(7,31),(7,11)]]))
-        p.fillPath(path,QColor(current.tone('#352e28')));p.save();p.setClipPath(path)
-        pic=portrait(ids.get(text,''));
-        if not pic.isNull():p.drawPixmap(7,0,42,42,pic)
-        else:p.setPen(QColor('#f5f1eb'));p.drawText(QRect(7,0,42,42),Qt.AlignCenter,text[:3])
-        if role:
-            p.fillRect(7,24,42,15,QColor('#cc171412'));p.setPen(QColor('white'));p.drawText(QRect(7,24,42,15),Qt.AlignCenter,role)
-        p.restore();p.setPen(QPen(QColor(color if text else current.tone('#574a40')),1.5));p.drawPath(path)
-    else:
-        ink=QColor(color);ink.setAlpha(23);p.setBrush(ink);ink.setAlpha(115);p.setPen(ink);p.drawRoundedRect(1,1,w-2,h-2,5,5);p.setPen(QColor(color))
-        p.drawText(QRect(0,0,w,h),Qt.AlignCenter,text)
+def badge(text,color=None):
+    from html import escape
+    return f'<span style="color:{color or accent};font-weight:600">{escape(text)}</span>'
+
+@lru_cache(900)
+def board_cell(key,color,role,compact,dpr):
+    # Filter the artwork to physical pixels before QTextBrowser displays it.
+    w,h=(44,36) if compact else (56,44)
+    pw,ph=round(w*dpr),round(h*dpr)
+    im=QImage(pw*4,ph*4,QImage.Format_ARGB32_Premultiplied)
+    im.fill(Qt.transparent)
+    p=QPainter(im)
+    p.scale(im.width()/w,im.height()/h)
+    p.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+    cx,cy=w/2,h/2
+    left,right=cx-cy,cx+cy
+    path=QPainterPath()
+    path.addPolygon(QPolygonF([QPointF(x,y) for x,y in [
+        (cx,1),(right,cy/2),(right,cy*1.5),(cx,h-1),(left,cy*1.5),(left,cy/2)]]))
+    path.closeSubpath()
+    p.fillPath(path,QColor(current.tone('#352e28')))
+    if key:
+        pic=portrait(key)
+        p.save()
+        p.setClipPath(path)
+        if not pic.isNull():
+            side=min(pic.width(),pic.height())
+            src=QRectF((pic.width()-side)/2,(pic.height()-side)/2,side,side)
+            p.drawPixmap(QRectF(left,0,h,h),pic,src)
+        p.restore()
+    p.setPen(QPen(QColor(color if key else current.tone('#574a40')),1.6 if key else 1.2,Qt.SolidLine,Qt.RoundCap,Qt.RoundJoin))
+    p.drawPath(path)
     p.end()
+    im=im.scaled(pw,ph,Qt.IgnoreAspectRatio,Qt.SmoothTransformation)
+    # Paint labels last at native resolution, clear of the sloping edges.
+    if key and (role or pic.isNull()):
+        p=QPainter(im)
+        p.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
+        f=QFont('Microsoft YaHei UI')
+        f.setPixelSize(round((11 if compact else 13)*dpr))
+        f.setWeight(QFont.DemiBold)
+        p.setFont(f)
+        p.setPen(QColor('white'))
+        if pic.isNull():
+            p.drawText(QRect(0,0,pw,ph//2 if role else ph),Qt.AlignCenter,name(key)[:3])
+        if role:
+            bw=p.fontMetrics().horizontalAdvance(role)+round(5*dpr)
+            box=QRect((pw-bw)//2,ph//2,bw,round((14 if compact else 16)*dpr))
+            p.setPen(Qt.NoPen)
+            p.setBrush(QColor('#ed171412'))
+            p.drawRoundedRect(box,3*dpr,3*dpr)
+            p.setPen(QColor('white'))
+            p.drawText(box,Qt.AlignCenter,role)
+        p.end()
     data=QByteArray();buf=QBuffer(data);buf.open(QIODevice.WriteOnly);im.save(buf,'PNG')
     return f'<img valign="middle" width="{w}" height="{h}" src="data:image/png;base64,{bytes(data.toBase64()).decode()}"/>'
 def fm_font():
@@ -168,16 +220,17 @@ def glyph(i,size=20):
 def install(g):
     global augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.2');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.1.3');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.1.2');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.1.3');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
-    for text,fn in [('─',w.showMinimized),('□',maximize),('×',w.close)]:
+    for text,fn in [('─',w.showMinimized),('□',maximize),('×',None)]:
         control=button(text,fn,'closeWin' if text=='×' else 'win');control.setFixedSize(46,34);strip.addWidget(control)
+        if text=='×':close_button=control
     shell=line(root);shell.setSpacing(0);side=QFrame();side.setObjectName('rail');side.setFixedWidth(214);shell.addWidget(side);nav=QVBoxLayout(side);nav.setContentsMargins(13,26,13,18);nav.setSpacing(6)
     for browser in w.findChildren(QTextBrowser)+mini.findChildren(QTextBrowser):
         browser.document().setDefaultFont(app.font())
@@ -191,11 +244,50 @@ def install(g):
             b=button('',lambda _,i=i:stack.setCurrentIndex(i));b.setCheckable(True);group.addButton(b,i)
         if i==3:nav.addSpacing(8)
         b.setText('   '+labels[i]);b.setIconSize(QSize(19,19));nav.addWidget(b)
-    nav.addStretch();tray=QSystemTrayIcon(w);tray.activated.connect(lambda *_:(w.show(),w.raise_(),w.activateWindow()));hide=button('隐藏到托盘',w.hide);hide.setEnabled(tray.isSystemTrayAvailable());nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.2','sub'))
+    nav.addStretch()
+    tray=QSystemTrayIcon(w)
+    menu=QMenu(w)
+    tray.setContextMenu(menu)
+    def restore(page=None):
+        if page is not None:
+            stack.setCurrentIndex(page)
+        w.setWindowState(w.windowState() & ~Qt.WindowMinimized)
+        w.show();w.raise_();w.activateWindow()
+    def activate(reason):
+        if reason in (QSystemTrayIcon.Trigger,QSystemTrayIcon.DoubleClick):
+            restore()
+    tray.activated.connect(activate)
+    menu.addAction('显示主窗口',lambda:restore())
+    menu.addAction('打开悬浮窗',openMini)
+    menu.addSeparator()
+    for i in (3,4,5):
+        menu.addAction(labels[i],lambda checked=False,i=i:restore(i))
+    menu.addSeparator()
+    menu.addAction('退出程序',app.quit)
+    def confirm_close():
+        dialog=QMessageBox(w)
+        dialog.setOption(QMessageBox.DontUseNativeDialog)
+        dialog.setWindowTitle('TFTLab')
+        dialog.setText('关闭主窗口后，是否继续在后台运行？')
+        hide_button=dialog.addButton('最小化到托盘',QMessageBox.ActionRole)
+        hide_button.setEnabled(tray.isSystemTrayAvailable() and tray.isVisible())
+        quit_button=dialog.addButton('退出程序',QMessageBox.DestructiveRole)
+        cancel=dialog.addButton('取消',QMessageBox.RejectRole)
+        dialog.setEscapeButton(cancel)
+        dialog.setDefaultButton(hide_button if hide_button.isEnabled() else cancel)
+        dialog.exec()
+        if dialog.clickedButton()==hide_button:
+            w.hide()
+        elif dialog.clickedButton()==quit_button:
+            app.quit()
+    close_button.clicked.connect(confirm_close)
+    hide=button('隐藏到托盘',w.hide)
+    hide.setEnabled(tray.isSystemTrayAvailable())
+    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.1.3','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)
-    stampLabel=label('','sub');status=QFrame();status.setObjectName('status');root.addWidget(status);sb=QHBoxLayout(status);sb.setContentsMargins(18,6,18,6);indicator=label('','sub');line(sb,label('●  运行正常','good'),'     ●  本地数据已加载','     ○  检测未启用',indicator,1,stampLabel);sb.addWidget(QSizeGrip(w))
+    stampLabel=label('','sub');status=QFrame();status.setObjectName('status');root.addWidget(status);sb=QHBoxLayout(status);sb.setContentsMargins(18,6,18,6);ready_status=label('','sub');indicator=label('','sub');line(sb,label('●  运行正常','good'),'     ●  本地数据已加载',ready_status,indicator,1,stampLabel);sb.addWidget(QSizeGrip(w))
     col.setContentsMargins(0,0,0,0);col.setSpacing(14);sp.setHandleWidth(18);sp.setChildrenCollapsible(False);sp.setSizes([620,650]);search.setClearButtonEnabled(True);table.setColumnCount(6);table.setHorizontalHeaderLabels(['评级','阵容','胜率 %','前四 %','均排','收藏']);table.setItemDelegate(Scores(table));table.setIconSize(QSize(36,36));table.verticalHeader().setDefaultSectionSize(62);table.setFocusPolicy(Qt.NoFocus);table.setAlternatingRowColors(True)
     for j,z in [(0,53),(2,66),(3,66),(4,57),(5,48)]:table.setColumnWidth(j,z)
     sorter=QTabBar();[sorter.addTab(t) for t in ['综合榜','胜率榜','前四榜','热门榜']];col.insertWidget(0,sorter);filters=QHBoxLayout();col.insertLayout(1,filters);filters.addWidget(search,1);tier=combo(['全部评级','T0','T1','T2']);trait=combo(['全部羁绊']+sorted(traits(units)));filters.addWidget(tier);filters.addWidget(trait);page=QSpinBox();page.setMinimum(1);fav=button('☆  只看收藏');fav.setCheckable(True);line(col,fav,1,button('‹',page.stepDown),page,button('›',page.stepUp));page.valueChanged.connect(lambda:refresh(reset=False));fav.clicked.connect(refresh);sorter.currentChanged.connect(refresh);tier.currentIndexChanged.connect(refresh);trait.currentIndexChanged.connect(refresh)
@@ -238,6 +330,8 @@ def install(g):
         s=QSlider(Qt.Horizontal);s.setRange(a,b);s.setValue(int(settings.value(k,n)));s.valueChanged.connect(lambda v:settings.setValue(k,v));s.setFixedWidth(185);return s
     size=choice('floatSize',['紧凑   390 × 490','标准   450 × 580','宽松   520 × 660']);position=choice('anchor',['记住位置','右上角','左上角']);top=choice('topMode',['始终置顶','普通窗口']);through=QCheckBox('启用穿透');opacity.setSuffix(' %');preview=button('打开预览',openMini,'action');setting(overlay,'实时预览','拖动标题移动，关闭后计算器回到主窗口',preview);setting(overlay,'悬浮窗不透明度','实时调整窗口整体透明度',opacity);setting(overlay,'窗口尺寸','选择适合游戏分辨率的尺寸',size);setting(overlay,'窗口位置','选择停靠位置或自由拖动',position);setting(overlay,'窗口层级','控制是否覆盖其他窗口',top);setting(overlay,'鼠标穿透','穿透时请回到此处关闭穿透',through)
     hot=choice('hotKey',['F8','F9','F10']);setting(overlay,'悬浮窗快捷键','客户端获得焦点时切换显示',hot);overlay.addStretch()
+    import ready
+    ready.install(w,settings,tray,system,setting,button,ready_status)
     import updates
     updateBtn=button('立即更新',None,'action');rankBtn=button('更新数据');filters.addWidget(rankBtn)
     message=label('','sub');setting(system,'阵容数据更新','同步排行榜、站位、装备推荐及运营攻略',updateBtn)
@@ -326,7 +420,7 @@ def install(g):
         best=max(comps,key=score);missing=[k for k in board(best) if name(k) not in fields[0]];suggestion.setText(f"{best['name']}   ·   新购 {cost(missing)} 金   ·   适配 {score(best)/total:.0%}   ›" if score(best) else '未找到匹配条件，请输入完整名称')
     for e in inputs:e.textChanged.connect(recommend)
     suggestion.clicked.connect(lambda:browse(target=best) if best and '适配' in suggestion.text() else None)
-    keys=card(tools,'桌面快捷键');show=QCheckBox('显示悬浮窗');show.clicked.connect(lambda on:openMini() if on else mini.close());line(keys,show,1,'自动检测未接入',button('预览悬浮窗',openMini));line(keys,'悬浮窗快捷键',1,button('修改绑定  ›',lambda:stack.setCurrentIndex(3),'star'))
+    keys=card(tools,'桌面快捷键');show=QCheckBox('显示悬浮窗');show.clicked.connect(lambda on:openMini() if on else mini.close());line(keys,show,1,button('自动确认设置',lambda:stack.setCurrentIndex(4)),button('预览悬浮窗',openMini));line(keys,'悬浮窗快捷键',1,button('修改绑定  ›',lambda:stack.setCurrentIndex(3),'star'))
     notes=card(tools,'数据说明');dataNote=label('','sub');notes.addWidget(dataNote);notes.addWidget(label('热度按收录来源数估算。转阵成本按一星购入，不抵卖卡。','sub'));tools.addStretch();home.addStretch()
     def describe(data):
         when=data.get('_published')
@@ -397,7 +491,7 @@ def install(g):
         colors.setEnabled(not auto)
         accent=derived if auto else themes.PRESETS[colors.currentIndex()]
         current=themes.Theme(accent)
-        badge.cache_clear();logo.setPixmap(mark.pixmap(48,48));w.setWindowIcon(mark);tray.setIcon(w.windowIcon());tray.show()
+        badge.cache_clear();board_cell.cache_clear();logo.setPixmap(mark.pixmap(48,48));w.setWindowIcon(mark);tray.setIcon(w.windowIcon());tray.show()
         for i in range(9):group.button(i).setIcon(QIcon(glyph(i+1)))
         for l in w.findChildren(QLabel,'medal'):l.setPixmap(glyph(l.property('glyph'),25))
         css=QFile('client.qss');css.open(QIODevice.ReadOnly);app.setStyleSheet(current.render(bytes(css.readAll()).decode(),alpha.value()))

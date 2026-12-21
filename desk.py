@@ -24,13 +24,14 @@ def section(t,v):return f'<h4 style="margin-top:22px;margin-bottom:10px;color:{s
 import skin
 from lineup import ranked_comp, trait_counts, trait_labels, beach_variant
 from skin import badge
-def layout(c):
+def layout(c,compact=False):
+ dpr=(mini if compact else w).devicePixelRatioF()
  cells={(x['r'],x['c']):x for x in c['boardLayout']};rows=[]
  for i in range(4):
   row=[]
   for j in range(7):
    x=cells.get((i,j),{});k=x.get('id','');role={'carry':'主C','tank':'主坦'}.get(x.get('role'),'')
-   row.append(badge(name(k),palette.get(units.get(k,{}).get('cost'),'#353d48'),role,56))
+   row.append(skin.board_cell(k,palette.get(units.get(k,{}).get('cost'),'#353d48'),role,compact,dpr))
   rows.append(('&nbsp;'*6 if i%2 else '')+''.join(row))
  return '<p>'+'<br>'.join(rows)+'</p>'
 hero_names={name(k):k for k in units if name(k)}
@@ -50,18 +51,18 @@ def prepare_comps(data):
   rows.append(c)
  return rows
 
-def guide(c):
+def guide(c,compact=False):
  roles={x['id']:x.get('role') for x in c['boardLayout']}; lines=[];seen=Counter()
  for k,it in c['carryItems'].items():
   tank=roles.get(k)=='tank' or (roles.get(k)!='carry' and units.get(k,{}).get('role')=='tank');r='坦' if tank else 'C';seen[r]+=1;lines.append(('主' if seen[r]==1 else '副')+r+'　<b>'+colored(k)+'</b>　'+skin.gear(it))
  tags=dict(econ='经济',item='装备',combat='战力',reroll='刷新',emblem='纹章')
- return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+'　'.join(badge(label) for label in c['labels'])+('<p>'+c['variant']+'</p>' if c['variant'] else '')+section('01　站位  ·  上方为前排',layout(c)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
-def routes(c):
+ return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+'　'.join(badge(label) for label in c['labels'])+('<p>'+c['variant']+'</p>' if c['variant'] else '')+section('01　站位  ·  上方为前排',layout(c,compact)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
+def routes(c,compact=False):
  a=set(board(c));eq=lambda z:{i for v in z['carryItems'].values() for i in v};out='';seen=set()
  for b in sorted(comps,key=lambda z:-len(a&set(board(z)))*3-len(eq(c)&eq(z))):
   u=set(board(b));delta=traits(u);delta.subtract(traits(a))
   if not u-a or not a-u or frozenset(u) in seen:continue
-  seen.add(frozenset(u));out+=section(prose(b['name'])+'　/　新购约 '+str(cost(u-a))+' 金','保留　'+' · '.join(colored(k) for k in sorted(a&u))+'<br>换下　'+' · '.join(colored(k) for k in sorted(a-u))+'<br>加入　'+' · '.join(colored(k) for k in sorted(u-a))+'<br>可继承（需可拆）　'+join(sorted(eq(c)&eq(b)))+'<br>羁绊计数　'+' '.join(badge(f'{k} {v:+}', '#57ca97' if v>0 else '#ef7b83') for k,v in delta.items() if v)+layout(b))
+  seen.add(frozenset(u));out+=section(prose(b['name'])+'　/　新购约 '+str(cost(u-a))+' 金','保留　'+' · '.join(colored(k) for k in sorted(a&u))+'<br>换下　'+' · '.join(colored(k) for k in sorted(a-u))+'<br>加入　'+' · '.join(colored(k) for k in sorted(u-a))+'<br>可继承（需可拆）　'+join(sorted(eq(c)&eq(b)))+'<br>羁绊计数　'+' '.join(badge(f'{k} {v:+}', '#57ca97' if v>0 else '#ef7b83') for k,v in delta.items() if v)+layout(b,compact))
   if len(seen)==3:break
  return '从 '+prose(c['name'])+' 转型 · 按共用棋子与装备推算，按一星购买，不抵卖卡。'+out
 
@@ -413,7 +414,10 @@ def closeMini(event):
 mini.closeEvent=closeMini;notice.clicked.connect(mini.close);pin.clicked.connect(openMini)
 def select(i,*_):
  if i<0:return
- c=shown[i];settings.setValue('comp',c['id']);s=augment_tip(c)+guide(c);r=routes(c);detail.setHtml(s);transfer.setHtml(r);views[0].setHtml(s.replace('width="56" height="42"','width="43" height="33"'));views[1].setHtml(r.replace('width="56" height="42"','width="43" height="33"'));mini.setWindowTitle('TFTLab · '+c['name'])
+ c=shown[i];settings.setValue('comp',c['id'])
+ tip=augment_tip(c)
+ detail.setHtml(tip+guide(c));transfer.setHtml(routes(c))
+ views[0].setHtml(tip+guide(c,True));views[1].setHtml(routes(c,True));mini.setWindowTitle('TFTLab · '+c['name'])
 def fill(q=''):
  global shown
  shown=skin.ranked(comps,q,board,join);table.setRowCount(0);table.setRowCount(len(shown));idx=0

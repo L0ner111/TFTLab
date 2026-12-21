@@ -317,12 +317,12 @@ def glyph(i,size=20):
 def install(g):
     global augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync,scope
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.2.0');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.2.1');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.2.0');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.2.1');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',None)]:
@@ -380,7 +380,7 @@ def install(g):
     close_button.clicked.connect(confirm_close)
     hide=button('隐藏到托盘',w.hide)
     hide.setEnabled(tray.isSystemTrayAvailable())
-    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.2.0','sub'))
+    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.2.1','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)

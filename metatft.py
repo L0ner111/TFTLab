@@ -1,5 +1,6 @@
 """MetaTFT queue 1100. Static dictionaries are local; never mix explorer and cluster denominators."""
 import json, time, re
+import planner
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.request import urlopen
@@ -67,7 +68,8 @@ def parse(data):
         pace={'Fast 8':'速八','Fast 9':'速九','Standard':'常规','lvl 5':'5级','lvl 6':'6级','lvl 7':'7级'}.get(level,'—')
         trend=[(t['day'][:10],float(t['avg']),float(t['pick'])) for t in row['trends'] if t.get('avg') and t.get('pick') is not None and re.fullmatch(r'\d{4}-\d\d-\d\d',t['day'][:10])]
         pick=trend[-1][2] if trend else None
-        result.append(dict(id='mt_'+cid,name=title,required='',boardLayout=[{'id':h['id']} for h in team.values()],
+        code = planner.encode(['akali_td' if k == 'DA_Akali_TrueDamage19' else h['id'] for k,h in team.items()])
+        result.append(dict(memberCode=code,id='mt_'+cid,name=title,required='',boardLayout=[{'id':h['id']} for h in team.values()],
             counts=Counter(t for h in team.values() for t in h['traits']),carryItems=gear,builds=builds,pace=pace,
             avgPlace=round(avg,3),meta=dict(count=count,avg=avg,pick=pick),trend=trend,unitNames=list(names.values()),active=active,icons=[catalog[canon(k)][1] for k in keys]))
     if not result or not 0<data['updated']/1000<=time.time()+3600:

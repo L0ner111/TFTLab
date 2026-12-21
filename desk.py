@@ -82,6 +82,8 @@ def guide(c,compact=False):
  if c.get('meta'):
   members=[skin.inline_icon(icon,units[hero]['cost'])+prose(n) for icon,n,hero in zip(c['icons'],c['unitNames'],board(c))]
   roster='<p style="margin-top:0">'+'　'.join(members)+'</p>'
+  if c['memberCode']:
+   roster+='<a style="color:#cfab68" href="tftcode:members">复制阵容码</a>'
   active='　'.join(f'{k} · 第{v}档' for k,v in c['active'].items())
   builds='<br>'.join(f'{prose(n)}　{skin.gear(eq)}　均排 {avg:.2f} · {num:,} 次' for n,eq,num,avg in c['builds'])
   trend='<br>'.join(f'{day}　均排 {avg:.2f}　选取率 {pick:.2%}' for day,avg,pick in reversed(c['trend']))
@@ -479,12 +481,13 @@ def fill(q=''):
   detail.setPlainText((meta.unavailable(meta_data) or '没有符合当前版本和筛选条件的阵容')+'。可切换到「本地旧攻略」查阅旧攻略。')
   for browser in (transfer,*views):browser.clear()
 def copy_final_code(url):
- if url.toString()=='tftcode:final':
+ members=url.toString()=='tftcode:members'
+ if members or url.toString()=='tftcode:final':
   if 0<=table.currentRow()<len(shown):
-   code=shown[table.currentRow()].get('finalCode','')
+   code=shown[table.currentRow()].get('memberCode' if members else 'finalCode','')
    if code:
     app.clipboard().setText(code)
-    QToolTip.showText(w.mapToGlobal(w.rect().center()),'已复制本页最终阵容码',w)
+    QToolTip.showText(w.mapToGlobal(w.rect().center()),'已复制常见成员阵容码' if members else '已复制本页最终阵容码',w)
   return
  if url.scheme() in ('http','https'):QDesktopServices.openUrl(url)
 
@@ -498,6 +501,7 @@ if '--test-lineups' in sys.argv:
   assert set(c['carryItems'])<=set(board(c))<=units.keys()
   for compact in (False,True):
    html=guide(c,compact)
+   assert ('tftcode:members' in html)==bool(c['memberCode'])
    assert 'MetaTFT' in html and not any(k in html for k in ('前四率','胜率','精确站位','中期过渡'))
  for mode in range(3):
   skin.sorter.setCurrentIndex(mode)

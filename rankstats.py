@@ -15,47 +15,11 @@ from PySide6.QtWidgets import (QAbstractItemView, QGridLayout, QHBoxLayout, QHea
 from updates import save
 
 CATALOG = json.loads(Path('stats_catalog.json').read_text('utf8'))
-CACHE = Path('rank_stats_cache.json')
-COLUMNS = ['名称', '出场率', '平均排名', '前四率', '登顶率', '三星率', '三星排名']
+CACHE = Path('metatft_stats.json')
+COLUMNS = ['名称', '样本量', '平均排名', '前四率', '登顶率', '三星率', '三星排名']
 
 
-def validate(data):
-    if not re.fullmatch(r'19\.\d+[a-z]?', data['patch']) or data['totalEntries'] <= 0:
-        raise ValueError('版本或样本异常')
-    datetime.fromtimestamp(data['lastUpdated'])
-    if len(data['units']) < 70 or len(data['items']) < 70:
-        raise ValueError('数据不完整')
-    items = {row['itemId'] for row in data['items']}
-    if len(items) != len(data['items']) or not items.issubset(CATALOG):
-        raise ValueError('装备目录不兼容')
-    for key, row in data['units'].items():
-        if key not in CATALOG or not 0 <= row['starCount'] <= row['count'] or not 0 <= row['starPlace'] <= 8:
-            raise ValueError('弈子数据不兼容')
-        if not isinstance(row['topItems'], list) or not all(isinstance(item, str) and item in CATALOG for item in row['topItems']):
-            raise ValueError('装备数据异常')
-    for row in data['items']:
-        if not isinstance(row['topUsers'], list) or not all(
-            isinstance(pair, list) and len(pair) == 2 and isinstance(pair[0], str) and pair[0] in CATALOG
-            for pair in row['topUsers']
-        ):
-            raise ValueError('推荐数据异常')
-    for row in [*data['units'].values(), *data['items']]:
-        if row['count'] <= 0 or not 1 <= row['place'] <= 8 or not 0 <= row['won'] <= row['top4'] <= 100:
-            raise ValueError('统计异常')
-    return data
-
-
-def fetch_stats():
-    with urlopen('https://tactics.tools/zh/units', timeout=18) as response:
-        html = response.read(6_000_000).decode('utf8')
-    page = json.loads(html.split('id="__NEXT_DATA__" type="application/json">')[1].split('</script>')[0])['props']['pageProps']
-    if page['aperture']['rankGroup'] != 1 or page['aperture']['queue'] != 1100:
-        raise ValueError('段位或模式改变')
-    raw = page['statsData']
-    data = {key: raw[key] for key in ('units', 'items', 'totalEntries', 'lastUpdated')}
-    data['patch'] = re.search(r'Patch (19\.\d+[a-z]?)</title>', html)[1]
-    return validate(data)
-
+from metatft import explore as fetch_stats
 
 class StatsStore(QObject):
     received = Signal(object)
@@ -63,14 +27,11 @@ class StatsStore(QObject):
 
     def __init__(self, parent):
         super().__init__(parent)
-        initial = validate(json.loads(Path('rank_stats.json').read_text('utf8')))
-        self.versions = {initial['patch']: initial}
-        if CACHE.exists():
-            try:
-                for data in json.loads(CACHE.read_text('utf8')):
-                    self.merge(validate(data))
-            except (ValueError, KeyError, TypeError, OSError, OverflowError):
-                pass
+        self.versions={}
+        try:
+            data=json.loads(CACHE.read_text('utf8'))
+            if data['patch']=='S19' and all(data.get(k) for k in ('units','items','builds','lastUpdated','totalEntries')):self.merge(data)
+        except (ValueError,KeyError,TypeError,OSError):pass
         self.received.connect(self.finish)
         self.message = ''
         self.busy = False
@@ -101,24 +62,28 @@ class StatsStore(QObject):
         if data:
             self.merge(data)
             try:
-                save(CACHE, list(self.versions.values()))
+                save(CACHE, data)
                 self.message = '已同步'
             except OSError:
                 self.message = '已更新，缓存写入失败'
         else:
-            self.message = '更新失败，使用本地数据'
+            self.message = '同步失败，请稍后重试'
         self.changed.emit()
 
 
 @lru_cache(None)
 def icon(key):
-    return QIcon('icons/' + CATALOG[key][1] + '.png')
+    from skin import framed
+    _,path,group,_=CATALOG[key]
+    cost=int(group.split()[0]) if group.endswith(' 费') else None
+    return QIcon(framed('icons/'+path+'.png',cost))
 
 
 def display(column, value):
     if value is None:
         return '—'
-    suffix = {1: '/8', 3: '%', 4: '%', 5: '%'}.get(column, '')
+    if column==1:return f'{value:,}'
+    suffix = {3: '%', 4: '%', 5: '%'}.get(column, '')
     return f'{value:.2f}{suffix}'
 
 
@@ -143,7 +108,7 @@ class StatsPage(QWidget):
         groups = sorted({v[2] for v in CATALOG.values() if v[2].endswith(' 费')}) if heroes else ['普通装备','转职纹章','奥恩神器','光明装备','其他装备']
         self.category = ui.combo(['全部费用' if heroes else '装备类型', *groups])
         self.update_button = ui.button('更新数据', store.refresh)
-        ui.line(box, self.search, self.patch, '钻石及以上', self.category, self.update_button).setStretch(0, 1)
+        ui.line(box, self.search, self.patch, '排位 1100', self.category, ui.button("羁绊与段位",lambda:self.show_stats("overview")), self.update_button).setStretch(0, 1)
         self.toggle = ui.button('展开数据可视化  ▾', self.expand)
         self.toggle.setCheckable(True)
         self.metric_box = ui.combo(COLUMNS[1:7 if heroes else 5])
@@ -166,12 +131,13 @@ class StatsPage(QWidget):
         grid.setColumnStretch(1, 1)
         self.chart.hide()
         box.addWidget(self.chart)
-        headers = ['弈子' if heroes else '装备', *COLUMNS[1:7 if heroes else 5], '推荐装备' if heroes else '推荐弈子']
+        headers = ['弈子' if heroes else '装备', *COLUMNS[1:7 if heroes else 5], '热门三件套' if heroes else '组合常客']
         table = self.table = QTableWidget(0, len(headers))
+        if heroes:table.setItemDelegateForColumn(0,ui.HeroText(table))
         box.addWidget(table, 1)
         table.setHorizontalHeaderLabels(headers)
-        table.horizontalHeaderItem(1).setToolTip('每 8 名玩家中的平均出场次数')
-        table.horizontalHeaderItem(len(headers)-1).setToolTip('展示来源提供的最多 5 项推荐，— 表示暂无推荐')
+        table.horizontalHeaderItem(1).setToolTip('按接口返回的分组样本累加')
+        table.horizontalHeaderItem(len(headers)-1).setToolTip('按三件套样本数排序，点击查看组合')
         table.setIconSize(QSize(34, 34))
         table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         table.setSelectionBehavior(QAbstractItemView.SelectRows)
@@ -203,15 +169,26 @@ class StatsPage(QWidget):
         self.sync()
 
     def open_detail(self, row, column=0):
-        from statdetails import DetailDialog, DetailStore
-        if not hasattr(self.store, 'details'):
-            self.store.details = DetailStore(self.store)
-        if not 0 <= row < len(self.rows):
-            return
-        dialog = DetailDialog(self, self.rows[row][-1])
-        dialog.setAttribute(Qt.WA_DeleteOnClose)
-        dialog.open()
-        return dialog
+        if 0<=row<len(self.rows):return self.show_stats(self.rows[row][-1])
+
+    def show_stats(self,key):
+        from PySide6.QtWidgets import QDialog,QTextBrowser
+        from html import escape
+        if not self.store.versions:return
+        data=self.store.versions['S19']
+        dialog=QDialog(self);dialog.resize(740,540);dialog.setWindowTitle('MetaTFT · 排位 1100')
+        text=QTextBrowser();QVBoxLayout(dialog).addWidget(text)
+        if key=='overview':
+            lines=['段位样本数','　'.join(f'{escape(k)} {n:,}' for k,n in data['rank']),'羁绊 · 激活档位 / 样本 / 均排 / 前四率']
+            lines.extend(f'{k} · 第{s}档　{n:,}　{avg:.2f}　{four:.2f}%' for k,s,n,avg,four in sorted(data['traits'],key=lambda x:-x[2]))
+        else:
+            lines=[self.ui.prose(CATALOG[key][0]) if self.heroes else escape(CATALOG[key][0])]
+            lines[0]+=' · 热门三件套 / 样本 / 均排 / 前四率 / 登顶率'
+            for unit,ids,n,avg,four,win in data['builds']:
+                if key==unit or key in ids:
+                    lines.append(self.ui.prose(CATALOG[unit][0])+' · '+' · '.join(escape(CATALOG[i][0]) for i in ids)+f'　{n:,}　{avg:.2f}　{four:.2f}%　{win:.2f}%')
+            if len(lines)==1:lines.append('当前热门组合中没有相关记录')
+        text.setHtml('<br><br>'.join(lines));dialog.setAttribute(Qt.WA_DeleteOnClose);dialog.open();return dialog
 
     def sync(self):
         self.update_button.setEnabled(not self.store.busy)
@@ -247,11 +224,13 @@ class StatsPage(QWidget):
                 widget.setVisible(i < len(best))
             if i < len(best):
                 title, bar, value = widgets
-                title.setText(best[i][0])
+                title.setText(self.ui.prose(best[i][0]) if self.heroes else best[i][0])
                 bar.setValue(round(1000*best[i][column]/maximum))
                 value.setText(display(column, best[i][column]))
 
     def populate(self):
+        if not self.store.versions:
+            self.rows=[];self.summary.setText('请点击更新数据加载 MetaTFT 统计');return
         data = self.store.versions[self.patch.currentData()]
         entries = data['units'] if self.heroes else {r['itemId']:r for r in data['items']}
         terms = [q.strip().casefold() for q in re.split('[,，]', self.search.text()) if q.strip()]
@@ -264,7 +243,7 @@ class StatsPage(QWidget):
                 continue
             if terms and not any(q in (name+' '+aliases).casefold() for q in terms):
                 continue
-            values = [name, 8*r['count']/data['totalEntries'], r['place'], r['top4'], r['won']]
+            values = [name, r['count'], r['place'], r['top4'], r['won']]
             if self.heroes:
                 values.extend([100*r['starCount']/r['count'], r['starPlace'] if r['starCount'] else None])
             rows.append((*values, key))
@@ -273,7 +252,7 @@ class StatsPage(QWidget):
         self.rows = rows
         self.empty.setText('' if rows else '没有匹配结果，请调整搜索或筛选条件')
         updated = datetime.fromtimestamp(data['lastUpdated']).strftime('%m-%d %H:%M')
-        self.summary.setText(f"Tactics.tools  ·  {data['totalEntries']:,} 条排位记录  ·  更新于 {updated}  ·  显示 {len(rows)} / {len(entries)}")
+        self.summary.setText(f"MetaTFT  ·  {data['totalEntries']:,} 条排位记录  ·  同步于 {updated}  ·  显示 {len(rows)} / {len(entries)}")
         table = self.table
         table.horizontalHeader().setSortIndicator(self.column, Qt.DescendingOrder if self.descending else Qt.AscendingOrder)
         table.setUpdatesEnabled(False)
@@ -302,7 +281,7 @@ class StatsPage(QWidget):
                     continue
                 image = QLabel()
                 image.setPixmap(icon(pick).pixmap(32,32))
-                image.setToolTip(CATALOG[pick][0])
+                image.setToolTip(CATALOG[pick][0] if self.heroes else self.ui.prose(CATALOG[pick][0]))
                 layout.addWidget(image)
             if not layout.count():
                 layout.addWidget(QLabel('—'))

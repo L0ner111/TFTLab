@@ -344,20 +344,42 @@ class ScanEvents(QObject):
 
 class Gate:
     def __init__(self):
-        self.sent = self.absent = None
-        self.notified = False
-        self.failed = False
+        self.fast_until = 0
+        self.round = 1
+        self.reset()
+
+    def reset(self):
+        self.sent = None
+        self.notified = self.failed = self.suppressed = False
+        self.interrupt()
+
+    def interrupt(self):
+        # Losing focus is not evidence that the previous dialog closed.
+        self.missing = 0
+        self.last_missing = None
 
     def update(self, frame, now):
         if self.sent is not None:
-            if not frame.prompt and not frame.confirmed:
-                if self.absent is None:
-                    self.absent = now
-                if now-self.absent >= 2:
-                    if not self.notified: log.warning('弹窗消失，未观察到已接受状态，结果未知')
-                    self.__init__()
+            reason = None
+            if frame.button and not frame.confirmed and self.notified:
+                reason = '已接受后再次出现接受按钮'
+            elif not frame.prompt and not frame.confirmed:
+                if self.last_missing is None or now-self.last_missing > .75:
+                    self.interrupt()
+                self.last_missing = now
+                self.missing += 1
+                if self.missing >= 3:
+                    reason = '连续三帧未见弹窗'
             else:
-                self.absent = None
+                self.interrupt()
+            if reason:
+                log.info('第%d轮结束：%s，已观察到确认=%s，恢复检测',self.round,reason,self.notified)
+                self.fast_until = now+5
+                self.round += 1
+                self.reset()
+            elif frame.button and not self.suppressed:
+                log.info('第%d轮仍有接受按钮，未检测到新一轮，避免重复点击',self.round)
+                self.suppressed = True
             if self.sent is not None:
                 if self.failed: return '输入失败，本次请手动接受', None
                 if frame.confirmed and not self.notified:
@@ -397,21 +419,26 @@ def click(hwnd,bounds,point):
     if not safe():
         log.warning('跳过点击：前台、遮挡、窗口尺寸或按键状态不满足条件')
         return False
-    pos=wt.POINT()
-    if not user.SetCursorPos(x,y):
-        log.error('定位鼠标失败 WinError=%d',ct.GetLastError())
-        raise PermissionError()
-    if not safe() or not user.GetCursorPos(ct.byref(pos)) or (pos.x,pos.y)!=(x,y):
-        log.warning('取消点击：移动鼠标后目标位置或窗口变化')
+    # Send the move and both button events together so physical motion cannot
+    # land between them. Absolute coordinates span the entire virtual desktop.
+    left,top,width,height=(user.GetSystemMetrics(i) for i in (76,77,78,79))
+    if not (left<=x<left+width and top<=y<top+height): return False
+    clip=wt.RECT()
+    if not user.GetClipCursor(ct.byref(clip)) or not (clip.left<=x<clip.right and clip.top<=y<clip.bottom):
+        log.warning('鼠标活动范围不包含目标，等待下一帧')
         return False
-    events=(Input*2)(Input(0,MouseInput(flags=2)),Input(0,MouseInput(flags=4)))
+    dx=((x-left)*65536+32768)//width
+    dy=((y-top)*65536+32768)//height
+    move=MouseInput(dx=dx,dy=dy,flags=0x8000|0x4000|1)
+    events=(Input*3)(Input(0,move),Input(0,MouseInput(flags=2)),Input(0,MouseInput(flags=4)))
+    if not safe(): return False
     ct.windll.kernel32.SetLastError(0)
-    count=user.SendInput(2,events,ct.sizeof(Input))
+    count=user.SendInput(3,events,ct.sizeof(Input))
     err=ct.GetLastError()
-    log.info('TFT 前台点击 屏幕坐标=(%d,%d) SendInput=%d/2 WinError=%d',x,y,count,err)
-    if count==1:
-        user.SendInput(1,ct.byref(events[1]),ct.sizeof(Input))
-    if count!=2: raise PermissionError()
+    log.info('TFT 前台点击 屏幕坐标=(%d,%d) SendInput=%d/3 WinError=%d',x,y,count,err)
+    if count==2:
+        user.SendInput(1,ct.byref(events[2]),ct.sizeof(Input))
+    if count!=3: raise PermissionError()
     return True
 
 
@@ -637,6 +664,11 @@ def install(window, settings, tray, page, setting, indicator):
             if token!=generation or now-start>1.5 or client()!=hwnd or geometry(hwnd)!=bounds:
                 log.warning('%s 丢弃结果 耗时=%dms 过期=%s 窗口变化=%s',tag,round((now-start)*1000),now-start>1.5,client()!=hwnd or geometry(hwnd)!=bounds)
                 return
+            if user.GetForegroundWindow()!=hwnd:
+                gate.interrupt()
+                last=hwnd,bounds,False
+                log.info('%s 识别期间切到后台，忽略该帧',tag)
+                timer.setInterval(100); return
             try:
                 frame = future.result()
                 if frame is None:
@@ -653,7 +685,7 @@ def install(window, settings, tray, page, setting, indicator):
             text, action = gate.update(frame,now)
             if action=='notify': log.info('%s 识别到已接受状态',tag)
             if action=='click':
-                log.info('%s 尝试点击 客户区坐标=(%d,%d) 帧龄=%dms',tag,round(frame.button[0]*bounds[2]),round(frame.button[1]*bounds[3]),round((now-start)*1000))
+                log.info('%s 第%d轮 尝试点击 客户区坐标=(%d,%d) 帧龄=%dms',tag,gate.round,round(frame.button[0]*bounds[2]),round(frame.button[1]*bounds[3]),round((now-start)*1000))
                 try:
                     sent = now-start<.8 and click(hwnd,bounds,frame.button)
                 except PermissionError:
@@ -673,7 +705,8 @@ def install(window, settings, tray, page, setting, indicator):
             if gate.sent is not None and not gate.failed and not gate.notified and now-gate.sent>=2:
                 text='已发送点击，未检测到已接受状态'
             display(text)
-            timer.setInterval(180 if frame.prompt else 450)
+            fast = gate.sent is not None and now-gate.sent < 5 or now < gate.fast_until
+            timer.setInterval(150 if fast else 180 if frame.prompt else 450)
             return
         hwnd = client()
         if hwnd and not is_tft(hwnd): hwnd=None
@@ -688,6 +721,7 @@ def install(window, settings, tray, page, setting, indicator):
             popup_at=time.monotonic()
         if last!=(hwnd,bounds,foreground): log.info('窗口 %s 客户区=%s 前台=%s 首帧延迟=%dms','TFT' if hwnd and is_tft(hwnd) else 'LOL' if hwnd else '无',bounds,foreground,delay.value())
         last=hwnd,bounds,foreground
+        if not foreground: gate.interrupt()
         # Check before waiting for a minimized client, not just when a match appears.
         target=tft_elevated(hwnd) if hwnd else None
         mismatch=bool(hwnd and target is True and own is False)
@@ -719,6 +753,7 @@ def install(window, settings, tray, page, setting, indicator):
                 display(f'等待首次截图 {int(remaining+0.999)} ms')
                 timer.setInterval(min(50,int(remaining)+1)); return
             popup_at=None
+            gate.fast_until=time.monotonic()+3
         seq+=1
         tag=f'自动#{seq}'
         start=time.monotonic()

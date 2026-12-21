@@ -1,10 +1,10 @@
 ﻿[Setup]
 AppId=TFTLab.Desktop
 AppName=TFTLab 云顶实验室
-AppVersion=0.1.4.1
+AppVersion=0.2.0
 AppPublisher=L0ner111
 AppPublisherURL=https://github.com/L0ner111/TFTLab
-VersionInfoVersion=0.1.4.1
+VersionInfoVersion=0.2.0.0
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\TFTLab.exe
 DefaultDirName={localappdata}\Programs\TFTLab
@@ -12,7 +12,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 DisableProgramGroupPage=yes
 OutputDir=release
-OutputBaseFilename=TFTLab-Setup-v0.1.4.1-x64
+OutputBaseFilename=TFTLab-Setup-v0.2.0-x64
 Compression=lzma2/fast
 SolidCompression=yes
 AppMutex=TFTLabRunning010
@@ -27,6 +27,8 @@ Type: files; Name: "{app}\ready-plugin.js"
 Name: "{userdesktop}\TFTLab"; Filename: "{app}\TFTLab.exe"; WorkingDir: "{app}"
 Name: "{userprograms}\TFTLab"; Filename: "{app}\TFTLab.exe"; WorkingDir: "{app}"
 [UninstallDelete]
+Type: files; Name: "{app}\metatft_comps.json"
+Type: files; Name: "{app}\metatft_stats.json"
 Type: files; Name: "{app}\rank_details_cache.json"
 Type: files; Name: "{app}\rank_stats_cache.json"
 Type: files; Name: "{app}\comps.previous.json"

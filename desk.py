@@ -9,7 +9,7 @@ import json,sys,re
 from collections import Counter
 from PySide6.QtWidgets import *
 from PySide6.QtCore import Qt,QSettings
-from PySide6.QtGui import QPixmap,QFont
+from PySide6.QtGui import QPixmap,QFont,QDesktopServices
 from html import escape
 read=lambda p:json.load(open(p+'.json',encoding='utf8'))
 trait_reference=read('trait-reference')
@@ -22,41 +22,85 @@ cost=lambda a:sum(units.get(x,{}).get('cost',0) for x in a)
 traits=lambda a:Counter(t for x in a for t in units.get(x,{}).get('traits',[]))
 def section(t,v):return f'<h4 style="margin-top:22px;margin-bottom:10px;color:{skin.accent}">{t}</h4>{v or "暂缺"}'
 import skin
-from lineup import ranked_comp, trait_counts, trait_labels, beach_variant
+import metatft as meta
+from stages import prepare_lineup
 from skin import badge
 def layout(c,compact=False):
+ if c.get("meta"):return ""
  dpr=(mini if compact else w).devicePixelRatioF()
  cells={(x['r'],x['c']):x for x in c['boardLayout']};rows=[]
  for i in range(4):
   row=[]
   for j in range(7):
    x=cells.get((i,j),{});k=x.get('id','');role={'carry':'主C','tank':'主坦'}.get(x.get('role'),'')
+   if compact:
+    rows.append((k,palette.get(units.get(k,{}).get('cost'),'#353d48'),role))
+    continue
    row.append(skin.board_cell(k,palette.get(units.get(k,{}).get('cost'),'#353d48'),role,compact,dpr))
+  if compact:continue
   rows.append(('&nbsp;'*6 if i%2 else '')+''.join(row))
+ if compact:
+  views[0].boardSource=skin.overlay_board(rows)
+  return '<p><img src="tft:board" width="1" height="1"></p>'
  return '<p>'+'<br>'.join(rows)+'</p>'
 hero_names={name(k):k for k in units if name(k)}
 hero_pattern=re.compile('|'.join(map(re.escape,sorted(hero_names,key=len,reverse=True))))
 def prose(text):
  return hero_pattern.sub(lambda m:colored(hero_names[m.group()]),escape(text or ''))
 emblems={item['id']:item['name'].removesuffix('纹章') for item in d['items'] if item.get('kind')=='emblem'}
+source_titles={source['id']:source.get('label',source['id']) for source in snapshot.get('sources',[])}
 
 def prepare_comps(data):
- rows=[]
- for original in data['endgameComps']:
-  c=ranked_comp(original,names)
-  counts,holders,unknown=trait_counts(c,units,emblems)
-  c['counts']=counts
-  c['labels']=trait_labels(counts,holders,unknown,thresholds,c['keyTraits'])
-  c['variant']=beach_variant(c,counts,units)
-  rows.append(c)
- return rows
+ return [prepare_lineup(original,data,names,units,emblems,thresholds) for original in data['endgameComps']]
+
+def stage_guide(c):
+ phase=c['stage']; final=board(c)
+ final_title=f"01　最终成型 · {len(final)} 人口" if phase['reviewed'] else '01　来源站位 · 阶段待复核'
+ final_title+= ' · 建议补位' if phase['suggested'] else ''
+ mid=prose(phase['midNote'])+'<br>'+' · '.join(colored(k) for k in phase['mid'])
+ if phase['mid']:mid=f"{len(phase['mid'])} 人口示例　"+mid
+ if phase['stable']:
+  mid+='<p>原收录核心 / 稳血名单 · '+str(len(phase['stable']))+' 人<br>'+' · '.join(colored(k) for k in phase['stable'])+'</p>'
+ mid+='<p>'+prose(phase['handoff'])+'</p>'
+ if phase['mid']:
+  kept=[k for k in phase['mid'] if k in final]; removed=[k for k in phase['mid'] if k not in final]; added=[k for k in final if k not in phase['mid']]
+  for label,team in [('保留',kept),('逐步换下',removed),('逐步补入',added)]:
+   if team:mid+='<br>'+label+'　'+' · '.join(colored(k) for k in team)
+ if phase.get('unlockTeam'):
+  unlock=phase['unlockTeam'];mid+='<p><b>史密奇解锁回合 · 9 人口</b><br>'+prose(unlock['note'])
+  if unlock['team']:mid+='<br>'+' · '.join(colored(k) for k in unlock['team'])+'<br>可激活　'+prose(' · '.join(unlock['traits']))
+  mid+='</p>'
+ conditions='<br>'.join(colored(k)+'　'+prose(t) for k,t in phase['conditions'])
+ code=escape(c.get('finalCode',''))
+ code_html=('<a style="color:#cfab68" href="tftcode:final">复制本页最终阵容码</a><p><code>'+code+'</code></p>只包含本页最终名单，不含站位、装备、星级，也不会自动完成弈子解锁。') if code else ''
+ if c.get('codeNote'):code_html+='<p>'+prose(c['codeNote'])+'</p>'
+ if c.get('codeRemoved') or c.get('codeAdded'):
+  code_html+='来源码移除　'+join(['akali' if k=='akali_td' else k for k in c.get('codeRemoved',[])])+'<br>当前加入　'+join(['akali' if k=='akali_td' else k for k in c.get('codeAdded',[])])
+ return final_title,section('02　中期过渡与换人',mid)+section('03　过渡与终盘解锁条件',conditions or '本套无额外任务解锁条件。')+section('04　最终阵容码',code_html)
 
 def guide(c,compact=False):
+ if c.get('meta'):
+  members=[skin.inline_icon(icon,units[hero]['cost'])+prose(n) for icon,n,hero in zip(c['icons'],c['unitNames'],board(c))]
+  roster='<p style="margin-top:0">'+'　'.join(members)+'</p>'
+  active='　'.join(f'{k} · 第{v}档' for k,v in c['active'].items())
+  builds='<br>'.join(f'{prose(n)}　{skin.gear(eq)}　均排 {avg:.2f} · {num:,} 次' for n,eq,num,avg in c['builds'])
+  trend='<br>'.join(f'{day}　均排 {avg:.2f}　选取率 {pick:.2%}' for day,avg,pick in reversed(c['trend']))
+  return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+section('常见成员 · 非固定终盘',roster)+(section('常见羁绊',active) if active else '')+(section('阵容内常见三件套',builds) if builds else '')+(section('每日趋势',trend) if trend else '')+section('数据来源','MetaTFT · 排位 1100 · 阵容聚类 '+c['id'][3:])
  roles={x['id']:x.get('role') for x in c['boardLayout']}; lines=[];seen=Counter()
  for k,it in c['carryItems'].items():
   tank=roles.get(k)=='tank' or (roles.get(k)!='carry' and units.get(k,{}).get('role')=='tank');r='坦' if tank else 'C';seen[r]+=1;lines.append(('主' if seen[r]==1 else '副')+r+'　<b>'+colored(k)+'</b>　'+skin.gear(it))
  tags=dict(econ='经济',item='装备',combat='战力',reroll='刷新',emblem='纹章')
- return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<br>'+prose(c['playstyle'])+'　 /　'+'　'.join(badge(label) for label in c['labels'])+('<p>'+c['variant']+'</p>' if c['variant'] else '')+section('01　站位  ·  上方为前排',layout(c,compact)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+section('02　核心装备  ·  主副按装备顺序与定位推断','<br>'.join(lines))+section('03　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('04　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源',c['source'])
+ final_title,phase_html=stage_guide(c)
+ source_links=[]
+ for key,entry in c.get('sourceRanks',{}).items():
+  url=entry.get('url')
+  if url:
+   title=escape(source_titles.get(key,key))
+   source_links.append(f'<a style="color:#cfab68" href="{escape(url, quote=True)}">{title} · 打开原文</a>')
+ source_names='、'.join(escape(source_titles.get(key,key)) for key in c.get('sourceRanks',{}))
+ source_html='<br>'.join(source_links) if source_links else '未记录可核对的原文网址：'+(source_names or escape(c.get('source','未注明')))
+ return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+'<p><b>'+prose(c['stage']['statsNote'])+'</b></p>'+prose(c['playstyle'])+'　 /　'+'　'.join(badge(label) for label in c['labels'])+('<p>'+c['variant']+'</p>' if c['variant'] else '')+section(final_title,prose(c['stage']['finalNote'])+('　<a style="color:#cfab68" href="tftcode:final">复制最终阵容码</a>' if c['finalCode'] else '')+layout(c,compact)+' · '.join(colored(k) for k in board(c))+'<p>'+prose(c.get('positionTip','')))+phase_html+section('05　核心装备 · 主副按装备顺序与定位推断','<br>'.join(lines))+section('06　开局条件',prose(c.get('earlyTip','')))+section('强化方向',join(tags.get(x,x) for x in c['augmentTags']))+section('07　运营节奏',prose(' → '.join(c['levelTimeline']))+'<p>'+prose(c.get('unlockTip',''))+'</p>'+prose(c.get('warning','')))+section('来源网址（可点击核对）',source_html)
+
 def routes(c,compact=False):
  a=set(board(c));eq=lambda z:{i for v in z['carryItems'].values() for i in v};out='';seen=set()
  for b in sorted(comps,key=lambda z:-len(a&set(board(z)))*3-len(eq(c)&eq(z))):
@@ -69,7 +113,10 @@ def routes(c,compact=False):
 thresholds=dict(tiers)
 for key,title in [('edm','电子舞曲'),('gu-feng','国风'),('r-b','R&B'),('collab','合奏'),('encore','安可'),('trickshot','花式射手')]:
  thresholds[title]=[int(level['min']) for level in trait_reference[key]['tiers']]
-comps=prepare_comps(snapshot)
+meta_data=meta.load()
+current,archive_comps=meta.classify(prepare_comps(snapshot),meta_data)
+comps=[c for c in current if not c['required']]
+conditional_comps=[c for c in current if c['required']]
 team_buffs={'心之钢','大触打击乐','爵士乐','R&B','法师','护卫','编舞师','主唱','天才','迅击鼓手'}
 
 hero_augments={
@@ -261,12 +308,12 @@ ui_font.setPixelSize(15)
 ui_font.setStyleStrategy(QFont.PreferAntialias | QFont.NoSubpixelAntialias)
 ui_font.setHintingPreference(QFont.PreferNoHinting)
 app.setFont(ui_font)
-settings=QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
+settings=QSettings(str(Path('build/test-settings.ini').resolve()),QSettings.IniFormat) if {'--test','--preview','--test-lineups'}.intersection(sys.argv) else QSettings('TFTLab','Desk');w=QWidget();w.setWindowTitle('TFTLab   /   S19');w.resize(1160,780);root=QVBoxLayout(w);root.setContentsMargins(20,16,20,18);bar=QHBoxLayout();root.addLayout(bar);title=QLabel('TFTLab   /   S19');title.setStyleSheet('font:bold 21px Microsoft YaHei;color:#86e2cd');bar.addWidget(title);bar.addStretch()
 app.setStyleSheet('QWidget{background:#101722;color:#e3ecfa;font:14px Microsoft YaHei} QPushButton,QLineEdit,QComboBox,QSpinBox{background:#223248;padding:8px;border:1px solid #32455b;border-radius:7px} QPushButton:hover,QPushButton:checked{background:#205451;color:#91f6dd} QTextBrowser,QTableWidget{background:#151f2e;border:1px solid #263749;border-radius:10px;padding:8px;selection-background-color:#255453} QHeaderView::section{background:#192738;color:#99aec7;border:none;padding:7px} QSplitter::handle{width:12px} QScrollBar:vertical{width:9px;background:#151f2e} QScrollBar::handle:vertical{background:#405570;border-radius:4px}')
 stack=QStackedWidget();group=QButtonGroup(w)
 for i,t in enumerate(['阵容榜','纹章计算器','转阵指南','设置']):
  b=QPushButton(t);b.setCheckable(True);bar.addWidget(b);group.addButton(b,i);b.clicked.connect(lambda _,i=i:stack.setCurrentIndex(i))
-group.button(0).setChecked(True);root.addWidget(stack);sp=QSplitter();stack.addWidget(sp);left=QWidget();col=QVBoxLayout(left);sp.addWidget(left);search=QLineEdit();search.setPlaceholderText('搜索阵容、英雄或羁绊');col.addWidget(search);table=QTableWidget(0,5);col.addWidget(table);table.setHorizontalHeaderLabels(['评级','阵容','吃鸡%','前四%','均排']);table.horizontalHeader().setSectionResizeMode(1,QHeaderView.Stretch);table.verticalHeader().hide();table.setShowGrid(False);table.setSelectionBehavior(QAbstractItemView.SelectRows);table.setEditTriggers(QAbstractItemView.NoEditTriggers)
+group.button(0).setChecked(True);root.addWidget(stack);sp=QSplitter();stack.addWidget(sp);left=QWidget();col=QVBoxLayout(left);sp.addWidget(left);search=QLineEdit();search.setPlaceholderText('搜索阵容、英雄或羁绊');col.addWidget(search);table=QTableWidget(0,5);col.addWidget(table);table.setHorizontalHeaderLabels(['节奏','阵容','样本','选取%','均排']);table.horizontalHeader().setSectionResizeMode(1,QHeaderView.Stretch);table.verticalHeader().hide();table.setShowGrid(False);table.setSelectionBehavior(QAbstractItemView.SelectRows);table.setEditTriggers(QAbstractItemView.NoEditTriggers)
 for i in [0,2,3,4]:table.setColumnWidth(i,67)
 detail=QTextBrowser();sp.addWidget(detail);sp.setSizes([560,540]);rankInfo=QLabel();col.addWidget(rankInfo)
 calc=QWidget();stack.addWidget(calc);host=QVBoxLayout(calc)
@@ -291,14 +338,14 @@ def adjust(t=None,delta=0):
 for i,t in enumerate(sorted(tiers)):
  tile=QFrame();tile.setObjectName('tile');v=QVBoxLayout(tile);v.setContentsMargins(6,6,6,6)
  icon=QLabel(alignment=Qt.AlignCenter)
- icon.setPixmap(QPixmap(str(emblem_icons[t])).scaled(40,40,Qt.KeepAspectRatio,Qt.SmoothTransformation))
+ icon.setPixmap(skin.framed(str(emblem_icons[t])).scaled(40,40,Qt.KeepAspectRatio,Qt.SmoothTransformation))
  v.addWidget(icon)
  v.addWidget(QLabel(t,alignment=Qt.AlignCenter));line=QHBoxLayout();v.addLayout(line);minus=QPushButton('−');plus=QPushButton('+');number=QLabel('0',alignment=Qt.AlignCenter)
  for button,direction in [(minus,-1),(plus,1)]:
   button.setFixedSize(30,28);button.clicked.connect(lambda _,t=t,d=direction:adjust(t,d))
  line.addWidget(minus);line.addWidget(number);line.addWidget(plus);tiles[t]=(tile,number,minus,plus);grid.addWidget(tile,i//6,i%6)
 adjust();reset.clicked.connect(lambda:adjust());result=QWidget();panel.addWidget(result);rv=QVBoxLayout(result);report=QTextBrowser();rv.addWidget(report);back=QPushButton('← 修改纹章');rv.addWidget(back);back.clicked.connect(lambda:panel.setCurrentIndex(0))
-palette={1:'#98999c',2:'#52d98c',3:'#63acff',4:'#cd8aff',5:'#ffd05a'}
+palette=skin.COST_COLORS
 def colored(k):
  if k not in units or units[k]["cost"] not in palette:return escape(name(k))
  return badge(name(k),palette[units[k]["cost"]])
@@ -318,6 +365,7 @@ def recommended_items(hero,base,team):
 shop_row=QHBoxLayout()
 rv.insertLayout(1,shop_row)
 shop_card=skin.ModernComboBox()
+shop_card.enableHeroColors()
 shop_card.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
 shop_card.setMinimumContentsLength(6)
 shop_row.addWidget(shop_card,1)
@@ -342,9 +390,9 @@ def calculate(shop=None):
     return colored(k)+'：'+join(f'{final[t]} {t}' for t in on)+''.join(f'　{t} 差 {min(thresholds[t])-final[t]} 名' for t in missing)
    pretty=[]
    for _,note in notes:
-    icon_url=emblem_icons[note.split()[0]].resolve().as_uri()
+    emblem=emblem_icons[note.split()[0]].relative_to('icons').with_suffix('').as_posix()
     for k in sorted(a,key=lambda k:-len(name(k))):note=note.replace(name(k),colored(k))
-    pretty.append(f'<img src="{icon_url}" width="22" height="22"> {note}')
+    pretty.append(skin.inline_icon(emblem)+note)
    roles=[('主C',carry),('主坦',tank)]
    others=a-{carry,tank}
    if n==10:
@@ -370,7 +418,7 @@ def calculate(shop=None):
    changes=''
    if shop:
     delta=' · '.join(f'{t} {original_stages[t]}→{v}' for t,v in current.items() if v!=original_stages[t])
-    changes=section('对比原首选','换上 '+join(sorted(a-original_team))+'<br>换下 '+join(sorted(original_team-a))+'<br>羁绊档位 '+(delta or '无变化'))
+    changes=section('对比原首选','换上 '+' · '.join(map(colored,sorted(a-original_team)))+'<br>换下 '+' · '.join(map(colored,sorted(original_team-a)))+'<br>羁绊档位 '+(delta or '无变化'))
    elif not pages:
     original_team.clear()
     original_team.update(a)
@@ -378,7 +426,7 @@ def calculate(shop=None):
     shop_card.clear()
     for hero in sorted(units,key=lambda h:(-units[h]['cost'],name(h))):
      if units[hero]['cost'] in (4,5) and hero not in a:
-      shop_card.addItem(f"{units[hero]['cost']}费 {name(hero)}",hero)
+      shop_card.addHero(f"{units[hero]['cost']}费 {name(hero)}",hero)
    pages.append(changes+f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位与推荐装备','<br>'.join(rows))+section('全队增益',buffs)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
    if len(pages)==3:break
   skin.show_report('<hr>'.join('<h3>'+('首选' if not i else f'备选 {i}')+'</h3>'+v for i,v in enumerate(pages)));report.verticalScrollBar().setValue(0);panel.setCurrentIndex(1)
@@ -417,21 +465,50 @@ def select(i,*_):
  c=shown[i];settings.setValue('comp',c['id'])
  tip=augment_tip(c)
  detail.setHtml(tip+guide(c));transfer.setHtml(routes(c))
- views[0].setHtml(tip+guide(c,True));views[1].setHtml(routes(c,True));mini.setWindowTitle('TFTLab · '+c['name'])
+ views[0].setHtml(tip+guide(c,True));skin.fit_board(views[0]);views[1].setHtml(routes(c,True));mini.setWindowTitle('TFTLab · '+c['name'])
 def fill(q=''):
  global shown
  shown=skin.ranked(comps,q,board,join);table.setRowCount(0);table.setRowCount(len(shown));idx=0
  for i,c in enumerate(shown):
   if not skin.augment.currentIndex() and not skin.rank_card.currentIndex() and c['id']==settings.value('comp'):idx=i
-  pass
-  for j,v in enumerate(['T'+str('SAB'.index(c['tier'])),c['name'],c['winRate'],c['top4Rate'],c['avgPlace']]):
-   cell=QTableWidgetItem(str(v));cell.setToolTip(c['name']);table.setItem(i,j,cell)
-   if not j:cell.setForeground(Qt.GlobalColor.cyan if v=='T0' else Qt.GlobalColor.lightGray)
+  for j,v in enumerate([skin.grade(c),c['name'],c.get('meta',{}).get('count','—'),skin.pick(c),c.get('avgPlace','—')]):
+   cell=QTableWidgetItem(str(v));cell.setToolTip(c['name']+'\n'+skin.stats(c));table.setItem(i,j,cell)
+   if not j:cell.setForeground(Qt.GlobalColor.cyan if v=='S' else Qt.GlobalColor.lightGray)
  if shown:table.setCurrentCell(idx,1)
  else:
-  detail.setPlainText('没有匹配阵容，请放宽筛选条件')
+  detail.setPlainText((meta.unavailable(meta_data) or '没有符合当前版本和筛选条件的阵容')+'。可切换到「本地旧攻略」查阅旧攻略。')
   for browser in (transfer,*views):browser.clear()
+def copy_final_code(url):
+ if url.toString()=='tftcode:final':
+  if 0<=table.currentRow()<len(shown):
+   code=shown[table.currentRow()].get('finalCode','')
+   if code:
+    app.clipboard().setText(code)
+    QToolTip.showText(w.mapToGlobal(w.rect().center()),'已复制本页最终阵容码',w)
+  return
+ if url.scheme() in ('http','https'):QDesktopServices.openUrl(url)
+
+for browser in (detail,views[0]):
+ browser.setOpenLinks(False);browser.anchorClicked.connect(copy_final_code)
 table.currentCellChanged.connect(select);skin.install(globals());search.textChanged.connect(lambda:skin.refresh());skin.refresh();w.show()
+if '--test-lineups' in sys.argv:
+ app.processEvents()
+ assert comps and len(archive_comps)==57
+ for c in comps:
+  assert set(c['carryItems'])<=set(board(c))<=units.keys()
+  for compact in (False,True):
+   html=guide(c,compact)
+   assert 'MetaTFT' in html and not any(k in html for k in ('前四率','胜率','精确站位','中期过渡'))
+ for mode in range(3):
+  skin.sorter.setCurrentIndex(mode)
+  assert shown==sorted(comps,key=lambda c:meta.order(c,mode))[:10]
+  assert 'MetaTFT' in detail.toPlainText() and 'MetaTFT' in views[0].toPlainText()
+ skin.scope.setCurrentIndex(1);assert all(not c.get('meta') for c in shown)
+ skin.scope.setCurrentIndex(0);old=meta_data
+ w.applyLineupData(snapshot,{});assert not comps and not shown
+ w.applyLineupData(snapshot,old);assert comps and shown
+ print('MetaTFT UI OK',len(comps),len(archive_comps))
+ w.hide();mini.hide();app.quit();sys.exit(0)
 if '--preview' in sys.argv:
  w.resize(1600,1000);app.processEvents();w.grab().save('dashboard.png');stack.setCurrentIndex(0);app.processEvents();w.grab().save('ranking.png');openMini();app.processEvents();mini.grab().save('overlay.png');sys.exit()
 if '--test' in sys.argv:
@@ -442,17 +519,8 @@ if '--test' in sys.argv:
   stats_page.search.setText(term)
   assert stats_page.rows and ('奎桑提' if idx==7 else term) in stats_page.rows[0][0]
   dialog=stats_page.open_detail(0)
-  assert dialog.record and sum(dialog.distribution.values)==dialog.record['data']['base']['count']
-  dialog.minimum.setCurrentIndex(4)
-  for tab in range(dialog.tabs.count()):
-   dialog.tabs.setCurrentIndex(tab)
-   assert dialog.table.rowCount()>0
-   dialog.sort(3)
-   assert float(dialog.table.item(0,3).text())<=float(dialog.table.item(dialog.table.rowCount()-1,3).text())
-  if idx==7:
-   for star in (1,2,3,0):
-    dialog.change_star(star)
-    assert dialog.record and dialog.record['star']==star
+  assert '热门三件套' in dialog.findChild(QTextBrowser).toPlainText()
+  stats_page.show_stats('overview').accept()
   dialog.accept()
   assert stats_page.search.text()==term
   stats_page.search.clear()
@@ -465,30 +533,17 @@ if '--test' in sys.argv:
   stats_page.toggle.click()
  stack.setCurrentIndex(0)
  for c in comps:
-  cells={(x['r'],x['c']) for x in c['boardLayout']}
-  assert len(cells)==len(board(c))==len(c['boardLayout']) and set(c['carryItems'])<=set(board(c))<=units.keys()
-  if c['id']=='imp_renekton_765d37':
-   search.setText('救生员值班中');app.processEvents()
-   for view in (detail,views[0]):
-    text=view.toPlainText()
-    assert '海之歌 3（4人）' in text and '电子舞曲 1' not in text and '塔里克换蔚' in text
-    assert '雷克顿 第 1 排' in text and '17,817' not in text
-   assert c['avgPlace']==c['sourceRanks']['opgg']['avgPlace']
-   search.clear()
-  if c['name']=='海之歌 塔莉垭/格雷福斯':assert '海之歌 7（6人+1纹章）' in c['labels']
- for index in range(1,skin.augment.count()):
-  skin.augment.setCurrentIndex(index)
-  focus=skin.augment.currentData()
-  assert shown and skin.augment.currentText() in views[0].toPlainText(),focus
-  if focus in hero_names:
-   assert all(hero_names[focus] in board(c) for c in shown)
-  else:assert all(c['counts'][focus]>=min(thresholds[focus]) for c in shown),focus
-  if skin.augment.currentText()=='寄灭绝于偶像':
-   assert traits(board(shown[0]))[focus]==7 and '地狱偶像' in views[0].toPlainText()
-  print(focus,len(shown))
- skin.augment.setCurrentIndex(0)
- for c in comps:
+  assert 'MetaTFT' in guide(c)
+  routes(c)
+ for c in archive_comps:
   page=guide(c);routes(c)
+  for compact in (False,True):
+   rendered=guide(c,compact)
+   assert '中期过渡与换人' in rendered
+   if c['stage']['reviewed']:
+    assert f"最终成型 · {len(board(c))} 人口" in rendered
+    assert c['finalCode'] and rendered.count('<code>'+escape(c['finalCode'])+'</code>')==1
+    assert all(colored(k) in rendered for k in c['stage']['mid'])
   for k in board(c)+list(c['carryItems']):
    if k in units:assert colored(k) in page,k
  for level,lo,hi,allow in [(6,2,3,True),(7,2,3,True),(8,4,4,True),(9,4,5,True),(9,4,4,False),(10,5,5,True)]:

@@ -38,6 +38,8 @@ def trait_counts(comp, units, emblems):
         if hero in holders:
             continue
         native = set(units.get(hero, {}).get('traits', []))
+        if hero == 'akali' and comp.get('akaliForm') == '真实伤害':
+            native = {'真实伤害'}
         added = {emblems[item] for item in comp['carryItems'].get(hero, []) if item in emblems} - native
         holders[hero] = added
         counts.update(native | added)

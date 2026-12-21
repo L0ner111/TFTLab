@@ -1,5 +1,6 @@
 ﻿"""Refresh S19 strategy snapshots without blocking the Qt event loop."""
 import json
+import metatft as meta
 from datetime import datetime
 from pathlib import Path
 from threading import Thread
@@ -42,6 +43,14 @@ def fetch(units,items):
     data['_published']=updated.timestamp()
     return data
 
+def retain_retired(old, new):
+    # Keep removed guides searchable, but never let them re-enter recommendations.
+    if not old:return new
+    present={c['id'] for c in new['endgameComps']}
+    retired=[dict(c,_retired=True) for c in old['endgameComps'] if c['id'] not in present]
+    return dict(new,endgameComps=new['endgameComps']+retired[:max(0,500-len(present))])
+
+
 def save(path,data):
     f=QSaveFile(str(path));raw=json.dumps(data,ensure_ascii=False,indent=2).encode()
     if not f.open(QIODevice.WriteOnly) or f.write(raw)!=len(raw) or not f.commit():raise OSError(f.errorString())
@@ -51,6 +60,7 @@ class Updater(QObject):
     def __init__(self,parent,units,items,apply,notify):
         super().__init__(parent)
         self.units,self.items,self.apply,self.notify=set(units),items,apply,notify
+        self.stats=meta.load()
         self.busy=False
         self.ready.connect(self.finish)
 
@@ -59,23 +69,22 @@ class Updater(QObject):
         self.busy=True
         self.notify('正在同步 S19 阵容…',True)
         def run():
-            try:result=fetch(self.units,self.items)
-            except OSError:result='网络连接失败，请稍后重试'
-            except Exception:result='数据校验失败，请稍后重试'
+            result={}
+            try:result['meta']=meta.fetch()
+            except Exception:result['metaError']='MetaTFT 同步失败'
             try:self.ready.emit(result)
-            except RuntimeError:pass  # window already closed
+            except RuntimeError:pass
         Thread(target=run,daemon=True).start()
 
     @Slot(object)
     def finish(self,result):
         self.busy=False
-        if isinstance(result,str):return self.notify(result+'，保留原数据',False)
-        try:
-            old=json.loads(Path('comps.json').read_text('utf-8-sig'))
-            if old.get('_published',0)>result['_published']:return self.notify('远端数据较旧，保留原数据',False)
-            changed=old['endgameComps']!=result['endgameComps']
-            if changed:save('comps.previous.json',old)
-            if changed or old.get('_published')!=result['_published']:save('comps.json',result)
-        except (OSError,ValueError,KeyError):return self.notify('保存失败，请检查文件权限',False)
-        self.apply(result)
-        self.notify(('更新成功' if changed else '与数据源一致')+f" · {len(result['endgameComps'])} 套阵容",False)
+        candidate=result.get('meta')
+        note='同步失败，保留原统计时间'
+        if candidate and candidate['updated']>=self.stats.get('updated',0):
+            self.stats=candidate
+            try:save(meta.CACHE,candidate)
+            except OSError:note='统计已更新，本地缓存写入失败'
+            else:note='MetaTFT 阵容已更新'
+        self.apply(None,self.stats)
+        self.notify(note,False)

@@ -11,3 +11,6 @@ rank_details_cache.json
 .reference/
 .evenstar/
 archive-ocr/
+
+metatft_comps.json
+metatft_stats.json

@@ -67,15 +67,18 @@ with patch.object(ready,'user',Mock()) as win, patch.object(ready,'geometry',ret
     win.WindowFromPoint.return_value=42
     win.GetAncestor.return_value=42
     win.GetAsyncKeyState.return_value=0
-    def position(ptr):
-        ptr._obj.x,ptr._obj.y=1273,870
+    win.GetSystemMetrics.side_effect={76:-1920,77:0,78:4480,79:1440}.__getitem__
+    def clip(ptr):
+        ptr._obj.left,ptr._obj.right,ptr._obj.bottom=-1920,2560,1440
         return True
-    win.GetCursorPos.side_effect=position
-    win.SendInput.return_value=2
+    win.GetClipCursor.side_effect=clip
+    win.SendInput.return_value=3
     assert ready.click(42,bounds,point)
-    win.SetCursorPos.assert_called_once_with(1273,870)
     n,events,size=win.SendInput.call_args.args
-    assert n==2 and size==40 and [e.mouse.flags for e in events]==[2,4]
+    assert n==3 and size==40 and [e.mouse.flags for e in events]==[0xc001,2,4]
+    assert events[0].mouse.dx*4480//65536-1920==1273
+    assert events[0].mouse.dy*1440//65536==870
+    win.SetCursorPos.assert_not_called()
     win.GetForegroundWindow.return_value=99
     assert not ready.click(42,bounds,point)
     win.GetForegroundWindow.return_value=42
@@ -84,7 +87,7 @@ with patch.object(ready,'user',Mock()) as win, patch.object(ready,'geometry',ret
     win.GetAncestor.return_value=42
     win.GetAsyncKeyState.return_value=0x8000
     assert not ready.click(42,bounds,point)
-    assert win.SendInput.call_count==win.SetCursorPos.call_count==1
+    assert win.SendInput.call_count==1
     win.GetAsyncKeyState.return_value=0
     win.SendInput.return_value=0
     try:
@@ -112,3 +115,27 @@ with tempfile.TemporaryDirectory() as tmp, patch.object(ready,'client',return_va
     assert not controls[4].isEnabled()
     settings.sync()
 print('Permission preflight OK')
+
+# Rematches: an unchanged dialog, OCR noise or switching apps cannot unlock it.
+g=Gate()
+button=classify([('ACCEPT',.5,.62)])
+empty=classify([])
+done=classify([('ACCEPTED',.5,.5)])
+assert g.update(button,0)[1]=='click'
+g.sent=0
+for t in (1,2,3):
+    assert not g.update(empty,t)[1]
+assert not g.update(button,4)[1]
+g.update(empty,4.2);g.update(empty,4.4);g.interrupt()
+g.update(empty,10)
+assert not g.update(button,10.2)[1]
+for t in (11,12,13):
+    for dt in (.2,.4,.6): assert not g.update(empty,t+dt)[1]
+    assert g.update(button,t+.8)[1]=='click'
+    g.sent=t+.8
+    assert not g.update(button,t+.9)[1]
+assert g.update(done,14)[1]=='notify'
+assert not g.update(done,14.2)[1]
+assert g.update(button,14.4)[1]=='click'
+assert g.round==5
+print('Rematch OK')

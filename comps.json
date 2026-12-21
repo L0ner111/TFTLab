@@ -9313,6 +9313,104 @@
           "unlockTip": "目标 7 人口成型，核心羁绊 主宰/五杀乐队/花式射手。",
           "warning": "",
           "positionTip": "前排坦克顶 1 排抗伤，核心输出沉底 4 排角落。"
+        },
+        "blitz": {
+          "rank": 25,
+          "tier": "B",
+          "avgPlace": 4.05,
+          "top4": 57.6,
+          "winRate": 19.7,
+          "origName": "花式射手 K/DA 德莱文",
+          "url": "https://blitz.gg/tft/comps/c_riuudg4d",
+          "count": 6854,
+          "boardLayout": [
+            {
+              "id": "gragas",
+              "r": 0,
+              "c": 1
+            },
+            {
+              "id": "illaoi",
+              "r": 0,
+              "c": 2
+            },
+            {
+              "id": "amumu",
+              "r": 0,
+              "c": 3,
+              "star": 3
+            },
+            {
+              "id": "braum",
+              "r": 0,
+              "c": 4,
+              "role": "tank",
+              "star": 3
+            },
+            {
+              "id": "draven",
+              "r": 3,
+              "c": 0,
+              "role": "carry",
+              "star": 3
+            },
+            {
+              "id": "twistedfate",
+              "r": 3,
+              "c": 1
+            },
+            {
+              "id": "vayne",
+              "r": 3,
+              "c": 3
+            },
+            {
+              "id": "kaisa",
+              "r": 3,
+              "c": 6,
+              "role": "carry",
+              "star": 3
+            }
+          ],
+          "carryItems": {
+            "braum": [
+              "gargoyle",
+              "spirit_visage",
+              "warmog"
+            ],
+            "draven": [
+              "infinity_edge",
+              "last_whisper",
+              "shojin"
+            ],
+            "kaisa": [
+              "guinsoo",
+              "krakens_fury",
+              "last_whisper"
+            ],
+            "amumu": [
+              "crownguard",
+              "gargoyle",
+              "spirit_visage"
+            ],
+            "twistedfate": [
+              "giant_slayer",
+              "guinsoo",
+              "jeweled_gauntlet"
+            ]
+          },
+          "paceType": "reroll",
+          "paceLabel": "7级D牌",
+          "levelTimeline": [
+            "2-3 升4",
+            "3-1 升5",
+            "3-2 升6",
+            "3-5 升7"
+          ],
+          "earlyTip": "Blitz.gg 全球铂金+实时数据（6,854 场 · 前四率 57.6% · 均名 4.05），推荐按7级D牌节奏运行。",
+          "unlockTip": "核心羁绊 花式射手/大触打击乐/K/DA，优先给主力输出与前排凑齐三件套。",
+          "warning": "",
+          "positionTip": "已同步 Blitz.gg 推荐 4×7 站位，可根据对手刺客/技能对位微调。"
         }
       }
     },
@@ -12584,6 +12682,98 @@
           "unlockTip": "目标 8 人口成型，核心羁绊 天才/主宰/真实伤害。",
           "warning": "",
           "positionTip": "前排坦克顶 1 排抗伤，核心输出沉底 4 排角落。"
+        },
+        "blitz": {
+          "rank": 9,
+          "tier": "A",
+          "avgPlace": 3.57,
+          "top4": 67.6,
+          "winRate": 19.7,
+          "origName": "天才 玛尔扎哈",
+          "url": "https://blitz.gg/tft/comps/c_4u5djcte",
+          "count": 4746,
+          "boardLayout": [
+            {
+              "id": "ekko",
+              "r": 0,
+              "c": 2,
+              "role": "tank",
+              "star": 3
+            },
+            {
+              "id": "amumu",
+              "r": 0,
+              "c": 3,
+              "star": 3
+            },
+            {
+              "id": "drmundo",
+              "r": 0,
+              "c": 4
+            },
+            {
+              "id": "baron",
+              "r": 2,
+              "c": 3
+            },
+            {
+              "id": "neeko",
+              "r": 3,
+              "c": 3
+            },
+            {
+              "id": "lux",
+              "r": 3,
+              "c": 4
+            },
+            {
+              "id": "alune",
+              "r": 3,
+              "c": 5,
+              "role": "carry"
+            },
+            {
+              "id": "malzahar",
+              "r": 3,
+              "c": 6,
+              "role": "carry",
+              "star": 3
+            }
+          ],
+          "carryItems": {
+            "malzahar": [
+              "jeweled_gauntlet",
+              "rabadon",
+              "strikers_flail"
+            ],
+            "alune": [
+              "morello",
+              "shojin",
+              "void_staff"
+            ],
+            "amumu": [
+              "gargoyle",
+              "spirit_visage",
+              "warmog"
+            ],
+            "baron": [
+              "bloodthirster",
+              "steraks",
+              "titans_resolve"
+            ]
+          },
+          "paceType": "reroll",
+          "paceLabel": "7级D牌",
+          "levelTimeline": [
+            "2-1 升4",
+            "2-5 升5",
+            "3-3 升6",
+            "3-7 升7"
+          ],
+          "earlyTip": "Blitz.gg 全球铂金+实时数据（4,746 场 · 前四率 67.6% · 均名 3.57），推荐按7级D牌节奏运行。",
+          "unlockTip": "核心羁绊 天才/经纪人/真实伤害，优先给主力输出与前排凑齐三件套。",
+          "warning": "",
+          "positionTip": "已同步 Blitz.gg 推荐 4×7 站位，可根据对手刺客/技能对位微调。"
         }
       }
     },

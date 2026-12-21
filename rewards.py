@@ -71,7 +71,11 @@ def reward_icon(part):
         font = QFont('Microsoft YaHei UI')
         font.setBold(True)
         if key in ART:
-            painter.drawImage(QRectF(4,4,30,30),QImage(ART[key]))
+            import skin
+            cost=skin.units.get(PORTRAITS.get(key),{}).get('cost')
+            painter.setCompositionMode(QPainter.CompositionMode_Source)
+            painter.drawImage(QRectF(0,0,40,40),skin.framed(ART[key],cost).toImage())
+            painter.setCompositionMode(QPainter.CompositionMode_SourceOver)
         elif key == '幸运装备宝箱':
             painter.setBrush(QColor('#965116' if gold else '#37589b'))
             painter.drawRoundedRect(QRectF(7,9,24,20),3,3)

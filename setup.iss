@@ -1,10 +1,10 @@
 ﻿[Setup]
 AppId=TFTLab.Desktop
 AppName=TFTLab 云顶实验室
-AppVersion=0.2.1
+AppVersion=0.2.2
 AppPublisher=L0ner111
 AppPublisherURL=https://github.com/L0ner111/TFTLab
-VersionInfoVersion=0.2.1.0
+VersionInfoVersion=0.2.2.0
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\TFTLab.exe
 DefaultDirName={localappdata}\Programs\TFTLab
@@ -12,7 +12,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 DisableProgramGroupPage=yes
 OutputDir=release
-OutputBaseFilename=TFTLab-Setup-v0.2.1-x64
+OutputBaseFilename=TFTLab-Setup-v0.2.2-x64
 Compression=lzma2/fast
 SolidCompression=yes
 AppMutex=TFTLabRunning010

@@ -23,6 +23,7 @@ traits=lambda a:Counter(t for x in a for t in units.get(x,{}).get('traits',[]))
 def section(t,v):return f'<h4 style="margin-top:22px;margin-bottom:10px;color:{skin.accent}">{t}</h4>{v or "暂缺"}'
 import skin
 import metatft as meta
+import planner
 from stages import prepare_lineup
 from skin import badge
 def layout(c,compact=False):
@@ -347,6 +348,15 @@ for i,t in enumerate(sorted(tiers)):
   button.setFixedSize(30,28);button.clicked.connect(lambda _,t=t,d=direction:adjust(t,d))
  line.addWidget(minus);line.addWidget(number);line.addWidget(plus);tiles[t]=(tile,number,minus,plus);grid.addWidget(tile,i//6,i%6)
 adjust();reset.clicked.connect(lambda:adjust());result=QWidget();panel.addWidget(result);rv=QVBoxLayout(result);report=QTextBrowser();rv.addWidget(report);back=QPushButton('← 修改纹章');rv.addWidget(back);back.clicked.connect(lambda:panel.setCurrentIndex(0))
+def copy_recommended_code(url):
+ if url.scheme()!='tftcode':return
+ code=url.path()
+ if planner.decode(code):
+  app.clipboard().setText(code)
+  QToolTip.showText(report.mapToGlobal(report.rect().center()),'已复制阵容码',report)
+
+report.setOpenLinks(False)
+report.anchorClicked.connect(copy_recommended_code)
 palette=skin.COST_COLORS
 def colored(k):
  if k not in units or units[k]["cost"] not in palette:return escape(name(k))
@@ -429,7 +439,9 @@ def calculate(shop=None):
     for hero in sorted(units,key=lambda h:(-units[h]['cost'],name(h))):
      if units[hero]['cost'] in (4,5) and hero not in a:
       shop_card.addHero(f"{units[hero]['cost']}费 {name(hero)}",hero)
-   pages.append(changes+f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+section('核心定位与推荐装备','<br>'.join(rows))+section('全队增益',buffs)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
+   lineup_code=planner.encode(sorted(a))
+   copy_link=f'　<a style="color:{skin.accent}" href="tftcode:{lineup_code}">复制阵容码</a>' if lineup_code else ''
+   pages.append(changes+f'<h2>{n} 人口 · 自适应推荐</h2>'+('自由构筑' if not base else '参考 '+prose(base['name']))+f' / 一星总价 {cost(a)} 金'+copy_link+section('核心定位与推荐装备','<br>'.join(rows))+section('全队增益',buffs)+section('核心原生羁绊 · 按分配后计数',why(carry)+'<br>'+why(tank))+section('其余英雄',' · '.join(colored(x) for x in sorted(other,key=lambda x:(units[x]['cost'],x))))+section('纹章分配 · 原生 → 分配后','<br>'.join(pretty))+section('原生羁绊计数',' '.join(badge(f'{t} {q}') for t,q in traits(a).most_common()))+'<p>模拟参考 · 未校验特殊解锁及已穿装备槽。</p>')
    if len(pages)==3:break
   skin.show_report('<hr>'.join('<h3>'+('首选' if not i else f'备选 {i}')+'</h3>'+v for i,v in enumerate(pages)));report.verticalScrollBar().setValue(0);panel.setCurrentIndex(1)
   restore.setEnabled(bool(shop))

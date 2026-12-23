@@ -246,6 +246,107 @@ def inline_icon(key,cost=None):
 
 def gear(items):
     return '  '.join(inline_icon(k)+name(k) for k in items)
+
+
+def equipment_guide(c):
+    groups = {}
+    demand = Counter()
+    for hero, equipment, count, avg in c['builds']:
+        options = groups.setdefault(hero, {})
+        key = tuple(sorted(equipment))
+        if key in options or len(options) >= 3:
+            continue
+        options[key] = ('阵容内', equipment, count, avg)
+        for item in equipment:
+            for part in recipes.get(item, []):
+                demand[part] += count
+    for unit, ids, count, avg, *_ in stats_store.versions.get('S19', {}).get('builds', []):
+        hero = meta.catalog.get(unit, [''])[0]
+        options = groups.get(hero)
+        if not options or len(options) >= 3 or len(ids) != 3 or not all(i in meta.items for i in ids):
+            continue
+        equipment = [meta.items[i] for i in ids]
+        options.setdefault(tuple(sorted(equipment)), ('全局', equipment, count, avg))
+    result = ''
+    if demand:
+        priority = '  ›  '.join(gear([part]) for part, _ in demand.most_common(5))
+        result = section('选秀抢装优先级 · 按阵容内合成需求估算', priority)
+    blocks = []
+    for hero, options in groups.items():
+        lines = [f'<b>{prose(hero)}</b>']
+        for source, equipment, count, avg in options.values():
+            lines.append(f'{gear(equipment)}<br>{source} · 均排 {avg:.2f} · {count:,} 次')
+        blocks.append('<p>' + '<br>'.join(lines) + '</p>')
+    if blocks:
+        result += section('英雄推荐装备 · 热门三件套', ''.join(blocks))
+    return result
+
+
+def lineup_picker(on_choose):
+    widget = QWidget()
+    layout = QVBoxLayout(widget)
+    layout.setContentsMargins(4, 8, 4, 2)
+    pace = combo([tier.itemText(i) for i in range(tier.count())])
+    synergy = combo([trait.itemText(i) for i in range(trait.count())])
+    line(layout, pace, synergy)
+    shop = combo(['全部英雄'])
+    shop.enableHeroColors()
+    for hero in sorted(units, key=lambda k: (units[k]['cost'], name(k))):
+        shop.addHero(f"{units[hero]['cost']}费  {name(hero)}", hero)
+    line(layout, '商店来牌', shop).setStretch(1, 1)
+    count = QLabel()
+    results = QListWidget()
+    results.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+    results.setTextElideMode(Qt.ElideRight)
+    filters = (pace, synergy, shop)
+    for control in filters:
+        control.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        control.setMinimumContentsLength(4)
+        control.view().setMinimumWidth(170)
+
+    def update_results():
+        results.clear()
+        for c in sorted(comps, key=meta.order):
+            if pace.currentIndex() and grade(c) != pace.currentText():
+                continue
+            if synergy.currentIndex() and synergy.currentText() not in c['active']:
+                continue
+            if shop.currentData() and shop.currentData() not in board(c):
+                continue
+            row = QListWidgetItem(f"{c['name']}\n{grade(c)}   均排 {c['avgPlace']:.2f}   样本 {c['meta']['count']:,}")
+            row.setData(Qt.UserRole, c['id'])
+            row.setToolTip(c['name'] + '\n' + join(board(c)))
+            row.setSizeHint(QSize(0, 58))
+            if c['carryItems']:
+                row.setIcon(QIcon(heroPic(next(iter(c['carryItems'])))))
+            results.addItem(row)
+        count.setText(f'匹配 {results.count()} 套' if results.count() else '暂无匹配阵容')
+        if not comps:
+            results.addItem(meta.unavailable(state['meta_data']) or '请更新阵容数据')
+
+    def reset():
+        for control in filters:
+            with QSignalBlocker(control):
+                control.setCurrentIndex(0)
+        update_results()
+
+    def choose(row):
+        target = next((c for c in comps if c['id'] == row.data(Qt.UserRole)), None)
+        if target:
+            on_choose(target)
+            tabs.setCurrentWidget(views[0])
+
+    for control in filters:
+        control.currentIndexChanged.connect(update_results)
+    line(layout, count, 1, button('清空筛选', reset))
+    layout.addWidget(results)
+    results.setIconSize(QSize(36, 36))
+    results.itemClicked.connect(choose)
+    tabs.insertTab(0, widget, '选择阵容')
+    update_results()
+    return update_results
+
+
 def grade(c):return c.get('pace','旧版')
 def pick(c):
     v=c.get('meta',{}).get('pick')
@@ -315,14 +416,14 @@ def glyph(i,size=20):
     svg=QSvgRenderer(f'<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="{paths[i]}" stroke="{accent}" fill="none" stroke-width="1.65" stroke-linejoin="round"/></svg>'.encode());pic=QPixmap(size*2,size*2);pic.fill(Qt.transparent);p=QPainter(pic);svg.render(p);p.end();pic.setDevicePixelRatio(2);return pic
 
 def install(g):
-    global augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync,scope
+    global stats_store,recipes,augment,rank_card,match_count,state,tier,trait,sorter,page,fav,light,sync,scope
     state=g;globals().update({k:v for k,v in g.items() if not k.startswith('_') and k not in ('line','button','label','card','combo','surface','grade','gear','stats','panel_')})
-    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.2.2');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
+    root.removeItem(bar);root.removeWidget(stack);root.setContentsMargins(0,0,0,0);root.setSpacing(0);w.setObjectName('main');w.setWindowTitle('TFTLab · 云顶实验室     v0.2.3');w.resize(app.primaryScreen().availableGeometry().size().boundedTo(QSize(1600,1000))-QSize(36,70))
     w.setWindowFlag(Qt.FramelessWindowHint)
     def maximize():
         if w.isMaximized():w.showNormal()
         else:w.showMaximized()
-    caption=Drag('     TFTLab    /    云顶实验室     v0.2.2');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
+    caption=Drag('     TFTLab    /    云顶实验室     v0.2.3');caption.setObjectName('caption');caption.mouseDoubleClickEvent=lambda e:maximize()
     chrome=QFrame();chrome.setObjectName('chrome');chrome.setFixedHeight(34);root.addWidget(chrome)
     strip=QHBoxLayout(chrome);strip.setContentsMargins(0,0,0,0);strip.setSpacing(0);mark=QIcon('app.ico');emblem=QLabel();emblem.setPixmap(mark.pixmap(23,23));strip.setContentsMargins(12,0,0,0);strip.addWidget(emblem);strip.addWidget(caption,1)
     for text,fn in [('─',w.showMinimized),('□',maximize),('×',None)]:
@@ -380,7 +481,7 @@ def install(g):
     close_button.clicked.connect(confirm_close)
     hide=button('隐藏到托盘',w.hide)
     hide.setEnabled(tray.isSystemTrayAvailable())
-    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.2.2','sub'))
+    nav.addWidget(hide);nav.addWidget(button('退出程序',app.quit));nav.addWidget(label('    TFTLab    /    v0.2.3','sub'))
     def navigate(i):
         if i>=0:heading.setText(labels[i]);group.button(i).setChecked(True)
     stack.currentChanged.connect(navigate)
@@ -434,7 +535,12 @@ def install(g):
     rank_card.currentIndexChanged.connect(refresh)
     opts.removeWidget(opacity);overlay=surface(3);system=surface();theme=surface();home=surface()
     from rankstats import StatsPage, StatsStore
+    recipes = {item['id']: item.get('recipe', []) for item in meta.local['items']}
     stats_store=StatsStore(w)
+    def update_equipment():
+        if not stats_store.busy and table.currentRow() >= 0:
+            select(table.currentRow())
+    stats_store.changed.connect(update_equipment)
     for heroes in (True, False):
         stack.addWidget(StatsPage(stats_store,heroes,sys.modules[__name__]))
     def setting(parent,t,desc,control):
@@ -472,6 +578,7 @@ def install(g):
     view.resizeEvent=fit_view
     view.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)
     view.setWordWrapMode(QTextOption.WrapAtWordBoundaryOrAnywhere)
+    refresh_picker = lineup_picker(lambda target: browse(target=target))
     tabs.setUsesScrollButtons(True)
     tabs.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Ignored)
     drag.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
@@ -483,7 +590,12 @@ def install(g):
         fold.setText(('−' if narrow else '收起') if not tabs.isHidden() else '展开攻略')
         for btn in (fold,closeMiniButton): btn.setMaximumWidth(34 if narrow else 16777215)
         header.setSpacing(3 if narrow else 10)
-        for i,text in enumerate(['阵容','转阵','纹章','奖励'] if narrow else ['阵容攻略','转阵指南','纹章计算器','真伤奖励']):
+        titles = ['选择阵容','阵容攻略','转阵指南','纹章计算器','真伤奖励']
+        if mini.width() < 440:
+            titles = ['选择阵容','阵容攻略','转阵','纹章','奖励']
+        if narrow:
+            titles = ['选阵','攻略','转阵','纹章','奖励']
+        for i,text in enumerate(titles):
             if tabs.tabText(i)!=text: tabs.setTabText(i,text)
     presets=[QSize(390,490),QSize(450,580),QSize(520,660)]
     grip=QSizeGrip(mini)
@@ -541,6 +653,8 @@ def install(g):
             augment.setCurrentIndex(0)
             rank_card.setCurrentIndex(0)
             search.setText(target['name'] if target else q.text());tier.setCurrentIndex(0 if target else qtier.currentIndex());trait.setCurrentIndex(0 if target else qtrait.currentIndex());fav.setChecked(False)
+        if target:
+            settings.setValue('comp', target['id'])
         refresh();stack.setCurrentIndex(0)
     line(query,q,qtier,qtrait,button('查询阵容',browse,'action'));q.returnPressed.connect(browse)
     sections=line(home);tools=QVBoxLayout();tools.setSpacing(13);sections.addLayout(tools,62);popular=card(sections,stretch=38);line(popular,label('热门阵容推荐','h2'),1,button('全部  ›',lambda:stack.setCurrentIndex(0),'star'))
@@ -607,6 +721,7 @@ def install(g):
         comps[:]=[c for c in prepared if not c['required']]
         conditional_comps[:]=[c for c in prepared if c['required']]
         archive_comps[:]=archived
+        refresh_picker()
         describe(data)
         compCount.setText(str(len(comps)));rebuildPopular();recommend();refresh(reset=False)
         if not state['shown']:

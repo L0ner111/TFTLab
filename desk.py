@@ -86,9 +86,9 @@ def guide(c,compact=False):
   if c['memberCode']:
    roster+='<a style="color:#cfab68" href="tftcode:members">复制阵容码</a>'
   active='　'.join(f'{k} · 第{v}档' for k,v in c['active'].items())
-  builds='<br>'.join(f'{prose(n)}　{skin.gear(eq)}　均排 {avg:.2f} · {num:,} 次' for n,eq,num,avg in c['builds'])
+  builds=skin.equipment_guide(c)
   trend='<br>'.join(f'{day}　均排 {avg:.2f}　选取率 {pick:.2%}' for day,avg,pick in reversed(c['trend']))
-  return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+section('常见成员 · 非固定终盘',roster)+(section('常见羁绊',active) if active else '')+(section('阵容内常见三件套',builds) if builds else '')+(section('每日趋势',trend) if trend else '')+section('数据来源','MetaTFT · 排位 1100 · 阵容聚类 '+c['id'][3:])
+  return '<h2>'+prose(c['name'])+'</h2>'+skin.stats(c)+section('常见成员 · 非固定终盘',roster)+(section('常见羁绊',active) if active else '')+builds+(section('每日趋势',trend) if trend else '')+section('数据来源','MetaTFT · 排位 1100 · 阵容聚类 '+c['id'][3:])
  roles={x['id']:x.get('role') for x in c['boardLayout']}; lines=[];seen=Counter()
  for k,it in c['carryItems'].items():
   tank=roles.get(k)=='tank' or (roles.get(k)!='carry' and units.get(k,{}).get('role')=='tank');r='坦' if tank else 'C';seen[r]+=1;lines.append(('主' if seen[r]==1 else '副')+r+'　<b>'+colored(k)+'</b>　'+skin.gear(it))
@@ -469,7 +469,7 @@ def dock(toMini):
  (small if toMini else host).addWidget(panel);notice.setVisible(toMini);panel.show();cols=2 if toMini else 6
  for i,(tile,*_) in enumerate(tiles.values()):grid.addWidget(tile,i//cols,i%cols)
 def openMini():
- dock(True);tabs.setCurrentIndex(2 if stack.currentIndex()==1 else 1 if stack.currentIndex()==2 else 0);mini.show();mini.raise_()
+ dock(True);tabs.setCurrentWidget(floating if stack.currentIndex()==1 else views[1] if stack.currentIndex()==2 else views[0]);mini.show();mini.raise_()
  if tabs.isHidden():toggle()
 def closeMini(event):
  dock(False);event.accept()
